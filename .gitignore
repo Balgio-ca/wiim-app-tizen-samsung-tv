@@ -1,0 +1,11 @@
+release-assets/
+server/.env
+server/data/
+server/fire/media/*.mp4
+server/fire/media/*.part
+.DS_Store
+updates/.wrangler/
+updates/node_modules/
+updates/.dev.vars
+dist/
+*.wgt

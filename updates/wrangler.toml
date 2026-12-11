@@ -1,0 +1,19 @@
+name = "wiim-tv-updates"
+main = "src/index.js"
+compatibility_date = "2026-05-01"
+
+# GitHub repository whose latest release holds app-bundle.json and app-bundle.sha256
+[vars]
+REPO = "Balgio-ca/wiim-app-tizen-samsung-tv"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wiim-tv-stats"
+database_id = "db4eebc9-c6a8-46a5-8209-eba296b67818"
+
+# daily clean-up: rows older than 400 days are deleted
+[triggers]
+crons = ["17 4 * * *"]
+
+# the stats page password is a secret, never written here:
+#   npx wrangler secret put STATS_PASSWORD

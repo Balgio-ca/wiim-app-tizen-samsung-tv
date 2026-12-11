@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>WiiM Now Playing</title>
+<style>
+  :root { --ink: #f4ede1; --dim: rgba(244, 237, 225, .56); --line: rgba(244, 237, 225, .11); --amber: #e9b45f; --face: #efe2c3; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; background: #0b0a09; color: var(--ink); font: 16px/1.5 -apple-system, "SF Pro Text", "Helvetica Neue", Roboto, "Noto Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 440px; margin: 0 auto; padding: calc(30px + env(safe-area-inset-top)) 26px calc(30px + env(safe-area-inset-bottom)); }
+  .kicker { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--dim); }
+  h1 { margin: 10px 0 0; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
+  .lead { margin: 10px 0 0; color: var(--dim); font-size: 15px; }
+  .meter { margin: 28px 0 0; border-radius: 14px; padding: 10px; background: linear-gradient(#2b2a28, #1b1a19 50%, #2a2927); box-shadow: 0 0 0 1px rgba(255, 246, 230, .12), 0 20px 50px rgba(0, 0, 0, .55); }
+  canvas { display: block; width: 100%; border-radius: 6px; }
+  #bars { margin-top: 10px; background: #0b0b0b; }
+  button#go { margin-top: 24px; width: 100%; height: 56px; border-radius: 12px; border: 0; cursor: pointer; background: var(--ink); color: #14110e; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: .01em; }
+  button#go.on { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(244, 237, 225, .3); }
+  .rows { margin-top: 22px; border-top: 1px solid var(--line); }
+  .row { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .row > span:first-child { color: var(--dim); }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: rgba(244, 237, 225, .25); vertical-align: 1px; }
+  .dot.ok { background: #8fc99a; }
+  .dot.wait { background: var(--amber); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 160px; height: 3px; border-radius: 2px; background: rgba(244, 237, 225, .2); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .5); }
+  .tips { margin: 22px 0 0; color: var(--dim); font-size: 14px; }
+  h2 { margin: 34px 0 0; font-size: 11px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--dim); }
+  .modes { margin-top: 12px; border-top: 1px solid var(--line); }
+  .mode { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+  .mode i { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(244, 237, 225, .35); }
+  .mode.sel i { box-shadow: inset 0 0 0 6px var(--amber); }
+  .row select { -webkit-appearance: none; appearance: none; max-width: 58%; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; text-align: right; text-align-last: right; padding-right: 18px; background-image: linear-gradient(45deg, transparent 50%, rgba(244,237,225,.6) 50%), linear-gradient(135deg, rgba(244,237,225,.6) 50%, transparent 50%); background-position: right 6px center, right 1px center; background-size: 5px 5px; background-repeat: no-repeat; }
+  .row.hide { display: none; }
+  .note { margin: 26px 0 0; padding: 14px 16px; border-radius: 10px; background: rgba(244, 237, 225, .05); color: var(--dim); font-size: 13px; line-height: 1.5; }
+  .warn { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: rgba(200, 80, 60, .12); box-shadow: inset 0 0 0 1px rgba(200, 80, 60, .35); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">WiiM Now Playing</div>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="meter"><canvas id="vu" width="800" height="380"></canvas><canvas id="bars" width="800" height="220"></canvas></div>
+  <button id="go"></button>
+  <div class="rows">
+    <div class="row"><span data-t="tv"></span><span><i class="dot" id="tvDot"></i><b id="tvState"></b></span></div>
+    <div class="row hide" id="rowIn"><span data-t="inp"></span><select id="selIn"></select></div>
+    <div class="row"><span data-t="sens"></span><input type="range" id="sens" min="-12" max="12" step="1" value="0"></div>
+  </div>
+  <h2 data-t="show"></h2>
+  <div class="modes" id="modes"></div>
+  <div class="rows" style="margin-top:0;border-top:0">
+    <div class="row" id="rowVu"><span data-t="vuC"></span><select id="selVu"></select></div>
+    <div class="row" id="rowRef"><span data-t="refl"></span><select id="selRef"></select></div>
+    <div class="row" id="rowSt"><span data-t="st"></span><select id="selSt"></select></div>
+    <div class="row" id="rowCol"><span data-t="col"></span><select id="selCol"></select></div>
+    <div class="row"><span data-t="card"></span><select id="selCard"></select></div>
+  </div>
+  <div class="warn" id="warn"></div>
+  <p class="tips" data-t="tips"></p>
+  <p class="tips" data-t="multi"></p>
+  <p class="note" data-t="note"></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  // ---- the page speaks the phone's language ----
+  var L = {
+    fr: { refl: "Référence 0 VU", r_auto: "Automatique", m_vinyle: "Vinyle", inp: "Entrée audio", dflt: "Par défaut", show: "Sur la télé", mode: "Affichage", m_halo: "Visualiseur", m_vu: "VU-mètre", m_analyseur: "Analyseur", m_cretes: "Crêtes dansantes", vuC: "Couleur du cadran", c_creme: "Crème", c_ambre: "Ambre", c_nuit: "Bleu nuit", c_noir: "Noir", st: "Style", s_segments: "Segments", s_barres: "Barres fines", s_courbe: "Courbe", col: "Couleur", k_ambre: "Ambre", k_ivoire: "Ivoire", k_glacier: "Glacier", k_pochette: "Couleurs de la pochette", card: "Fiche du titre", d_auto: "Apparaît puis s'efface", d_toujours: "Toujours affichée", d_jamais: "Masquée, plein écran", note: "Ces mesures sont approximatives, car elles viennent du micro du téléphone et non d'un appareil de mesure. Elles servent à animer l'écran, pas à régler une installation.", tap: "L'écoute s'est arrêtée pendant que la page était cachée. Touche « Démarrer l'écoute » pour reprendre.", multi: "Le téléphone coupe le micro des pages web quand on change d'app ou qu'on verrouille l'écran. Garde cette page à l'écran pendant l'écoute.", title: "Visualiseur", lead: "Le téléphone écoute la musique de la pièce et anime l'écran de la télé. Aucun son ne quitte le téléphone : seuls les niveaux sont envoyés.", start: "Démarrer l'écoute", stop: "Arrêter l'écoute", tv: "Télé", sens: "Sensibilité", awake: "Écran gardé allumé", tips: "Pose le téléphone près des enceintes et garde cette page ouverte. Sur la télé, ouvre le visualiseur depuis la barre du bas de l'app.", connecting: "Connexion…", ready: "Connectée", noTv: "Visualiseur fermé sur la télé", off: "Serveur injoignable", yes: "Oui", no: "Non", mic: "Le micro a été refusé. Autorise-le dans les réglages du navigateur, puis recharge la page.", hidden: "Garde cette page à l'écran : le téléphone arrête d'écouter quand elle est cachée." },
+    en: { refl: "0 VU reference", r_auto: "Automatic", m_vinyle: "Vinyl", inp: "Audio input", dflt: "Default", show: "On the TV", mode: "Display", m_halo: "Visualizer", m_vu: "VU meter", m_analyseur: "Analyzer", m_cretes: "Dancing Peaks", vuC: "Dial color", c_creme: "Cream", c_ambre: "Amber", c_nuit: "Midnight blue", c_noir: "Black", st: "Style", s_segments: "Segments", s_barres: "Thin bars", s_courbe: "Curve", col: "Color", k_ambre: "Amber", k_ivoire: "Ivory", k_glacier: "Glacier", k_pochette: "Cover colors", card: "Song card", d_auto: "Appears, then fades", d_toujours: "Always shown", d_jamais: "Hidden, full screen", note: "These readings are approximate: they come from the phone's microphone, not from a measuring instrument. They animate the screen; they are not meant for tuning a system.", tap: "Listening stopped while the page was hidden. Tap “Start listening” to resume.", multi: "Phones turn off the microphone of web pages when you switch apps or lock the screen. Keep this page on screen while listening.", title: "Visualizer", lead: "Your phone listens to the music in the room and animates the TV screen. No sound leaves the phone: only the levels are sent.", start: "Start listening", stop: "Stop listening", tv: "TV", sens: "Sensitivity", awake: "Screen kept on", tips: "Put the phone near the speakers and keep this page open. On the TV, open the visualizer from the app's bottom bar.", connecting: "Connecting…", ready: "Connected", noTv: "Visualizer closed on the TV", off: "Server unreachable", yes: "Yes", no: "No", mic: "The microphone was refused. Allow it in the browser settings, then reload the page.", hidden: "Keep this page on screen: the phone stops listening when it is hidden." },
+    es: { refl: "Referencia 0 VU", r_auto: "Automática", m_vinyle: "Vinilo", inp: "Entrada de audio", dflt: "Predeterminada", show: "En la tele", mode: "Visualización", m_halo: "Visualizador", m_vu: "Vúmetro", m_analyseur: "Analizador", m_cretes: "Crestas danzantes", vuC: "Color del dial", c_creme: "Crema", c_ambre: "Ámbar", c_nuit: "Azul noche", c_noir: "Negro", st: "Estilo", s_segments: "Segmentos", s_barres: "Barras finas", s_courbe: "Curva", col: "Color", k_ambre: "Ámbar", k_ivoire: "Marfil", k_glacier: "Glaciar", k_pochette: "Colores de la portada", card: "Ficha de la canción", d_auto: "Aparece y se desvanece", d_toujours: "Siempre visible", d_jamais: "Oculta, pantalla completa", note: "Estas mediciones son aproximadas: vienen del micrófono del teléfono, no de un instrumento de medida. Sirven para animar la pantalla, no para ajustar un equipo.", tap: "La escucha se detuvo mientras la página estaba oculta. Toca «Empezar a escuchar» para reanudar.", multi: "Los teléfonos apagan el micrófono de las páginas web al cambiar de app o bloquear la pantalla. Mantén esta página en pantalla mientras escucha.", title: "Visualizador", lead: "El teléfono escucha la música de la sala y anima la pantalla del televisor. Ningún sonido sale del teléfono: solo se envían los niveles.", start: "Empezar a escuchar", stop: "Dejar de escuchar", tv: "Televisor", sens: "Sensibilidad", awake: "Pantalla siempre encendida", tips: "Coloca el teléfono cerca de los altavoces y deja esta página abierta. En el televisor, abre el visualizador desde la barra inferior de la app.", connecting: "Conectando…", ready: "Conectado", noTv: "Visualizador cerrado en el televisor", off: "Servidor inaccesible", yes: "Sí", no: "No", mic: "Se rechazó el micrófono. Permítelo en los ajustes del navegador y recarga la página.", hidden: "Mantén esta página en pantalla: el teléfono deja de escuchar cuando está oculta." },
+    it: { refl: "Riferimento 0 VU", r_auto: "Automatico", m_vinyle: "Vinile", inp: "Ingresso audio", dflt: "Predefinito", show: "Sulla TV", mode: "Visualizzazione", m_halo: "Visualizzatore", m_vu: "VU-meter", m_analyseur: "Analizzatore", m_cretes: "Creste danzanti", vuC: "Colore del quadrante", c_creme: "Crema", c_ambre: "Ambra", c_nuit: "Blu notte", c_noir: "Nero", st: "Stile", s_segments: "Segmenti", s_barres: "Barre sottili", s_courbe: "Curva", col: "Colore", k_ambre: "Ambra", k_ivoire: "Avorio", k_glacier: "Ghiaccio", k_pochette: "Colori della copertina", card: "Scheda del brano", d_auto: "Appare e poi svanisce", d_toujours: "Sempre visibile", d_jamais: "Nascosta, schermo intero", note: "Queste misure sono approssimative: vengono dal microfono del telefono, non da uno strumento di misura. Servono ad animare lo schermo, non a tarare un impianto.", tap: "L'ascolto si è fermato mentre la pagina era nascosta. Tocca «Avvia l'ascolto» per riprendere.", multi: "I telefoni spengono il microfono delle pagine web quando si cambia app o si blocca lo schermo. Tieni questa pagina in primo piano durante l'ascolto.", title: "Visualizzatore", lead: "Il telefono ascolta la musica nella stanza e anima lo schermo del televisore. Nessun suono lascia il telefono: vengono inviati solo i livelli.", start: "Avvia l'ascolto", stop: "Ferma l'ascolto", tv: "Televisore", sens: "Sensibilità", awake: "Schermo sempre acceso", tips: "Appoggia il telefono vicino ai diffusori e lascia aperta questa pagina. Sul televisore, apri il visualizzatore dalla barra in basso dell'app.", connecting: "Connessione…", ready: "Connesso", noTv: "Visualizzatore chiuso sul televisore", off: "Server non raggiungibile", yes: "Sì", no: "No", mic: "Il microfono è stato negato. Consentilo nelle impostazioni del browser, poi ricarica la pagina.", hidden: "Tieni questa pagina in primo piano: il telefono smette di ascoltare quando è nascosta." },
+    de: { refl: "0-VU-Referenz", r_auto: "Automatisch", m_vinyle: "Schallplatte", inp: "Audioeingang", dflt: "Standard", show: "Auf dem Fernseher", mode: "Anzeige", m_halo: "Visualisierung", m_vu: "VU-Meter", m_analyseur: "Analysator", m_cretes: "Tanzende Gipfel", vuC: "Farbe der Skala", c_creme: "Creme", c_ambre: "Bernstein", c_nuit: "Nachtblau", c_noir: "Schwarz", st: "Stil", s_segments: "Segmente", s_barres: "Feine Balken", s_courbe: "Kurve", col: "Farbe", k_ambre: "Bernstein", k_ivoire: "Elfenbein", k_glacier: "Gletscher", k_pochette: "Farben des Covers", card: "Titelkarte", d_auto: "Erscheint, dann verblasst sie", d_toujours: "Immer sichtbar", d_jamais: "Ausgeblendet, Vollbild", note: "Diese Werte sind nur ungefähr: Sie stammen vom Mikrofon des Telefons, nicht von einem Messgerät. Sie beleben den Bildschirm und eignen sich nicht zum Einmessen einer Anlage.", tap: "Das Zuhören wurde angehalten, während die Seite verborgen war. Tippe auf „Zuhören starten“, um fortzufahren.", multi: "Telefone schalten das Mikrofon von Webseiten ab, wenn du die App wechselst oder den Bildschirm sperrst. Lass diese Seite beim Zuhören im Vordergrund.", title: "Visualisierung", lead: "Das Telefon hört die Musik im Raum und belebt den Fernsehbildschirm. Kein Ton verlässt das Telefon: Es werden nur die Pegel gesendet.", start: "Zuhören starten", stop: "Zuhören beenden", tv: "Fernseher", sens: "Empfindlichkeit", awake: "Bildschirm bleibt an", tips: "Lege das Telefon in die Nähe der Lautsprecher und lass diese Seite geöffnet. Öffne am Fernseher die Visualisierung über die untere Leiste der App.", connecting: "Verbinden…", ready: "Verbunden", noTv: "Visualisierung am Fernseher geschlossen", off: "Server nicht erreichbar", yes: "Ja", no: "Nein", mic: "Das Mikrofon wurde abgelehnt. Erlaube es in den Browsereinstellungen und lade die Seite neu.", hidden: "Lass diese Seite im Vordergrund: Das Telefon hört auf zuzuhören, wenn sie verborgen ist." },
+    pt: { refl: "Referência 0 VU", r_auto: "Automática", m_vinyle: "Vinil", inp: "Entrada de áudio", dflt: "Padrão", show: "Na TV", mode: "Exibição", m_halo: "Visualizador", m_vu: "VU-meter", m_analyseur: "Analisador", m_cretes: "Cristas dançantes", vuC: "Cor do mostrador", c_creme: "Creme", c_ambre: "Âmbar", c_nuit: "Azul-noite", c_noir: "Preto", st: "Estilo", s_segments: "Segmentos", s_barres: "Barras finas", s_courbe: "Curva", col: "Cor", k_ambre: "Âmbar", k_ivoire: "Marfim", k_glacier: "Glaciar", k_pochette: "Cores da capa", card: "Ficha da faixa", d_auto: "Aparece e depois some", d_toujours: "Sempre visível", d_jamais: "Oculta, tela cheia", note: "Estas medidas são aproximadas: vêm do microfone do telefone, não de um instrumento de medição. Servem para animar a tela, não para ajustar um sistema.", tap: "A escuta parou enquanto a página estava oculta. Toque em “Começar a ouvir” para retomar.", multi: "Os telefones desligam o microfone das páginas web ao trocar de app ou bloquear a tela. Mantenha esta página na tela durante a escuta.", title: "Visualizador", lead: "O telefone ouve a música da sala e anima a tela da TV. Nenhum som sai do telefone: apenas os níveis são enviados.", start: "Começar a ouvir", stop: "Parar de ouvir", tv: "TV", sens: "Sensibilidade", awake: "Tela sempre ligada", tips: "Coloque o telefone perto das caixas de som e mantenha esta página aberta. Na TV, abra o visualizador pela barra inferior do app.", connecting: "Conectando…", ready: "Conectada", noTv: "Visualizador fechado na TV", off: "Servidor inacessível", yes: "Sim", no: "Não", mic: "O microfone foi recusado. Permita-o nas configurações do navegador e recarregue a página.", hidden: "Mantenha esta página na tela: o telefone para de ouvir quando ela fica oculta." },
+    nl: { refl: "0 VU-referentie", r_auto: "Automatisch", m_vinyle: "Vinyl", inp: "Audio-ingang", dflt: "Standaard", show: "Op de tv", mode: "Weergave", m_halo: "Visualizer", m_vu: "VU-meter", m_analyseur: "Analyzer", m_cretes: "Dansende pieken", vuC: "Kleur van de wijzerplaat", c_creme: "Crème", c_ambre: "Amber", c_nuit: "Nachtblauw", c_noir: "Zwart", st: "Stijl", s_segments: "Segmenten", s_barres: "Dunne balken", s_courbe: "Curve", col: "Kleur", k_ambre: "Amber", k_ivoire: "Ivoor", k_glacier: "Gletsjer", k_pochette: "Kleuren van de hoes", card: "Nummerkaart", d_auto: "Verschijnt en vervaagt", d_toujours: "Altijd zichtbaar", d_jamais: "Verborgen, volledig scherm", note: "Deze metingen zijn bij benadering: ze komen van de microfoon van de telefoon, niet van een meetinstrument. Ze laten het scherm bewegen en zijn niet bedoeld om een installatie af te stellen.", tap: "Het luisteren stopte terwijl de pagina verborgen was. Tik op ‘Luisteren starten’ om verder te gaan.", multi: "Telefoons zetten de microfoon van webpagina's uit als je van app wisselt of het scherm vergrendelt. Houd deze pagina in beeld tijdens het luisteren.", title: "Visualisatie", lead: "De telefoon luistert naar de muziek in de kamer en laat het tv-scherm bewegen. Er verlaat geen geluid de telefoon: alleen de niveaus worden verstuurd.", start: "Luisteren starten", stop: "Luisteren stoppen", tv: "Tv", sens: "Gevoeligheid", awake: "Scherm blijft aan", tips: "Leg de telefoon bij de luidsprekers en laat deze pagina open. Open op de tv de visualisatie via de onderste balk van de app.", connecting: "Verbinden…", ready: "Verbonden", noTv: "Visualisatie gesloten op de tv", off: "Server niet bereikbaar", yes: "Ja", no: "Nee", mic: "De microfoon is geweigerd. Sta hem toe in de browserinstellingen en laad de pagina opnieuw.", hidden: "Houd deze pagina in beeld: de telefoon stopt met luisteren als ze verborgen is." },
+    zh: { refl: "0 VU 参考电平", r_auto: "自动", m_vinyle: "黑胶唱片", inp: "音频输入", dflt: "默认", show: "电视上", mode: "显示", m_halo: "可视化", m_vu: "VU 表", m_analyseur: "频谱分析仪", m_cretes: "舞动山峰", vuC: "表盘颜色", c_creme: "奶油色", c_ambre: "琥珀色", c_nuit: "午夜蓝", c_noir: "黑色", st: "样式", s_segments: "分段", s_barres: "细条", s_courbe: "曲线", col: "颜色", k_ambre: "琥珀色", k_ivoire: "象牙色", k_glacier: "冰川色", k_pochette: "封面颜色", card: "歌曲卡片", d_auto: "出现后淡出", d_toujours: "始终显示", d_jamais: "隐藏，全屏", note: "这些读数只是近似值：它们来自手机麦克风，而不是测量仪器。它们用于让画面动起来，不适合用来调校音响系统。", tap: "页面隐藏期间聆听已停止。轻点“开始聆听”以继续。", multi: "切换应用或锁屏时，手机会关闭网页的麦克风。聆听期间请让此页面保持在屏幕上。", title: "可视化", lead: "手机聆听房间里的音乐，并让电视画面随之律动。声音不会离开手机，只发送电平数据。", start: "开始聆听", stop: "停止聆听", tv: "电视", sens: "灵敏度", awake: "屏幕保持常亮", tips: "把手机放在音箱附近，并保持此页面打开。在电视上，从应用底部栏打开可视化。", connecting: "正在连接…", ready: "已连接", noTv: "电视上的可视化已关闭", off: "无法连接服务器", yes: "是", no: "否", mic: "麦克风权限被拒绝。请在浏览器设置中允许，然后重新加载页面。", hidden: "请让此页面保持在前台：页面隐藏时手机会停止聆听。" },
+    ja: { refl: "0 VU 基準レベル", r_auto: "自動", m_vinyle: "レコード", inp: "オーディオ入力", dflt: "デフォルト", show: "テレビの表示", mode: "表示", m_halo: "ビジュアライザー", m_vu: "VU メーター", m_analyseur: "アナライザー", m_cretes: "ダンシング・ピーク", vuC: "文字盤の色", c_creme: "クリーム", c_ambre: "アンバー", c_nuit: "ミッドナイトブルー", c_noir: "ブラック", st: "スタイル", s_segments: "セグメント", s_barres: "細いバー", s_courbe: "カーブ", col: "色", k_ambre: "アンバー", k_ivoire: "アイボリー", k_glacier: "グレイシャー", k_pochette: "ジャケットの色", card: "曲のカード", d_auto: "表示してから消える", d_toujours: "常に表示", d_jamais: "非表示、全画面", note: "この数値はおおよそのものです。測定器ではなくスマートフォンのマイクで拾っています。画面を動かすためのもので、オーディオの調整には向きません。", tap: "ページが非表示の間、聴き取りが止まりました。「聴き取りを開始」をタップして再開します。", multi: "アプリを切り替えたり画面をロックしたりすると、スマートフォンはウェブページのマイクを止めます。聴き取り中はこのページを表示したままにしてください。", title: "ビジュアライザー", lead: "スマートフォンが部屋の音楽を聴き取り、テレビの画面を動かします。音声はスマートフォンから送信されず、レベルだけが送られます。", start: "聴き取りを開始", stop: "聴き取りを停止", tv: "テレビ", sens: "感度", awake: "画面を点灯したまま", tips: "スマートフォンをスピーカーの近くに置き、このページを開いたままにしてください。テレビでは、アプリの下部バーからビジュアライザーを開きます。", connecting: "接続中…", ready: "接続済み", noTv: "テレビのビジュアライザーは閉じています", off: "サーバーに接続できません", yes: "はい", no: "いいえ", mic: "マイクが拒否されました。ブラウザの設定で許可してから、ページを再読み込みしてください。", hidden: "このページを表示したままにしてください。非表示になると聴き取りが止まります。" },
+    ko: { refl: "0 VU 기준 레벨", r_auto: "자동", m_vinyle: "바이닐", inp: "오디오 입력", dflt: "기본값", show: "TV 화면", mode: "표시", m_halo: "비주얼라이저", m_vu: "VU 미터", m_analyseur: "분석기", m_cretes: "춤추는 봉우리", vuC: "다이얼 색상", c_creme: "크림", c_ambre: "앰버", c_nuit: "미드나잇 블루", c_noir: "블랙", st: "스타일", s_segments: "세그먼트", s_barres: "얇은 막대", s_courbe: "곡선", col: "색상", k_ambre: "앰버", k_ivoire: "아이보리", k_glacier: "글레이셔", k_pochette: "앨범 커버 색상", card: "곡 카드", d_auto: "나타났다 사라짐", d_toujours: "항상 표시", d_jamais: "숨김, 전체 화면", note: "이 수치는 대략적인 값입니다. 측정 장비가 아니라 휴대폰 마이크에서 나온 값이며, 화면을 움직이기 위한 것으로 시스템 조정용이 아닙니다.", tap: "페이지가 숨겨진 동안 듣기가 멈췄습니다. ‘듣기 시작’을 눌러 다시 시작하세요.", multi: "앱을 전환하거나 화면을 잠그면 휴대폰이 웹 페이지의 마이크를 끕니다. 듣는 동안 이 페이지를 화면에 띄워 두세요.", title: "비주얼라이저", lead: "휴대폰이 방 안의 음악을 듣고 TV 화면을 움직입니다. 소리는 휴대폰 밖으로 나가지 않으며 레벨 값만 전송됩니다.", start: "듣기 시작", stop: "듣기 중지", tv: "TV", sens: "감도", awake: "화면 켜짐 유지", tips: "휴대폰을 스피커 가까이에 두고 이 페이지를 열어 두세요. TV에서는 앱 하단 바에서 비주얼라이저를 여세요.", connecting: "연결 중…", ready: "연결됨", noTv: "TV의 비주얼라이저가 닫혀 있음", off: "서버에 연결할 수 없음", yes: "예", no: "아니요", mic: "마이크가 거부되었습니다. 브라우저 설정에서 허용한 뒤 페이지를 새로 고치세요.", hidden: "이 페이지를 화면에 띄워 두세요. 페이지가 숨겨지면 휴대폰이 듣기를 멈춥니다." },
+    ru: { refl: "Опорный уровень 0 VU", r_auto: "Авто", m_vinyle: "Винил", inp: "Аудиовход", dflt: "По умолчанию", show: "На телевизоре", mode: "Отображение", m_halo: "Визуализатор", m_vu: "VU-метр", m_analyseur: "Анализатор", m_cretes: "Танцующие пики", vuC: "Цвет шкалы", c_creme: "Кремовый", c_ambre: "Янтарный", c_nuit: "Тёмно-синий", c_noir: "Чёрный", st: "Стиль", s_segments: "Сегменты", s_barres: "Тонкие полосы", s_courbe: "Кривая", col: "Цвет", k_ambre: "Янтарный", k_ivoire: "Слоновая кость", k_glacier: "Ледник", k_pochette: "Цвета обложки", card: "Карточка трека", d_auto: "Появляется и исчезает", d_toujours: "Всегда видна", d_jamais: "Скрыта, полный экран", note: "Эти значения приблизительны: они идут от микрофона телефона, а не от измерительного прибора. Они оживляют экран и не подходят для настройки системы.", tap: "Прослушивание остановилось, пока страница была скрыта. Нажмите «Начать прослушивание», чтобы продолжить.", multi: "Телефон отключает микрофон веб-страниц при переключении приложений или блокировке экрана. Во время прослушивания держите эту страницу на экране.", title: "Визуализатор", lead: "Телефон слушает музыку в комнате и оживляет экран телевизора. Звук не покидает телефон: передаются только уровни.", start: "Начать прослушивание", stop: "Остановить прослушивание", tv: "Телевизор", sens: "Чувствительность", awake: "Экран не гаснет", tips: "Положите телефон рядом с колонками и не закрывайте эту страницу. На телевизоре откройте визуализатор с нижней панели приложения.", connecting: "Подключение…", ready: "Подключено", noTv: "Визуализатор на телевизоре закрыт", off: "Сервер недоступен", yes: "Да", no: "Нет", mic: "Доступ к микрофону запрещён. Разрешите его в настройках браузера и перезагрузите страницу.", hidden: "Держите эту страницу на экране: когда она скрыта, телефон перестаёт слушать." }
+  };
+  var code = "en";
+  (navigator.languages || [navigator.language || "en"]).some(function (l) { var k = String(l).slice(0, 2).toLowerCase(); if (L[k]) { code = k; return true; } return false; });
+  var T = L[code];
+  document.documentElement.lang = code;
+  document.title = T.title + " · WiiM Now Playing";
+  [].forEach.call(document.querySelectorAll("[data-t]"), function (el) { el.textContent = T[el.getAttribute("data-t")]; });
+  var $ = function (id) { return document.getElementById(id); };
+  $("go").textContent = T.start; $("tvState").textContent = T.connecting;
+
+  // ---- link to the TV through the NAS (a secure socket, or posts if the browser refuses it) ----
+  var ws = null, tvCount = 0, fails = 0, posting = false, postBusy = false;
+  function post(frame) {
+    if (postBusy) { return; }
+    postBusy = true;
+    fetch("/frame", { method: "POST", body: frame, cache: "no-store" }).then(function (r) { return r.json(); })
+      .then(function (j) { tvCount = j.tvs || 0; drawTv(); }).catch(function () { tvCount = 0; drawTv(); })
+      .then(function () { postBusy = false; });
+  }
+  function connect() {
+    if (posting) { return; }
+    var opened = false;
+    ws = new WebSocket("wss://" + location.host + "/phone");
+    ws.binaryType = "arraybuffer";
+    ws.onopen = function () { opened = true; fails = 0; drawTv(); };
+    ws.onmessage = function (e) {
+      if (typeof e.data !== "string") { return; }
+      var j = {}; try { j = JSON.parse(e.data) || {}; } catch (x) { j = {}; }
+      if (j.cur) { Object.keys(cur).forEach(function (k) { if (CH[k].indexOf(j.cur[k]) !== -1) { cur[k] = j.cur[k]; } }); showChoices(); return; }
+      if (j.tvs !== undefined) { tvCount = j.tvs || 0; drawTv(); }
+    };
+    ws.onclose = function () {
+      ws = null; tvCount = 0;
+      if (!opened && ++fails >= 2) { posting = true; post(new Uint8Array([0])); setInterval(function () { if (!on) { post(new Uint8Array([0])); } }, 2000); return; }
+      drawTv(); setTimeout(connect, 2000);
+    };
+  }
+  function drawTv() {
+    var up = posting || (ws && ws.readyState === 1);
+    $("tvDot").className = "dot" + (up && tvCount ? " ok" : up ? " wait" : "");
+    $("tvState").textContent = !up ? (ws ? T.connecting : T.off) : tvCount ? T.ready : T.noTv;
+  }
+  // ---- what the TV shows: chosen here, kept by the TV ----
+  var CH = { mode: ["halo", "vu", "analyseur", "cretes", "vinyle"], vu: ["creme", "ambre", "nuit", "noir"], style: ["segments", "barres", "courbe"], color: ["ambre", "ivoire", "glacier", "pochette"], card: ["auto", "toujours", "jamais"] };
+  CH.ref = ["auto", "-14", "-18", "-20"];
+  var PRE = { mode: "m_", vu: "c_", style: "s_", color: "k_", card: "d_", ref: "r_" }, SEL = { vu: "selVu", ref: "selRef", style: "selSt", color: "selCol", card: "selCard" };
+  var cur = { mode: "vinyle", vu: "creme", style: "segments", color: "ambre", card: "auto", ref: "auto" };
+  try { var saved = JSON.parse(localStorage.getItem("vis") || "{}"); Object.keys(cur).forEach(function (k) { if (CH[k].indexOf(saved[k]) !== -1) { cur[k] = saved[k]; } }); } catch (e) { /* first visit */ }
+  CH.mode.forEach(function (m) {
+    var b = document.createElement("button"); b.className = "mode"; b.setAttribute("data-m", m);
+    b.innerHTML = "<span></span><i></i>"; b.firstChild.textContent = T["m_" + m];
+    b.onclick = function () { choose("mode", m); };
+    $("modes").appendChild(b);
+  });
+  Object.keys(SEL).forEach(function (k) {
+    var el = $(SEL[k]);
+    CH[k].forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = T[PRE[k] + v] || v.replace("-", "\u2212") + " dBFS"; el.appendChild(o); });
+    el.onchange = function () { choose(k, el.value); };
+  });
+  function showChoices() {
+    [].forEach.call(document.querySelectorAll(".mode"), function (b) { b.classList.toggle("sel", b.getAttribute("data-m") === cur.mode); });
+    Object.keys(SEL).forEach(function (k) { $(SEL[k]).value = cur[k]; });
+    $("rowVu").classList.toggle("hide", cur.mode !== "vu");
+    $("rowRef").classList.toggle("hide", cur.mode !== "vu");
+    $("rowSt").classList.toggle("hide", cur.mode !== "analyseur");
+    $("rowCol").classList.toggle("hide", ["analyseur", "cretes"].indexOf(cur.mode) === -1);
+    $("vu").style.display = cur.mode === "vu" ? "block" : "none";
+    $("bars").style.display = cur.mode === "vinyle" ? "none" : "block";
+    $("bars").style.marginTop = cur.mode === "vu" ? "10px" : "0";
+  }
+  function choose(k, v) {
+    cur[k] = v; showChoices();
+    try { localStorage.setItem("vis", JSON.stringify(cur)); } catch (e) { /* private mode */ }
+    var msg = JSON.stringify({ set: cur });
+    if (ws && ws.readyState === 1) { ws.send(msg); } else if (posting) { fetch("/frame", { method: "POST", body: msg, cache: "no-store" }).catch(function () {}); }
+  }
+  showChoices();
+  connect();
+
+  // ---- listening: VU (RMS), peak, and 31 third-octave bands from 20 Hz to 20 kHz ----
+  var NB = 31, ctx = null, an = null, anL = null, anR = null, waveL = null, waveR = null, stream = null, freq = null, wave = null, on = false, gainDb = 0, ceil = -30, ref = -30, bassAvg = 0, lastBeat = 0, wake = null;
+  var CENTERS = [20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000];
+  var bands = new Float32Array(NB), shown = new Float32Array(NB), vuDb = -20, pkDb = -20, needle = -20, vel = 0;
+  $("sens").oninput = function () { gainDb = Number(this.value); };
+  function start() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    var want = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: { ideal: 2 } };
+    if (inputId) { want.deviceId = { exact: inputId }; }
+    navigator.mediaDevices.getUserMedia({ audio: want }).then(function (s) {
+      stream = s;
+      listInputs();
+      an = ctx.createAnalyser(); an.fftSize = 8192; an.smoothingTimeConstant = 0.5; an.minDecibels = -120; an.maxDecibels = -10;
+      var src = ctx.createMediaStreamSource(s), set = s.getAudioTracks()[0] && s.getAudioTracks()[0].getSettings ? s.getAudioTracks()[0].getSettings() : {};
+      src.connect(an);
+      // two channels (an audio interface): one analyser per side for a true left and right meter
+      anL = anR = null;
+      if (set.channelCount >= 2) {
+        var sp = ctx.createChannelSplitter(2);
+        src.connect(sp);
+        anL = ctx.createAnalyser(); anR = ctx.createAnalyser(); anL.fftSize = anR.fftSize = 2048;
+        sp.connect(anL, 0); sp.connect(anR, 1);
+        waveL = new Float32Array(2048); waveR = new Float32Array(2048);
+      }
+      freq = new Float32Array(an.frequencyBinCount); wave = new Float32Array(an.fftSize);
+      on = true; $("go").textContent = T.stop; $("go").classList.add("on"); $("warn").style.display = "none";
+      ctx.resume(); keepAwake();
+    }).catch(function () { $("warn").textContent = T.mic; $("warn").style.display = "block"; if (ctx) { ctx.close(); ctx = null; } });
+  }
+  // ---- the input: the built-in microphone, or an audio interface fed by the WiiM's own output (a line signal) ----
+  var inputId = "";
+  try { inputId = localStorage.getItem("input") || ""; } catch (e) { inputId = ""; }
+  function listInputs() {
+    if (!navigator.mediaDevices.enumerateDevices) { return; }
+    navigator.mediaDevices.enumerateDevices().then(function (all) {
+      var ins = all.filter(function (d) { return d.kind === "audioinput" && d.deviceId !== "default" && d.deviceId !== "communications"; });
+      var el = $("selIn");
+      el.textContent = "";
+      var o = document.createElement("option"); o.value = ""; o.textContent = T.dflt; el.appendChild(o);
+      ins.forEach(function (d, i) { var x = document.createElement("option"); x.value = d.deviceId; x.textContent = d.label || (T.inp + " " + (i + 1)); el.appendChild(x); });
+      el.value = ins.some(function (d) { return d.deviceId === inputId; }) ? inputId : "";
+      $("rowIn").classList.toggle("hide", ins.length < 2);
+    }).catch(function () {});
+  }
+  $("selIn").onchange = function () {
+    inputId = this.value;
+    try { localStorage.setItem("input", inputId); } catch (e) { /* private mode */ }
+    if (on) { stop(); start(); }
+  };
+  function stop() {
+    on = false; $("go").textContent = T.start; $("go").classList.remove("on");
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    if (ctx) { ctx.close(); ctx = null; }
+    if (wake) { wake.release(); wake = null; }
+  }
+  $("go").onclick = function () { if (on) { stop(); } else { start(); } };
+  // keeps the screen on while listening (asked again each time the page comes back)
+  function keepAwake() {
+    if (!navigator.wakeLock || wake) { return; }
+    navigator.wakeLock.request("screen").then(function (w) { wake = w; w.addEventListener("release", function () { wake = null; }); }).catch(function () { wake = null; });
+  }
+  // back from another app: the phone may have cut the microphone, so listening starts again
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || !on) { return; }
+    keepAwake();
+    var dead = !stream || stream.getAudioTracks().every(function (t) { return t.readyState === "ended" || t.muted; });
+    if (ctx && ctx.state !== "running") { ctx.resume(); }
+    if (dead) { stop(); start(); }
+    setTimeout(function () {
+      if (on && ctx && ctx.state === "running") { $("warn").style.display = "none"; return; }
+      stop(); $("warn").textContent = T.tap; $("warn").style.display = "block";
+    }, 1200);
+  });
+
+  var frame2 = new Uint8Array(4 + NB), frame3 = new Uint8Array(6 + NB), frame = frame2, lastSend = 0;
+  function analyse(now) {
+    an.getFloatFrequencyData(freq); an.getFloatTimeDomainData(wave);
+    var hz = ctx.sampleRate / an.fftSize, top = -200, sq = 0, pk = 0, i, k;
+    for (i = 0; i < wave.length; i++) { sq += wave[i] * wave[i]; pk = Math.max(pk, Math.abs(wave[i])); }
+    var rms = 10 * Math.log10(sq / wave.length + 1e-12), peak = 20 * Math.log10(pk + 1e-9);
+    // automatic: the meter's 0 follows the music's loud passages, so any room or volume reads well.
+    // a fixed reference (a line signal): 0 VU is a sine whose peak sits at that many dBFS
+    ref += rms > ref ? (rms - ref) * 0.02 : -0.004;
+    var fixed = cur.ref !== "auto" ? Number(cur.ref) : null;
+    var level = function (r, p) { return fixed !== null ? [r + 3 - fixed + gainDb, p - fixed + gainDb] : [r - ref + 1 + gainDb, p - ref - 3 + gainDb]; };
+    var lv = level(rms, peak); vuDb = lv[0]; pkDb = lv[1];
+    var sides = null;
+    if (anL && anR) {
+      sides = [[anL, waveL], [anR, waveR]].map(function (x) {
+        x[0].getFloatTimeDomainData(x[1]);
+        var s2 = 0, p2 = 0;
+        for (var j = 0; j < x[1].length; j++) { s2 += x[1][j] * x[1][j]; p2 = Math.max(p2, Math.abs(x[1][j])); }
+        return level(10 * Math.log10(s2 / x[1].length + 1e-12), 20 * Math.log10(p2 + 1e-9));
+      });
+    }
+    for (var b = 0; b < NB; b++) {
+      var lo = Math.max(1, Math.floor(CENTERS[b] / 1.1225 / hz)), hi = Math.max(lo + 1, Math.ceil(CENTERS[b] * 1.1225 / hz)), p = 0;
+      for (k = lo; k < hi && k < freq.length; k++) { p += Math.pow(10, freq[k] / 10); }
+      var db = 10 * Math.log10(p + 1e-14) + b * 0.15; // music has less energy up high: a gentle tilt
+      bands[b] = db; if (db > top) { top = db; }
+    }
+    ceil = top > ceil ? top : ceil - 0.03;
+    var hiDb = ceil - gainDb, loDb = hiDb - 48;
+    for (b = 0; b < NB; b++) { bands[b] = Math.max(0, Math.min(1, (bands[b] - loDb) / 48)); }
+    var bass = (bands[3] + bands[4] + bands[5] + bands[6] + bands[7]) / 5;
+    var beat = bass > bassAvg * 1.3 + 0.06 && now - lastBeat > 260;
+    if (beat) { lastBeat = now; }
+    bassAvg = bassAvg * 0.94 + bass * 0.06;
+    var byte = function (d) { return Math.round(Math.max(0, Math.min(1, (d + 20) / 23)) * 255); };
+    // version 2: one level; version 3: left and right levels, then the same bands
+    var out = sides ? frame3 : frame2, at = sides ? 6 : 4;
+    out[0] = sides ? 3 : 2; out[1] = beat ? 1 : 0;
+    if (sides) { out[2] = byte(sides[0][0]); out[3] = byte(sides[0][1]); out[4] = byte(sides[1][0]); out[5] = byte(sides[1][1]); } else { out[2] = byte(vuDb); out[3] = byte(pkDb); }
+    for (b = 0; b < NB; b++) { out[at + b] = Math.round(bands[b] * 255); }
+    frame = out;
+    if (ws && ws.readyState === 1 && now - lastSend > 24 && ws.bufferedAmount < 2048) { ws.send(frame); lastSend = now; }
+    else if (posting && now - lastSend > 30) { post(frame.slice(0)); lastSend = now; }
+  }
+
+  // ---- the phone's own small meter, drawn like the TV's ----
+  var vu = $("vu").getContext("2d"), bars = $("bars").getContext("2d");
+  function ang(d) { var lo = 0.1, hi = Math.pow(10, 3 / 20), v = Math.pow(10, Math.max(-20, Math.min(3, d)) / 20); return ((v - lo) / (hi - lo) * 92 - 46) * Math.PI / 180; }
+  function face() {
+    var W = 800, H = 380, px = 400, py = 560, R = 470, g = vu.createRadialGradient(px, 300, 40, px, 200, 560);
+    g.addColorStop(0, "#f7ebcf"); g.addColorStop(0.6, "#ecdcb6"); g.addColorStop(1, "#c9b385");
+    vu.fillStyle = g; vu.fillRect(0, 0, W, H);
+    vu.lineWidth = 3; vu.strokeStyle = "#231c14"; vu.beginPath(); vu.arc(px, py, R, ang(-20) - Math.PI / 2, ang(0) - Math.PI / 2); vu.stroke();
+    vu.lineWidth = 11; vu.strokeStyle = "#a8291d"; vu.beginPath(); vu.arc(px, py, R + 4, ang(0) - Math.PI / 2, ang(3) - Math.PI / 2); vu.stroke();
+    vu.font = "400 30px -apple-system, Helvetica, Arial, sans-serif"; vu.textAlign = "center"; vu.textBaseline = "middle";
+    [-20, -10, -7, -5, -3, -2, -1, 0, 1, 2, 3].forEach(function (d) {
+      var a = ang(d) - Math.PI / 2; vu.strokeStyle = vu.fillStyle = d > 0 ? "#a8291d" : "#231c14"; vu.lineWidth = 3;
+      vu.beginPath(); vu.moveTo(px + Math.cos(a) * R, py + Math.sin(a) * R); vu.lineTo(px + Math.cos(a) * (R + 22), py + Math.sin(a) * (R + 22)); vu.stroke();
+      vu.fillText(String(Math.abs(d)), px + Math.cos(a) * (R + 50), py + Math.sin(a) * (R + 50));
+    });
+    vu.fillStyle = "#231c14"; vu.font = "300 58px -apple-system, Helvetica, Arial, sans-serif"; vu.fillText("VU", px, 250);
+    return { px: px, py: py, R: R };
+  }
+  function draw(now) {
+    requestAnimationFrame(draw);
+    if (on && an) { analyse(now); }
+    var f = face(), target = on ? vuDb : -21;
+    vel += (ang(target) - ang(needle)) * 0.055; vel *= 0.78;
+    var a = Math.max(ang(-20) - 0.04, Math.min(ang(3) + 0.05, ang(needle) + vel)), deg = a * 180 / Math.PI, v = 0.1 + (deg + 46) / 92 * (Math.pow(10, 0.15) - 0.1);
+    needle = 20 * Math.log10(Math.max(0.0001, v));
+    vu.strokeStyle = "#16110c"; vu.lineWidth = 2.5; vu.beginPath(); vu.moveTo(f.px, f.py); vu.lineTo(f.px + Math.cos(a - Math.PI / 2) * (f.R + 18), f.py + Math.sin(a - Math.PI / 2) * (f.R + 18)); vu.stroke();
+    var lip = vu.createLinearGradient(0, 300, 0, 380); lip.addColorStop(0, "#151413"); lip.addColorStop(1, "#262422"); vu.fillStyle = lip; vu.fillRect(0, 300, 800, 80);
+    bars.fillStyle = "#0b0b0b"; bars.fillRect(0, 0, 800, 220);
+    var rows = 14, pitch = 760 / NB;
+    for (var b = 0; b < NB; b++) {
+      var t = on ? bands[b] : 0; shown[b] += (t - shown[b]) * (t > shown[b] ? 0.6 : 0.16);
+      var lit = Math.round(shown[b] * rows);
+      for (var r = 0; r < rows; r++) {
+        bars.fillStyle = r < lit ? (r >= rows - 2 ? "#e0623b" : r >= rows - 5 ? "#eb9a4a" : "#e9b45f") : "rgba(233,169,79,.08)";
+        bars.fillRect(Math.round(20 + b * pitch), 200 - (r + 1) * 13, Math.round(pitch - 6), 9);
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
