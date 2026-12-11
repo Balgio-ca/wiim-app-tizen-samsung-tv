@@ -7,7 +7,7 @@
   var HOST = "";
   try { HOST = localStorage.getItem("server") || ""; } catch (e) { /* no storage */ }
   var SERVER = "http://" + (HOST || "127.0.0.1") + ":8098";
-  var VERSION = "1.59.0";
+  var VERSION = "1.59.1";
   var VOLUME_STEP = 1;         // one point per press
   var VOLUME_REPEAT_MS = 150;  // slows down a held key
   var ACTION_GAP_MS = 400;     // one press = one skip
@@ -1111,7 +1111,8 @@
     $(p + "Left").textContent = stateAt && duration ? "-" + clock(duration - pos) : "";
     $(p + "Time").style.visibility = duration ? "visible" : "hidden";
     var d = new Date(), m = d.getMinutes();
-    $(p + "Clock").textContent = d.getHours() + " h " + (m < 10 ? "0" : "") + m;
+    var hh = d.getHours(), mm = (m < 10 ? "0" : "") + m;
+    $(p + "Clock").textContent = lang === "fr" ? hh + " h " + mm : lang === "en" ? (hh % 12 || 12) + ":" + mm + (hh < 12 ? " AM" : " PM") : hh + ":" + mm;
   }
   function drawFire() { drawCard("fire"); }
   var FIRE_FILES = ["fire-a.mp4", "fire.mp4"], fireWatch = null;
@@ -1286,7 +1287,7 @@
       var y = (e.claims && e.claims[p] || []).map(function (c) { var v = c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value; return v && v.time ? Number(v.time.slice(1, 5)) : 0; }).filter(Boolean);
       return y.length ? Math.min.apply(null, y) : "";
     };
-    var label = function (e) { var l = e && e.labels || {}; return l.fr ? l.fr.value : l.en ? l.en.value : l.mul ? l.mul.value : ""; };
+    var label = function (e) { var l = e && e.labels || {}; return l[LANG0] ? l[LANG0].value : l.en ? l.en.value : l.fr ? l.fr.value : l.mul ? l.mul.value : ""; };
     var called = function (e, name) {
       var all = [];
       Object.keys(e.labels || {}).forEach(function (k) { all.push(e.labels[k].value); });
@@ -1372,7 +1373,7 @@
     var d = new Date(ts * 1000), now = new Date(), two = function (n) { return (n < 10 ? "0" : "") + n; };
     var day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
     var ago = Math.round((day(now) - day(d)) / 86400000);
-    return (ago === 0 ? tr("Aujourd'hui") : ago === 1 ? tr("Hier") : d.getDate() + " " + tr(["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."][d.getMonth()])) + " " + d.getHours() + " h " + two(d.getMinutes());
+    return (ago === 0 ? tr("Aujourd'hui") : ago === 1 ? tr("Hier") : d.getDate() + " " + tr(["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."][d.getMonth()])) + " " + (lang === "fr" ? d.getHours() + " h " + two(d.getMinutes()) : lang === "en" ? (d.getHours() % 12 || 12) + ":" + two(d.getMinutes()) + (d.getHours() < 12 ? " AM" : " PM") : d.getHours() + ":" + two(d.getMinutes()));
   }
   function openHistory() {
     loadHistory();
@@ -2279,7 +2280,7 @@
     list = null;
     openPage({ id: "tracks", read: function () {
       var wait = opening !== "", q = wait ? [] : lists.queue, now = queueIndex - 1;
-      return { name: wait ? opening : queueName || "Titres", pic: wait ? "" : queuePic || (q[0] && q[0].pic),
+      return { name: wait ? opening : queueName || tr("Titres"), pic: wait ? "" : queuePic || (q[0] && q[0].pic),
         info: wait ? "Chargement..." : q.length ? queueSource + " · " + (queueTotal || q.length) + " titres" + (shuffled() ? " · aléatoire" : "") : "Aucune liste en lecture",
         help: q.length ? "OK : jouer ce titre\nDroite : autres choix" : "", at: now,
         rows: q.map(function (t) {
@@ -3176,7 +3177,7 @@
   // the same daily check counts the TV anonymously (random id, version, language) unless turned off
   var UPDATE_URL = store("updUrl") || "https://wiim-tv-updates.mgexpertisemarketing.workers.dev";
   var BUNDLED = window.WTV_BUNDLED || VERSION, RUNNING_STORED = !!window.WTV_STORED;
-  var NOTES = { "1.59.0": { fr: "Mises à jour depuis l'app, avec retour à la version précédente.\nStatistiques anonymes, que tu peux couper dans Réglages > Système.\nRetour sur l'écran principal ouvre l'album ou la playlist en cours. Trois Retour de suite quittent l'app.", en: "Updates from the app, with a way back to the previous version.\nAnonymous statistics, which you can turn off in Settings > System.\nBack on the playing screen opens the album or playlist being played. Three Back presses in a row leave the app." } };
+  var NOTES = { "1.59.1": { fr: "Mises à jour depuis l'app, avec retour à la version précédente.\nStatistiques anonymes, que tu peux couper dans Réglages > Système.\nRetour sur l'écran principal ouvre l'album ou la playlist en cours. Trois Retour de suite quittent l'app.", en: "Updates from the app, with a way back to the previous version.\nAnonymous statistics, which you can turn off in Settings > System.\nBack on the playing screen opens the album or playlist being played. Three Back presses in a row leave the app." } };
   var upd = { state: "", latest: "", sha: "", bundle: "", busy: false };
   function installId() {
     var id = store("wtv.id");

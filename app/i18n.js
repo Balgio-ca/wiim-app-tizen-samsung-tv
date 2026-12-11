@@ -530,7 +530,7 @@ window.WNP_I18N = {
     "L'adresse IP de l'ordinateur où tourne le serveur WiiM TV avec Docker. OK pour la changer ou chercher le serveur de nouveau. L'app redémarre après le changement.": "The IP address of the computer running the WiiM TV server with Docker. OK to change it or look for the server again. The app restarts after the change.",
     "Test de connexion": "Connection test",
     "OK relance le test.": "OK runs the test again.",
-    "Serveur WiiM TV": "WiiM TV server",
+    "Serveur WiiM Now Playing": "WiiM TV server",
     "Port 8098": "Port 8098",
     "Port 8099": "Port 8099",
     "Port 8097": "Port 8097",
@@ -614,7 +614,8 @@ window.WNP_I18N = {
     "WiiM TV {}, app non officielle pour les télés Samsung. Lecteur : {}{}. Serveur : {}, port 8098.": "WiiM TV {1}, unofficial app for Samsung TVs. Player: {2}{3}. Server: {4}, port 8098.",
     "Serveur WiiM TV": "WiiM TV server",
     "aucun": "none",
-    "Le serveur ne répond pas": "The server does not answer"
+    "Le serveur ne répond pas": "The server does not answer",
+    "Haut et Bas : défiler\nRetour : fermer": "Up and Down: scroll\nBack: close"
   },
   "es": {},
   "it": {},

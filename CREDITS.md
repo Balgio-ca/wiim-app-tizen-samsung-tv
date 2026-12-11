@@ -9,6 +9,6 @@
 - **socket.io client:** MIT License, <https://socket.io>.
 - **QR code generator:** qrcode-generator by Kazuhiko Arase, MIT License. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 
-WiiM is a trademark of Linkplay Technology. Samsung and Tizen are trademarks of Samsung Electronics. This project is not affiliated with, endorsed by or sponsored by either company.
+WiiM and the WiiM logo (used as the app icon) are trademarks of Linkplay Technology Inc. The Hi-Res Audio logo is a trademark of the Japan Audio Society. Samsung and Tizen are trademarks of Samsung Electronics. They do not belong to this project, which is not affiliated with, endorsed by or sponsored by these companies.
 
 The server that talks to the WiiM, WiiM Now Playing by cvdlinden, is under the GPL-3.0 license. This project does not include its code: Docker downloads its image separately.
