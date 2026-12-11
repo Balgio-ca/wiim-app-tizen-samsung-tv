@@ -1,3 +1,7 @@
+// WiiM TV, an app for Samsung TVs (Tizen) that shows and controls a WiiM streamer. MIT License.
+// WiiM and the WiiM logo are trademarks of Linkplay Technology Inc., the Hi-Res Audio logo of the Japan Audio Society,
+// Samsung and Tizen of Samsung Electronics. They belong to their owners: this project is not affiliated with,
+// endorsed by or sponsored by these companies.
 (function () {
   "use strict";
   // a newer downloaded version is about to replace this page: this copy stays still
@@ -7,7 +11,7 @@
   var HOST = "";
   try { HOST = localStorage.getItem("server") || ""; } catch (e) { /* no storage */ }
   var SERVER = "http://" + (HOST || "127.0.0.1") + ":8098";
-  var VERSION = "1.59.1";
+  var VERSION = "1.59.2";
   var VOLUME_STEP = 1;         // one point per press
   var VOLUME_REPEAT_MS = 150;  // slows down a held key
   var ACTION_GAP_MS = 400;     // one press = one skip
@@ -2552,8 +2556,23 @@
       { title: "Visualiseur", art: "visual", sub: VIS_MODES[visMode], help: "Le visualiseur, un VU-mètre, un analyseur ou des crêtes, qui suivent la musique grâce au micro d'un téléphone posé près des enceintes.", run: pageVisual },
       { title: "Télécommande", art: "remote", sub: (MODELS[remoteModel] || MODELS.solar).name + " · touches à changer", help: "Le dessin montre ce que fait chaque touche dans l'app. Certaines touches peuvent faire autre chose, à ton choix.", run: pageRemote },
       { title: "Aide", art: "remote", sub: "Tutoriel, test de connexion, dépannage", help: "Revoir le tutoriel, vérifier que chaque service du serveur répond, et les solutions aux problèmes courants.", run: pageHelp },
-      { title: "Système", art: "settings", sub: "Minuterie, historique, version " + VERSION, help: "La minuterie de sommeil, l'historique d'écoute, la version de l'app et sa réinitialisation.", run: pageSystem }
+      { title: "Système", art: "settings", sub: "Minuterie, historique, version " + VERSION, help: "La minuterie de sommeil, l'historique d'écoute, la version de l'app et sa réinitialisation.", run: pageSystem },
+      { title: "Crédits", art: "settings", sub: "Conception, sources et questions", help: "Qui a fait l'app, d'où viennent les textes, les paroles et le feu, et où écrire pour une question.", run: pageCredits }
     ];
+  }
+  function pageCredits() {
+    openPage({ id: "credits", read: function () {
+      return { name: "Crédits", info: "WiiM TV " + VERSION, art: "settings", help: "Une question, un problème ou une idée ? Écris à wiimapp@balgio.ca.", rows: [
+        { title: "Conception", val: "Mathieu Giosi", help: "WiiM TV est conçue et entretenue par Mathieu Giosi, à Sainte-Sophie, au Québec." },
+        { title: "Questions et idées", val: "wiimapp@balgio.ca", help: "Écris à wiimapp@balgio.ca pour une question, un problème ou une idée. Chaque message est lu." },
+        { title: "Serveur", val: "WiiM Now Playing", help: "Le serveur qui parle au WiiM est WiiM Now Playing de cvdlinden, sous licence GPL-3.0." },
+        { title: "Textes sur les artistes", val: "Wikipédia, Wikidata", help: "Les biographies et les fiches viennent de Wikipédia et de Wikidata, sous licence CC BY-SA." },
+        { title: "Crédits des albums", val: "MusicBrainz", help: "Les notes et les crédits des albums viennent de MusicBrainz, dont les données sont sous licence CC0." },
+        { title: "Paroles", val: "LRCLIB", help: "Les paroles synchronisées viennent de LRCLIB, une base libre et ouverte." },
+        { title: "Feu et crépitement", val: "Pexels", help: "La vidéo du feu et le son du crépitement viennent de Pexels, sous la licence Pexels." },
+        { title: "Code", val: "socket.io, qrcode-generator", help: "Le client socket.io et qrcode-generator de Kazuhiko Arase, tous deux sous licence MIT." }
+      ] };
+    } }, 0);
   }
   function openSettings() {
     list = null;
@@ -2702,7 +2721,7 @@
         { title: "Statistiques anonymes", val: statsOn() ? "Actives" : "Coupées", help: "Une fois par jour, l'app envoie un identifiant tiré au hasard, sa version et sa langue, pour compter combien de télés utilisent WiiM TV. Aucune adresse, aucun nom, rien de ce que tu écoutes. Couper ce réglage arrête l'envoi.", adjust: function () { store("stats", statsOn() ? "0" : "1"); }, run: function () { store("stats", statsOn() ? "0" : "1"); drawList(); } },
         { title: "Adresse du serveur", val: HOST || "Aucune", help: "L'adresse IP de l'ordinateur où tourne le serveur WiiM TV avec Docker. OK pour la changer ou chercher le serveur de nouveau. L'app redémarre après le changement.", run: function () { setupOpen("manual"); } },
         { title: "Infos de diagnostic", val: debugOn ? "Affichées" : "Masquées", help: "Montre la version, la taille de l'écran et de la pochette en haut à droite quand la barre est ouverte, et les messages d'erreur du mode foyer. Utile pour un dépannage, masqué sinon.", adjust: function () { debugOn = !debugOn; store("debug", debugOn ? "1" : "0"); debugApply(); }, run: function () { debugOn = !debugOn; store("debug", debugOn ? "1" : "0"); debugApply(); drawList(); } },
-        { title: "À propos", val: VERSION, help: "WiiM TV " + VERSION + ", app non officielle pour les télés Samsung. Lecteur : " + (deviceName || "inconnu") + (masterIp() ? " (" + masterIp() + ")" : "") + ". Serveur : " + (HOST || "aucun") + ", port 8098." },
+        { title: "À propos", val: VERSION, help: "WiiM TV " + VERSION + ", pour les télés Samsung. Lecteur : " + (deviceName || "inconnu") + (masterIp() ? " (" + masterIp() + ")" : "") + ". Serveur : " + (HOST || "aucun") + ", port 8098." },
         { title: "Langue", val: (LANGS.filter(function (l) { return l.code === lang; })[0] || {}).name || lang, help: "Langue de l'app. « Automatique » suit la langue de la télé.", run: function () {
           openPage({ id: "langue", read: function () {
             var tvName = (LANGS.filter(function (l) { return l.code === tvLang; })[0] || { name: tvLang }).name;
@@ -3010,7 +3029,7 @@
   function setupView() {
     var back = HOST ? [{ t: "Annuler", run: setupClose }] : [];
     if (setupStep === "welcome") {
-      return { title: "Bienvenue dans WiiM TV", text: "L'app a besoin du serveur WiiM TV, installé avec Docker sur un appareil de ton réseau qui reste allumé, comme un NAS ou un Raspberry Pi.\n\nLe guide d'installation est sur GitHub : wiim-app-tizen-samsung-tv.\n\nUne fois par jour, l'app envoie un compte anonyme pour savoir combien de télés l'utilisent. Réglages > Système permet de le couper.",
+      return { title: "Bienvenue dans WiiM TV", text: "L'app a besoin du serveur WiiM TV, installé avec Docker sur un appareil de ton réseau qui reste allumé, comme un NAS ou un Raspberry Pi.\n\nUne fois par jour, l'app envoie un compte anonyme pour savoir combien de télés l'utilisent. Réglages > Système permet de le couper.",
         opts: [{ t: "Chercher le serveur", run: function () { setupGo("search"); } }, { t: "Entrer l'adresse", run: function () { setupGo("manual"); } }].concat(back) };
     }
     if (setupStep === "search") {
@@ -3110,7 +3129,7 @@
   // ---- Settings > Help ----
   function pageHelp() {
     openPage({ id: "aide", read: function () {
-      return { name: "Aide", info: "WiiM TV " + VERSION, art: "remote", help: "Le guide complet, avec l'installation du serveur, est sur GitHub : wiim-app-tizen-samsung-tv.", rows: [
+      return { name: "Aide", info: "WiiM TV " + VERSION, art: "remote", help: "Une question, un problème ou une idée ? Écris à wiimapp@balgio.ca.", rows: [
         { title: "Revoir le tutoriel", help: "Les six écrans du premier démarrage : la barre, la ligne du temps, la bibliothèque, le visualiseur et le mode foyer.", run: tutoOpen },
         { title: "Tester la connexion", help: "Vérifie que chaque service du serveur répond à la télé.", run: pageCheck },
         { title: "Dépannage", help: "Les problèmes les plus courants et leur solution.", run: pageTrouble },
@@ -3177,7 +3196,7 @@
   // the same daily check counts the TV anonymously (random id, version, language) unless turned off
   var UPDATE_URL = store("updUrl") || "https://wiim-tv-updates.mgexpertisemarketing.workers.dev";
   var BUNDLED = window.WTV_BUNDLED || VERSION, RUNNING_STORED = !!window.WTV_STORED;
-  var NOTES = { "1.59.1": { fr: "Mises à jour depuis l'app, avec retour à la version précédente.\nStatistiques anonymes, que tu peux couper dans Réglages > Système.\nRetour sur l'écran principal ouvre l'album ou la playlist en cours. Trois Retour de suite quittent l'app.", en: "Updates from the app, with a way back to the previous version.\nAnonymous statistics, which you can turn off in Settings > System.\nBack on the playing screen opens the album or playlist being played. Three Back presses in a row leave the app." } };
+  var NOTES = { "1.59.2": { fr: "Nouvelle page Crédits dans les réglages, avec l'adresse wiimapp@balgio.ca pour tes questions et tes idées.\nLe premier démarrage et l'aide sont plus simples à lire.", en: "A new Credits page in Settings, with wiimapp@balgio.ca for your questions and ideas.\nThe first start and the help are simpler to read." }, "1.59.1": { fr: "Mises à jour depuis l'app, avec retour à la version précédente.\nStatistiques anonymes, que tu peux couper dans Réglages > Système.\nRetour sur l'écran principal ouvre l'album ou la playlist en cours. Trois Retour de suite quittent l'app.", en: "Updates from the app, with a way back to the previous version.\nAnonymous statistics, which you can turn off in Settings > System.\nBack on the playing screen opens the album or playlist being played. Three Back presses in a row leave the app." } };
   var upd = { state: "", latest: "", sha: "", bundle: "", busy: false };
   function installId() {
     var id = store("wtv.id");

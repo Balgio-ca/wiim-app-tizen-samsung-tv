@@ -4,17 +4,25 @@
 
 The app is not in the Samsung store. You install it yourself from a computer, a phone or a tablet on the same network as the TV, with the free tool [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung). It runs on Windows, macOS, Linux, Android and iOS.
 
-Install the server first: see [Server setup with Docker](docker.md). The app shows nothing without it.
+## Before you start
+
+WiiM TV has two parts, and this page covers the second one:
+
+1. **The server**, a few small Docker containers on a device of your network that stays on (a NAS, a Raspberry Pi or a computer). It talks to the WiiM, keeps the history, serves the fire video and relays the visualizer. Install it first with the [Server setup with Docker](docker.md) guide. Without it, the app shows nothing.
+2. **The TV app**, installed below with Apps2Samsung. Docker is not involved in this part.
+
+**Everything must be on the same network:** the TV, the WiiM, the server, and the computer or phone that runs Apps2Samsung. Most homes have one network and this is automatic. It is not if you have a guest Wi-Fi, separate VLANs, or a second router or access point that makes its own network (its devices get addresses like `192.168.1.x` while the others get `192.168.0.x`). In that case the TV cannot find the server or the WiiM. Put the second router in access point (bridge) mode, or connect everything to the same one. See [Troubleshooting](troubleshooting.md#network).
 
 ## 1. Turn on Developer Mode on the TV
 
-1. On the TV, open **Apps**.
-2. On the remote, type **1 2 3 4 5** quickly. On a remote without digits, use the on-screen number pad.
-3. In the window that opens, turn **Developer mode** to **On**.
-4. In **Host PC IP**, enter the IP address of the computer, phone or tablet that runs Apps2Samsung.
-5. Choose **OK**, then restart the TV: hold the power button of the remote until the Samsung logo shows.
+1. On the TV, open the **Apps** menu.
+2. Press **Down** on the remote to reach the **See all apps** button, and select it.
+3. On that screen, type **1 2 3 4 5** quickly on the remote. On a remote without digits, use the on-screen number pad.
+4. In the window that opens, turn **Developer mode** to **On**.
+5. In **Host PC IP**, enter the IP address of the computer, phone or tablet that runs Apps2Samsung.
+6. Choose **OK**, then restart the TV: hold the power button of the remote until the Samsung logo shows.
 
-If your network has two routers, enter the address of the device as the TV sees it. The [Apps2Samsung FAQ](https://github.com/Apps2Samsung/Apps2Samsung) covers the special cases.
+If your network has two routers, enter the address of the device as the TV sees it. The [Apps2Samsung FAQ](https://github.com/Apps2Samsung/Apps2Samsung) and our [Troubleshooting](troubleshooting.md) page cover the special cases.
 
 ## 2. Download the app
 

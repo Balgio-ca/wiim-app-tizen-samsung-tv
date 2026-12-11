@@ -7,7 +7,7 @@
 // starts a version downloaded with Settings > System > Updates instead of this one, when it is newer;
 // a version that never finishes starting twice in a row is put aside and the previous one comes back
 (function () {
-  var B = "1.59.1";
+  var B = "1.59.2";
   window.WTV_BUNDLED = B;
   function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function s(k, v) { try { if (v === null) { localStorage.removeItem(k); } else { localStorage.setItem(k, v); } } catch (e) { /* full */ } }

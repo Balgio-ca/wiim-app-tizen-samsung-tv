@@ -4,17 +4,25 @@
 
 L'app n'est pas dans la boutique Samsung. Tu l'installes toi-même depuis un ordinateur, un téléphone ou une tablette branché au même réseau que la télé, avec l'outil gratuit [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung). Il fonctionne sur Windows, macOS, Linux, Android et iOS.
 
-Installe d'abord le serveur : voir [Installer le serveur avec Docker](docker.md). Sans lui, l'app n'affiche rien.
+## Avant de commencer
+
+WiiM TV a deux parties, et cette page couvre la deuxième :
+
+1. **Le serveur**, quelques petits conteneurs Docker sur un appareil de ton réseau toujours allumé (un NAS, un Raspberry Pi ou un ordinateur). Il parle au WiiM, garde l'historique, sert la vidéo du feu et relaie le visualiseur. Installe-le d'abord avec le guide [Installer le serveur avec Docker](docker.md). Sans lui, l'app n'affiche rien.
+2. **L'app de la télé**, installée plus bas avec Apps2Samsung. Docker n'intervient pas dans cette partie.
+
+**Tout doit être sur le même réseau :** la télé, le WiiM, le serveur, et l'ordinateur ou le téléphone qui fait tourner Apps2Samsung. Dans la plupart des maisons, il n'y a qu'un réseau et c'est automatique. Ce n'est pas le cas avec un Wi-Fi invité, des VLAN séparés, ou un deuxième routeur ou point d'accès qui crée son propre réseau (ses appareils reçoivent des adresses comme `192.168.1.x` alors que les autres ont `192.168.0.x`). La télé ne trouve alors ni le serveur ni le WiiM. Mets le deuxième routeur en mode point d'accès (pont), ou branche tout sur le même. Voir [Dépannage](troubleshooting.md#réseau).
 
 ## 1. Activer le mode développeur de la télé
 
-1. Sur la télé, ouvre **Applications**.
-2. Sur la télécommande, tape rapidement **1 2 3 4 5**. Avec une télécommande sans chiffres, utilise le pavé numérique à l'écran.
-3. Dans la fenêtre qui s'ouvre, mets **Mode développeur** à **Activé**.
-4. Dans **IP de l'hôte**, entre l'adresse IP de l'appareil qui fait tourner Apps2Samsung.
-5. Choisis **OK**, puis redémarre la télé : garde le bouton d'alimentation enfoncé jusqu'au logo Samsung.
+1. Sur la télé, ouvre le menu **Applications**.
+2. Appuie sur **Bas** sur la télécommande jusqu'au bouton **Voir toutes les applications**, puis sélectionne-le.
+3. Sur cet écran, tape rapidement **1 2 3 4 5** sur la télécommande. Avec une télécommande sans chiffres, utilise le pavé numérique à l'écran.
+4. Dans la fenêtre qui s'ouvre, mets **Mode développeur** à **Activé**.
+5. Dans **IP de l'hôte**, entre l'adresse IP de l'appareil qui fait tourner Apps2Samsung.
+6. Choisis **OK**, puis redémarre la télé : garde le bouton d'alimentation enfoncé jusqu'au logo Samsung.
 
-Si ton réseau a deux routeurs, entre l'adresse de l'appareil telle que la télé la voit. La [FAQ d'Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung) couvre les cas particuliers.
+Si ton réseau a deux routeurs, entre l'adresse de l'appareil telle que la télé la voit. La [FAQ d'Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung) et notre page [Dépannage](troubleshooting.md) couvrent les cas particuliers.
 
 ## 2. Télécharger l'app
 
