@@ -12,10 +12,6 @@ var queueIndex = 0,
   opening = "",
   openingAt = 0;
 
-function esc(v) {
-  return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
 function soap(name, args, done) {
   var x = new XMLHttpRequest(),
     body = "",

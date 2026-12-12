@@ -324,7 +324,7 @@ function setupView() {
       {
         t: "Se connecter",
         run: function () {
-          if (/^\d{1,3}(\.\d{1,3}){3}$/.test(setupAddr)) {
+          if (isIPv4(setupAddr)) {
             setupTry(setupAddr);
           } else {
             setupNote = "Cette adresse n'est pas complète.";

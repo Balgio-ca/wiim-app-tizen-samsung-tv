@@ -32,7 +32,9 @@ export function joinApp(srcDir = join(SRC, "src")) {
   if (!parts.length) {
     throw new Error("no app/src/NN-name.js files");
   }
-  return HEADER + '(function () {\n  "use strict";\n' + parts.map((f) => readFileSync(join(srcDir, f), "utf8")).join("") + "})();\n";
+  // app/lib.js (pure helpers, tested alone) comes first, outside the closure
+  const lib = readFileSync(join(srcDir, "..", "lib.js"), "utf8");
+  return HEADER + lib + '(function () {\n  "use strict";\n' + parts.map((f) => readFileSync(join(srcDir, f), "utf8")).join("") + "})();\n";
 }
 
 // the page stored in the TV for an update: index.html without its loader, i18n.js and app.js inside it;

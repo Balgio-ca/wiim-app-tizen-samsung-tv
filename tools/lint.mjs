@@ -16,7 +16,7 @@ const srcDir = join(ROOT, "app", "src");
 const joined = joinApp(srcDir),
   lines = joined.split("\n");
 const map = [];
-let at = lines.indexOf('  "use strict";') + 1;
+let at = lines.indexOf("(function () {") + 2; // the closure's "use strict" line, after app/lib.js
 for (const f of readdirSync(srcDir)
   .filter((n) => /^\d\d-[a-z0-9-]+\.js$/.test(n))
   .sort()) {

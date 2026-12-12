@@ -1,3 +1,12 @@
+// the pure helpers, from app/lib.js
+var clock = window.WTVLib.clock,
+  newerThan = window.WTVLib.newerThan,
+  sha256 = window.WTVLib.sha256,
+  esc = window.WTVLib.esc,
+  db = window.WTVLib.db,
+  delayWords = window.WTVLib.delayWords,
+  isIPv4 = window.WTVLib.isIPv4;
+
 // a newer downloaded version is about to replace this page: this copy stays still
 if (window.WTV_SKIP && !window.WTV_STORED) {
   return;
@@ -103,14 +112,6 @@ function seconds(t) {
   }
   var n = p[0] * 3600 + p[1] * 60 + parseFloat(p[2]);
   return n > 0 ? n : 0;
-}
-
-function clock(n) {
-  n = Math.max(0, Math.floor(n));
-  var h = Math.floor(n / 3600),
-    m = Math.floor((n % 3600) / 60),
-    s = n % 60;
-  return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s;
 }
 
 var base = 0,

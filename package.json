@@ -14,7 +14,9 @@
     "lint": "node tools/lint.mjs",
     "release-notes": "node tools/release-notes.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "node --test tests/unit/",
+    "pretest": "node tools/build.mjs --no-dist"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
