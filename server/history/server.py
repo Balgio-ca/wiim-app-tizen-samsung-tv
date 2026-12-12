@@ -66,9 +66,35 @@ def load():
         os.replace(tmp, FILE)
 
 
+class Tracker:
+    """Decides when a title has played long enough to be noted. Fed one reading of the player per poll."""
+
+    def __init__(self):
+        self.key, self.played, self.noted = None, 0.0, False
+
+    def update(self, state, t, step, now):
+        """state and t from status(), step: seconds since the last reading. Returns the title to note, or None."""
+        k = (t["title"], t["artist"], t["album"])
+        if k != self.key:
+            self.key, self.played, self.noted = k, 0.0, False
+        elif state == "PLAYING":
+            self.played += step
+        if self.noted or self.played < MIN_PLAY or not t["title"]:
+            return None
+        self.noted = True
+        t = dict(t, time=int(now - self.played))
+        with lock:
+            # a restart in the middle of a title must not write it twice
+            p = items[-1] if items else None
+            if p and (p["title"], p["artist"], p["album"]) == k and t["time"] - p["time"] < 600:
+                return None
+            items.append(t)
+            del items[:-KEEP]
+        return t
+
+
 def watch():
-    key, played, noted, last = None, 0.0, False, time.monotonic()
-    failing = False
+    tracker, last, failing = Tracker(), time.monotonic(), False
     while True:
         now = time.monotonic()
         step, last = min(now - last, POLL * 2), now
@@ -77,23 +103,10 @@ def watch():
             if failing:
                 print("WiiM answers again", flush=True)
             failing = False
-            k = (t["title"], t["artist"], t["album"])
-            if k != key:
-                key, played, noted = k, 0.0, False
-            elif state == "PLAYING":
-                played += step
-            if not noted and played >= MIN_PLAY and t["title"]:
-                noted = True
-                t["time"] = int(time.time() - played)
-                with lock:
-                    # a restart in the middle of a title must not write it twice
-                    p = items[-1] if items else None
-                    same = p and (p["title"], p["artist"], p["album"]) == k and t["time"] - p["time"] < 600
-                    if not same:
-                        items.append(t)
-                        del items[:-KEEP]
-                        with open(FILE, "a", encoding="utf-8") as f:
-                            f.write(json.dumps(t, ensure_ascii=False) + "\n")
+            noted = tracker.update(state, t, step, time.time())
+            if noted:
+                with open(FILE, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(noted, ensure_ascii=False) + "\n")
         except Exception as e:  # player off, network down: try again later
             if not failing:
                 print("WiiM not answering:", type(e).__name__, flush=True)

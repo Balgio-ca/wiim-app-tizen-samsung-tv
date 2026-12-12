@@ -30,6 +30,12 @@ services:
       - TZ=${TZ:-UTC}
     volumes:
       - ./data/server:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8098/',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"]
+      interval: 60s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
 
   history:
     image: python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
@@ -53,6 +59,12 @@ services:
       - ./history/server.py:/app/server.py:ro
       - ./data/history:/data
     command: ["python", "-I", "/app/server.py"]
+    healthcheck:
+      test: ["CMD", "python", "-I", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8099/history', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
 
   fire:
     image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
@@ -74,6 +86,12 @@ services:
       - ./fire/media:/media:ro
     entrypoint: []
     command: ["nginx", "-g", "daemon off;"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8097/health"]
+      interval: 60s
+      timeout: 10s
+      start_period: 10s
+      retries: 3
 
   # runs once: makes the self-signed certificate the phone page needs for its microphone
   certs:
@@ -120,3 +138,9 @@ services:
       - ./visual/phone.html:/app/phone.html:ro
       - ./data/certs:/data:ro
     command: ["python", "-I", "/app/relay.py"]
+    healthcheck:
+      test: ["CMD", "python", "-I", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8101/health', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
