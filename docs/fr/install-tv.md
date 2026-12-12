@@ -24,17 +24,28 @@ WiiM TV a deux parties, et cette page couvre la deuxième :
 
 Si ton réseau a deux routeurs, entre l'adresse de l'appareil telle que la télé la voit. La [FAQ d'Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung) et notre page [Dépannage](troubleshooting.md) couvrent les cas particuliers.
 
-## 2. Télécharger l'app
+## 2. Installer l'app
 
-Télécharge `WiiM-TV-<version>.wgt` dans la [dernière version publiée](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/releases/latest).
+Il y a deux façons de faire, et la première est la plus simple.
 
-## 3. L'installer
+### Option A, recommandée : depuis le catalogue d'Apps2Samsung
 
 1. Ouvre Apps2Samsung et choisis ta télé.
-2. Choisis d'installer un fichier `.wgt` personnalisé, puis le fichier téléchargé.
+2. Ouvre le catalogue, cherche **WiiM TV**, puis choisis **Installer**.
 3. Attends la fin de l'installation : **WiiM TV** apparaît dans les applications de la télé.
 
-## 4. Premier démarrage
+Apps2Samsung télécharge lui-même la dernière version, tu n'as aucun fichier à chercher.
+
+### Option B : avec le fichier `.wgt`
+
+Utile si tu veux une version précise, ou si le catalogue n'est pas offert chez toi.
+
+1. Télécharge `WiiM-TV-<version>.wgt` dans la [dernière version publiée](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/releases/latest).
+2. Ouvre Apps2Samsung et choisis ta télé.
+3. Choisis d'installer un fichier `.wgt` personnalisé, puis le fichier téléchargé.
+4. Attends la fin de l'installation : **WiiM TV** apparaît dans les applications de la télé.
+
+## 3. Premier démarrage
 
 L'app cherche le serveur sur ton réseau. Voir [Brancher l'app de la télé](docker.md#8-brancher-lapp-de-la-télé). Un court tutoriel montre ensuite les touches de la télécommande. Tu peux le revoir dans **Réglages > Aide**.
 
@@ -42,7 +53,7 @@ L'app cherche le serveur sur ton réseau. Voir [Brancher l'app de la télé](doc
 
 Après cette première installation, la plupart des mises à jour se font sans Apps2Samsung. L'app vérifie une fois par jour s'il existe une nouvelle version, puis te demande, l'installe seule ou attend, selon ton choix dans **Réglages > Système > Mises à jour**. La même page permet de revenir à la version précédente, ou à celle installée avec Apps2Samsung. Si une nouvelle version ne démarre pas deux fois de suite, l'app revient seule en arrière.
 
-Quelques mises à jour ont besoin de nouveaux fichiers sur la télé. Leurs notes le disent : installe alors le nouveau `.wgt` avec Apps2Samsung, comme la première fois.
+Quelques mises à jour ont besoin de nouveaux fichiers sur la télé. Leurs notes le disent : réinstalle-la alors avec Apps2Samsung, depuis le catalogue ou avec le nouveau `.wgt`.
 
 ## Statistiques anonymes
 

@@ -148,7 +148,9 @@ Pour de vrais vumètres gauche et droite, branche une interface audio au télép
 ## Installation
 
 1. **Le serveur, avec Docker :** [Installer le serveur](docs/fr/docker.md). Compte une dizaine de minutes.
-2. **L'app de la télé, avec Apps2Samsung :** [Installer l'app sur la télé](docs/fr/install-tv.md). Docker n'intervient pas de ce côté.
+2. **L'app de la télé, avec Apps2Samsung.** Docker n'intervient pas de ce côté. [Installer l'app sur la télé](docs/fr/install-tv.md) présente les deux façons :
+   - **Recommandée :** dans Apps2Samsung, ouvre le catalogue, cherche **WiiM TV** et installe-la, sans fichier à télécharger.
+   - **Autrement,** télécharge `WiiM-TV-<version>.wgt` dans la [dernière version publiée](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/releases/latest) et installe-le comme fichier personnalisé.
 3. Ouvre **WiiM TV** sur la télé. Elle trouve le serveur toute seule.
 
 Quelque chose ne marche pas ? Voir le [Dépannage](docs/fr/troubleshooting.md).

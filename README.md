@@ -158,7 +158,9 @@ For true left and right meters, plug an audio interface into the phone and feed 
 ## Install
 
 1. **The server, with Docker:** [Server setup](docs/docker.md). About ten minutes.
-2. **The TV app, with Apps2Samsung:** [Install the TV app](docs/install-tv.md). No Docker on this side.
+2. **The TV app, with Apps2Samsung.** No Docker on this side. [Install the TV app](docs/install-tv.md) shows both ways:
+   - **Recommended:** in Apps2Samsung, open the catalog, search for **WiiM TV** and install it. No file to download.
+   - **Or** download `WiiM-TV-<version>.wgt` from the [latest release](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/releases/latest) and install it as a custom file.
 3. Open **WiiM TV** on the TV. It finds the server by itself.
 
 Something does not work? See [Troubleshooting](docs/troubleshooting.md).

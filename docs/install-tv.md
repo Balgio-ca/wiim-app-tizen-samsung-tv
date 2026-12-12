@@ -24,17 +24,28 @@ WiiM TV has two parts, and this page covers the second one:
 
 If your network has two routers, enter the address of the device as the TV sees it. The [Apps2Samsung FAQ](https://github.com/Apps2Samsung/Apps2Samsung) and our [Troubleshooting](troubleshooting.md) page cover the special cases.
 
-## 2. Download the app
+## 2. Install the app
 
-Download `WiiM-TV-<version>.wgt` from the [latest release](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/releases/latest).
+There are two ways. The first is the simplest.
 
-## 3. Install it
+### Option A, recommended: from the Apps2Samsung catalog
 
 1. Open Apps2Samsung and select your TV.
-2. Choose to install a custom `.wgt` file and pick the file you downloaded.
+2. Open the catalog, search for **WiiM TV**, then choose **Install**.
 3. Wait for the end of the install. **WiiM TV** shows up in the TV's apps.
 
-## 4. First start
+Apps2Samsung downloads the latest version by itself, so there is no file to fetch.
+
+### Option B: from the `.wgt` file
+
+Use it if you want a specific version, or if the catalog is not available to you.
+
+1. Download `WiiM-TV-<version>.wgt` from the [latest release](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/releases/latest).
+2. Open Apps2Samsung and select your TV.
+3. Choose to install a custom `.wgt` file and pick the file you downloaded.
+4. Wait for the end of the install. **WiiM TV** shows up in the TV's apps.
+
+## 3. First start
 
 The app looks for the server on your network. See [Connect the TV app](docker.md#8-connect-the-tv-app). A short tutorial then shows the remote keys. You can open it again in **Settings > Help**.
 
@@ -42,7 +53,7 @@ The app looks for the server on your network. See [Connect the TV app](docker.md
 
 After this first install, you no longer need Apps2Samsung for most updates. The app checks once a day for a new version, then asks you, installs it by itself, or waits, as you choose in **Settings > System > Updates**. The same page lets you go back to the previous version, or to the one installed with Apps2Samsung. If a new version fails to start twice in a row, the app goes back by itself.
 
-A few updates need new files on the TV. Their release notes say so: install the new `.wgt` with Apps2Samsung, as the first time.
+A few updates need new files on the TV. Their release notes say so: install it again with Apps2Samsung, from the catalog or with the new `.wgt`.
 
 ## Anonymous statistics
 
