@@ -3,7 +3,8 @@
 //   build/app/          index.html, config.xml, app.js (app/src/*.js joined in order), i18n.js, qrcode.js, socket.io.min.js, icon.png
 //   dist/WiiM-TV-<version>.wgt   the TV package, installed with Apps2Samsung or Tizen Studio
 //   dist/app-bundle.json + .sha256   the in-app update: the page stored whole in the TV (see makeBundle)
-// Usage: node tools/build.mjs [--no-dist] [--fr "notes"] [--en "notes"]
+// The version comes from package.json only, the release notes from app/notes.json only.
+// Usage: node tools/build.mjs [--no-dist] [--release]   (--release: fails when this version has no notes)
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -20,11 +21,6 @@ const HEADER = `// WiiM TV, an app for Samsung TVs (Tizen) that shows and contro
 // Samsung and Tizen of Samsung Electronics. They belong to their owners: this project is not affiliated with,
 // endorsed by or sponsored by these companies.
 `;
-
-function arg(name, fallback) {
-  const i = process.argv.indexOf(name);
-  return i === -1 ? fallback : process.argv[i + 1];
-}
 
 // app/src/*.js are parts of one closure: they share its variables, so they are joined, not imported
 export function joinApp(srcDir = join(SRC, "src")) {
@@ -55,16 +51,33 @@ export function makeBundle(dir, notes) {
   return { version, body, sha256: createHash("sha256").update(body).digest("hex") };
 }
 
+export function readVersion() {
+  const version = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
+  if (!/^\d+\.\d+\.\d+$/.test(version)) { throw new Error("package.json version must be MAJOR.MINOR.PATCH: " + version); }
+  return version;
+}
+
+export function readNotes() {
+  return JSON.parse(readFileSync(join(SRC, "notes.json"), "utf8"));
+}
+
 function main() {
-  const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
-  const version = pkg.version;
+  const version = readVersion(), notes = readNotes();
+  const mine = notes[version];
+  if (!mine || !mine.fr || !mine.en) {
+    if (process.argv.includes("--release")) { throw new Error("app/notes.json has no fr and en notes for " + version); }
+    console.warn("warning: app/notes.json has no notes for " + version + " yet");
+  }
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
-  const stamp = (text) => text.split("__VERSION__").join(version);
+  const stamp = (text) => text.split("__VERSION__").join(version).split("/*__NOTES__*/ {}").join(JSON.stringify(notes));
   for (const f of STATIC) {
     if (/\.(html|xml|js)$/.test(f)) { writeFileSync(join(OUT, f), stamp(readFileSync(join(SRC, f), "utf8"))); } else { copyFileSync(join(SRC, f), join(OUT, f)); }
   }
   writeFileSync(join(OUT, "app.js"), stamp(joinApp()));
+  for (const f of ["index.html", "config.xml", "app.js"]) {
+    if (/__VERSION__|__NOTES__/.test(readFileSync(join(OUT, f), "utf8"))) { throw new Error(f + " still has a placeholder"); }
+  }
   console.log("build/app: WiiM TV " + version);
   if (process.argv.includes("--no-dist")) { return; }
 
@@ -72,7 +85,7 @@ function main() {
   const wgt = join(DIST, "WiiM-TV-" + version + ".wgt");
   if (existsSync(wgt)) { rmSync(wgt); }
   execFileSync("zip", ["-qX", wgt, ...WGT_FILES], { cwd: OUT });
-  const b = makeBundle(OUT, { fr: arg("--fr", ""), en: arg("--en", "") });
+  const b = makeBundle(OUT, { fr: mine ? mine.fr : "", en: mine ? mine.en : "" });
   writeFileSync(join(DIST, "app-bundle.json"), b.body);
   writeFileSync(join(DIST, "app-bundle.sha256"), b.sha256 + "  app-bundle.json\n");
   console.log("dist: " + wgt.slice(ROOT.length + 1) + ", app-bundle.json " + b.body.length + " bytes " + b.sha256);

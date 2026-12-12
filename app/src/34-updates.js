@@ -2,7 +2,7 @@
   // the same daily check counts the TV anonymously (random id, version, language) unless turned off
   var UPDATE_URL = store("updUrl") || "https://wiim-tv-updates.mgexpertisemarketing.workers.dev";
   var BUNDLED = window.WTV_BUNDLED || VERSION, RUNNING_STORED = !!window.WTV_STORED;
-  var NOTES = { "1.59.3": { fr: "Au premier démarrage, si l'app ne trouve aucun serveur, un code QR ouvre le guide d'installation sur ton téléphone.\nLa bulle de la file d'attente est maintenant traduite.", en: "On first start, when the app finds no server, a QR code opens the install guide on your phone.\nThe queue button's tooltip is now translated." }, "1.59.2": { fr: "Nouvelle page Crédits dans les réglages, avec l'adresse wiimapp@balgio.ca pour tes questions et tes idées.\nLe premier démarrage et l'aide sont plus simples à lire.", en: "A new Credits page in Settings, with wiimapp@balgio.ca for your questions and ideas.\nThe first start and the help are simpler to read." }, "1.59.1": { fr: "Mises à jour depuis l'app, avec retour à la version précédente.\nStatistiques anonymes, que tu peux couper dans Réglages > Système.\nRetour sur l'écran principal ouvre l'album ou la playlist en cours. Trois Retour de suite quittent l'app.", en: "Updates from the app, with a way back to the previous version.\nAnonymous statistics, which you can turn off in Settings > System.\nBack on the playing screen opens the album or playlist being played. Three Back presses in a row leave the app." } };
+  var NOTES = /*__NOTES__*/ {}; // filled by tools/build.mjs from app/notes.json
   var upd = { state: "", latest: "", sha: "", bundle: "", busy: false };
   function installId() {
     var id = store("wtv.id");
