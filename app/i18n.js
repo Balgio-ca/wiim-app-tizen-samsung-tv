@@ -632,7 +632,9 @@ window.WNP_I18N = {
     "Code": "Code",
     "Le client socket.io et qrcode-generator de Kazuhiko Arase, tous deux sous licence MIT.": "The socket.io client and qrcode-generator by Kazuhiko Arase, both under the MIT License.",
     "L'app a besoin du serveur WiiM TV, installé avec Docker sur un appareil de ton réseau qui reste allumé, comme un NAS ou un Raspberry Pi.\n\nUne fois par jour, l'app envoie un compte anonyme pour savoir combien de télés l'utilisent. Réglages > Système permet de le couper.": "The app needs the WiiM TV server, installed with Docker on a device of your network that stays on, such as a NAS or a Raspberry Pi.\n\nOnce a day, the app sends an anonymous count to know how many TVs use it. Settings > System lets you turn it off.",
-    "WiiM TV {}, pour les télés Samsung. Lecteur : {}{}. Serveur : {}, port 8098.": "WiiM TV {1}, for Samsung TVs. Player: {2}{3}. Server: {4}, port 8098."
+    "WiiM TV {}, pour les télés Samsung. Lecteur : {}{}. Serveur : {}, port 8098.": "WiiM TV {1}, for Samsung TVs. Player: {2}{3}. Server: {4}, port 8098.",
+    "File d’attente": "Queue",
+    "Pas encore de serveur ? Vise ce code avec ton téléphone pour ouvrir le guide qui l'installe en quelques minutes.": "No server yet? Point your phone at this code to open the guide that installs it in a few minutes."
   },
   "es": {},
   "it": {},

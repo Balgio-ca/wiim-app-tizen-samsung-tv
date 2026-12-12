@@ -7,7 +7,7 @@
 // starts a version downloaded with Settings > System > Updates instead of this one, when it is newer;
 // a version that never finishes starting twice in a row is put aside and the previous one comes back
 (function () {
-  var B = "1.59.2";
+  var B = "1.59.3";
   window.WTV_BUNDLED = B;
   function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function s(k, v) { try { if (v === null) { localStorage.removeItem(k); } else { localStorage.setItem(k, v); } } catch (e) { /* full */ } }
@@ -398,6 +398,10 @@
   #suText { font-size: 32px; line-height: 48px; margin-top: 30px; color: rgba(255, 255, 255, .75); white-space: pre-line; }
   #suText.busy::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 18px; border-radius: 50%; background: #FFB45D; animation: suPulse 1.2s ease-in-out infinite; }
   @keyframes suPulse { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+  #suQr { display: none; align-items: center; margin-top: 46px; }
+  #suQr.on { display: flex; }
+  #suQr img { flex: none; width: 220px; height: 220px; border-radius: 8px; margin-right: 34px; }
+  #suQrText { font-size: 28px; line-height: 40px; color: rgba(255, 255, 255, .75); }
   #suRight { position: absolute; left: 1040px; top: 190px; width: 760px; }
   .suOpt { height: 96px; line-height: 96px; padding-left: 40px; margin-bottom: 18px; font-size: 36px; border-radius: 12px; background: rgba(255, 255, 255, .07); }
   .suOpt.focus, .suKey.focus { background: #fff; color: #0c0e11; }
@@ -457,7 +461,7 @@
 Retour : fermer</div><div id="ficheText"><div id="ficheBody"></div></div></div>
     <div id="library" class="page"><div id="shelves"></div></div>
     <div id="list" class="page"><div id="listSide"><div id="listArt" class="gone"></div><img id="listPic" alt=""><div id="listName"></div><div id="listInfo"></div><div id="listHelp"></div></div><div id="rows"></div></div>
-    <div id="setup" class="page"><div id="suLeft"><div id="suBrand">WIIM TV</div><div id="suTitle"></div><div id="suText"></div></div><div id="suRight"></div></div>
+    <div id="setup" class="page"><div id="suLeft"><div id="suBrand">WIIM TV</div><div id="suTitle"></div><div id="suText"></div><div id="suQr"><img alt=""><div id="suQrText"></div></div></div><div id="suRight"></div></div>
     <div id="tuto"><div id="tutoCard"><div id="tutoStep"></div><div id="tutoTitle"></div><div id="tutoText"></div><div id="tutoDots"></div><div id="tutoHint"></div></div></div>
     <div id="wait"><div id="waitText" data-i18n>Connexion au serveur...</div><div id="diag"></div></div>
     <div id="osd"><div id="osdText"></div><div id="bar" class="gone"><i id="fill"></i></div></div>

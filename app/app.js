@@ -11,7 +11,7 @@
   var HOST = "";
   try { HOST = localStorage.getItem("server") || ""; } catch (e) { /* no storage */ }
   var SERVER = "http://" + (HOST || "127.0.0.1") + ":8098";
-  var VERSION = "1.59.2";
+  var VERSION = "1.59.3";
   var VOLUME_STEP = 1;         // one point per press
   var VOLUME_REPEAT_MS = 150;  // slows down a held key
   var ACTION_GAP_MS = 400;     // one press = one skip
@@ -3033,7 +3033,7 @@
         opts: [{ t: "Chercher le serveur", run: function () { setupGo("search"); } }, { t: "Entrer l'adresse", run: function () { setupGo("manual"); } }].concat(back) };
     }
     if (setupStep === "search") {
-      return { title: "Recherche du serveur", text: setupNote, busy: setupScanning,
+      return { title: "Recherche du serveur", text: setupNote, busy: setupScanning, qr: !setupScanning && !setupFound.length,
         opts: setupFound.map(function (h) { return { t: "Serveur à " + h, run: function () { setupTry(h); } }; })
           .concat(setupScanning ? [] : [{ t: "Chercher de nouveau", run: setupScan }])
           .concat([{ t: "Entrer l'adresse", run: function () { setupGo("manual"); } }]).concat(back) };
@@ -3052,6 +3052,7 @@
     $("suTitle").textContent = tr(v.title);
     $("suText").textContent = tr(v.pad ? v.text : v.text || "");
     $("suText").classList.toggle("busy", !!v.busy);
+    setupQr(!!v.qr);
     box.textContent = "";
     var count = (v.pad ? PAD.length : 0) + v.opts.length;
     setupAt = Math.max(0, Math.min(count - 1, setupAt));
@@ -3068,7 +3069,18 @@
     v.opts.forEach(function (o) { box.appendChild(make("div", "suOpt" + (n++ === setupAt ? " focus" : ""), tr(o.t))); });
     setupCur = v;
   }
-  var setupCur = null;
+  var setupCur = null, setupQrFor = "";
+  // no server found: a QR code opens the server install guide on a phone, in French or in English
+  var GUIDE_URL = "https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/blob/main/docs/";
+  function setupQr(on) {
+    $("suQr").classList.toggle("on", on);
+    if (!on || typeof qrcode !== "function") { return; }
+    var url = GUIDE_URL + (lang === "fr" ? "fr/" : "") + "docker.md";
+    if (setupQrFor !== url) {
+      try { document.querySelector("#suQr img").src = qrSvg(url); setupQrFor = url; } catch (e) { $("suQr").classList.remove("on"); return; }
+    }
+    $("suQrText").textContent = tr("Pas encore de serveur ? Vise ce code avec ton téléphone pour ouvrir le guide qui l'installe en quelques minutes.");
+  }
   function setupKey(code) {
     var v = setupCur || setupView(), pad = v.pad ? PAD.length : 0, count = pad + v.opts.length;
     if (code === KEY.BACK) {
@@ -3181,14 +3193,18 @@
 
   // the phone page's QR code, drawn for this network's server address
   var visQrFor = "";
+  // a QR code as an SVG data URL, light on dark like the rest of the app
+  function qrSvg(text) {
+    var q = qrcode(0, "M"); q.addData(text); q.make();
+    var n = q.getModuleCount(), d = "";
+    for (var y = 0; y < n; y++) { for (var x = 0; x < n; x++) { if (q.isDark(y, x)) { d += "M" + x + " " + y + "h1v1h-1z"; } } }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ' + (n + 4) + " " + (n + 4) + '" shape-rendering="crispEdges"><rect x="-2" y="-2" width="' + (n + 4) + '" height="' + (n + 4) + '" fill="#f6f1ea"/><path fill="#14110e" d="' + d + '"/></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
   function visQr() {
     if (visQrFor === VIS_PAGE || typeof qrcode !== "function") { return; }
     try {
-      var q = qrcode(0, "M"); q.addData("http://" + VIS_PAGE); q.make();
-      var n = q.getModuleCount(), d = "";
-      for (var y = 0; y < n; y++) { for (var x = 0; x < n; x++) { if (q.isDark(y, x)) { d += "M" + x + " " + y + "h1v1h-1z"; } } }
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ' + (n + 4) + " " + (n + 4) + '" shape-rendering="crispEdges"><rect x="-2" y="-2" width="' + (n + 4) + '" height="' + (n + 4) + '" fill="#f6f1ea"/><path fill="#14110e" d="' + d + '"/></svg>';
-      document.querySelector("#visHelp img").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      document.querySelector("#visHelp img").src = qrSvg("http://" + VIS_PAGE);
       visQrFor = VIS_PAGE;
     } catch (e) { /* the address stays written under the code */ }
   }
@@ -3196,7 +3212,7 @@
   // the same daily check counts the TV anonymously (random id, version, language) unless turned off
   var UPDATE_URL = store("updUrl") || "https://wiim-tv-updates.mgexpertisemarketing.workers.dev";
   var BUNDLED = window.WTV_BUNDLED || VERSION, RUNNING_STORED = !!window.WTV_STORED;
-  var NOTES = { "1.59.2": { fr: "Nouvelle page Crédits dans les réglages, avec l'adresse wiimapp@balgio.ca pour tes questions et tes idées.\nLe premier démarrage et l'aide sont plus simples à lire.", en: "A new Credits page in Settings, with wiimapp@balgio.ca for your questions and ideas.\nThe first start and the help are simpler to read." }, "1.59.1": { fr: "Mises à jour depuis l'app, avec retour à la version précédente.\nStatistiques anonymes, que tu peux couper dans Réglages > Système.\nRetour sur l'écran principal ouvre l'album ou la playlist en cours. Trois Retour de suite quittent l'app.", en: "Updates from the app, with a way back to the previous version.\nAnonymous statistics, which you can turn off in Settings > System.\nBack on the playing screen opens the album or playlist being played. Three Back presses in a row leave the app." } };
+  var NOTES = { "1.59.3": { fr: "Au premier démarrage, si l'app ne trouve aucun serveur, un code QR ouvre le guide d'installation sur ton téléphone.\nLa bulle de la file d'attente est maintenant traduite.", en: "On first start, when the app finds no server, a QR code opens the install guide on your phone.\nThe queue button's tooltip is now translated." }, "1.59.2": { fr: "Nouvelle page Crédits dans les réglages, avec l'adresse wiimapp@balgio.ca pour tes questions et tes idées.\nLe premier démarrage et l'aide sont plus simples à lire.", en: "A new Credits page in Settings, with wiimapp@balgio.ca for your questions and ideas.\nThe first start and the help are simpler to read." }, "1.59.1": { fr: "Mises à jour depuis l'app, avec retour à la version précédente.\nStatistiques anonymes, que tu peux couper dans Réglages > Système.\nRetour sur l'écran principal ouvre l'album ou la playlist en cours. Trois Retour de suite quittent l'app.", en: "Updates from the app, with a way back to the previous version.\nAnonymous statistics, which you can turn off in Settings > System.\nBack on the playing screen opens the album or playlist being played. Three Back presses in a row leave the app." } };
   var upd = { state: "", latest: "", sha: "", bundle: "", busy: false };
   function installId() {
     var id = store("wtv.id");
