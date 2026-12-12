@@ -24,9 +24,32 @@ var TUTO = [
   ],
   ["Besoin d'aide ?", "Réglages > Aide rassemble ce tutoriel, un test de connexion et les solutions aux problèmes courants."]
 ];
+// the card keeps the tutorial's size; the notes of a version make it as tall as their text, up to the whole screen
+function fitCard(text) {
+  var card = $("tutoCard").style,
+    words = $("tutoText").style;
+  card.top = card.height = words.fontSize = words.lineHeight = "";
+  if (!text) {
+    return;
+  }
+  var size = 34;
+  for (;;) {
+    words.fontSize = size + "px";
+    words.lineHeight = Math.round(size * 1.5) + "px";
+    var h = 240 + $("tutoText").offsetHeight + 150;
+    if (h <= 1040 || size <= 22) {
+      h = Math.max(640, Math.min(1040, h));
+      card.height = h + "px";
+      card.top = Math.round((1080 - h) / 2) + "px";
+      return;
+    }
+    size -= 2;
+  }
+}
 function tutoOpen() {
   tutoOn = true;
   tutoAt = 0;
+  fitCard(false);
   $("tuto").classList.add("on");
   drawTuto();
 }

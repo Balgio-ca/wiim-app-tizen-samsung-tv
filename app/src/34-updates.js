@@ -279,6 +279,7 @@ function newsOpen(v) {
     .join("\n");
   $("tutoHint").textContent = tr("OK : fermer");
   $("tutoDots").textContent = "";
+  fitCard(true);
 }
 function updStart() {
   store("upd.ok", VERSION);

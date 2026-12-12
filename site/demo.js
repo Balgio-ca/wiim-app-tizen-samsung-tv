@@ -472,7 +472,7 @@
         var doc = frame.contentDocument;
         // no server here: the "connecting" screen of the TV would sit on top of the demo
         var st = doc.createElement("style");
-        st.textContent = "#wait{display:none!important}";
+        st.textContent = "#wait{display:none!important}html,body{touch-action:manipulation}";
         doc.head.appendChild(st);
         // Esc and Backspace stand for the Back key of the remote
         doc.addEventListener(

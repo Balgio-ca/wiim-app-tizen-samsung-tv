@@ -12,7 +12,14 @@
 * {
   box-sizing: border-box;
 }
+button,
+a,
+.screen {
+  touch-action: manipulation;
+}
 html {
+  /* a fast double tap on the remote must press twice, not zoom (iOS) */
+  touch-action: manipulation;
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
