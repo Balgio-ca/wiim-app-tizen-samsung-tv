@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Suggest or vote for an idea
+    url: https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/discussions/categories/ideas
+    about: New features, other TVs (Android TV, Roku, LG, Apple TV), Home Assistant. Upvote what you want.
   - name: Setup guides
     url: https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/blob/main/docs/docker.md
     about: Server install, TV install and troubleshooting

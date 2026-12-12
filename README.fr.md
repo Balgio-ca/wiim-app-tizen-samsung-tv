@@ -2,7 +2,7 @@
 
 **WiiM TV** fait d'une télé intelligente Samsung (Tizen) un écran « en cours de lecture » et une télécommande complète pour ton lecteur WiiM, avec un tourne-disque réaliste, des vumètres, un analyseur de spectre et un mode foyer. Elle fonctionne avec un petit serveur que tu héberges toi-même avec Docker.
 
-**[Essayer la démo et l'installation guidée](https://balgio-ca.github.io/wiim-app-tizen-samsung-tv/)** (en anglais) · [English version](README.md) · [Installation](#installation) · [Dépannage](docs/fr/troubleshooting.md) · [Proposer une idée ou signaler un problème](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new/choose) · Questions : **wiimapp@balgio.ca**
+**[Essayer la démo et l'installation guidée](https://balgio-ca.github.io/wiim-app-tizen-samsung-tv/)** (en anglais) · [English version](README.md) · [Installation](#installation) · [Dépannage](docs/fr/troubleshooting.md) · [Voter pour des idées](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/discussions/categories/ideas) · [Signaler un problème](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new/choose) · Questions : **wiimapp@balgio.ca**
 
 Les captures sont en anglais. L'app est aussi complète en français.
 
@@ -170,7 +170,7 @@ Quelque chose ne marche pas ? Voir le [Dépannage](docs/fr/troubleshooting.md).
 L'app grandit avec ceux qui l'utilisent. Dis-nous ce qui marche, ce qui brise et ce que tu aimerais voir :
 
 - **Un problème ?** [Ouvre un rapport de bogue](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new?template=bug_report.md) avec ton modèle de télé, ton modèle de WiiM et ce qui s'est passé.
-- **Une idée ?** [Propose une fonction](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new?template=feature_request.md). On lit chaque demande, on l'évalue et on planifie les meilleures.
+- **Une idée ?** [Propose-la ou vote dans Ideas](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/discussions/categories/ideas) : Android TV, Roku, LG, Apple TV, Home Assistant et plus encore. On regarde d'abord les idées qui ont le plus de votes. Tu peux écrire en français.
 - **Une traduction à corriger ?** Ouvre une demande ou une « pull request » sur `app/i18n.js`.
 - **Une question ?** Écris à **wiimapp@balgio.ca**.
 

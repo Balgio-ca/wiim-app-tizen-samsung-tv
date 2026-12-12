@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Bugs and ideas go in the [issues](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues); questions to wiimapp@balgio.ca.
+Thanks for helping. Bugs go in the [issues](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues), ideas and votes in [Ideas](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/discussions/categories/ideas); questions to wiimapp@balgio.ca.
 
 ## The layout
 

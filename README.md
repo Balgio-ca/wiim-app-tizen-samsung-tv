@@ -2,7 +2,7 @@
 
 **WiiM TV** turns a Samsung Smart TV (Tizen) into a now playing screen and a full remote for your WiiM streamer, with a realistic vinyl turntable, VU meters, a spectrum analyzer and a fireplace mode. It runs with a small server you host yourself with Docker.
 
-**[Try the live demo and the guided install](https://balgio-ca.github.io/wiim-app-tizen-samsung-tv/)** · [Version française](README.fr.md) · [Install](#install) · [Troubleshooting](docs/troubleshooting.md) · [Suggest an idea or report a bug](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new/choose) · Questions: **wiimapp@balgio.ca**
+**[Try the live demo and the guided install](https://balgio-ca.github.io/wiim-app-tizen-samsung-tv/)** · [Version française](README.fr.md) · [Install](#install) · [Troubleshooting](docs/troubleshooting.md) · [Vote for ideas](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/discussions/categories/ideas) · [Report a bug](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new/choose) · Questions: **wiimapp@balgio.ca**
 
 ![Now playing](docs/images/now-playing.jpg)
 
@@ -180,7 +180,7 @@ Something does not work? See [Troubleshooting](docs/troubleshooting.md).
 This app grows with its users. Tell us what works, what breaks and what you would like to see:
 
 - **A bug?** [Open a bug report](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new?template=bug_report.md) with your TV model, your WiiM model and what happened.
-- **An idea?** [Suggest a feature](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new?template=feature_request.md). We read every request, weigh it and plan the best ones.
+- **An idea?** [Post it or vote in Ideas](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/discussions/categories/ideas): Android TV, Roku, LG, Apple TV, Home Assistant and more. We look at the most voted ideas first.
 - **A translation fix?** Open an issue or a pull request on `app/i18n.js`.
 - **A question?** Write to **wiimapp@balgio.ca**.
 - **Code?** Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
