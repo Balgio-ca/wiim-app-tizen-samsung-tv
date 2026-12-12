@@ -2,7 +2,7 @@
 
 What changed in each version of WiiM TV. The notes shown in the app come from `app/notes.json`.
 
-## Unreleased
+## 1.60.0
 
 - The app says "server" instead of "NAS": the server can run on any computer.
 - Typing the server's address refuses a part above 255.

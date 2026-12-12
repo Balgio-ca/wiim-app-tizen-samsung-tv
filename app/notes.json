@@ -1,4 +1,8 @@
 {
+  "1.60.0": {
+    "fr": "L'app parle maintenant du serveur plutôt que du NAS, puisqu'il peut rouler sur n'importe quel ordinateur.\nL'adresse du serveur tapée à la télécommande refuse un nombre plus grand que 255.\nLes commandes envoyées au WiiM gèrent de nouveau les titres qui contiennent des guillemets.",
+    "en": "The app now speaks of the server rather than the NAS, since it can run on any computer.\nThe server address typed with the remote refuses a number above 255.\nCommands sent to the WiiM handle titles with quotation marks again."
+  },
   "1.59.3": {
     "fr": "Au premier démarrage, si l'app ne trouve aucun serveur, un code QR ouvre le guide d'installation sur ton téléphone.\nLa bulle de la file d'attente est maintenant traduite.",
     "en": "On first start, when the app finds no server, a QR code opens the install guide on your phone.\nThe queue button's tooltip is now translated."
