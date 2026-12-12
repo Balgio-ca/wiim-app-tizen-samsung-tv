@@ -9,3 +9,7 @@ updates/node_modules/
 updates/.dev.vars
 dist/
 *.wgt
+build/
+node_modules/
+test-results/
+playwright-report/
