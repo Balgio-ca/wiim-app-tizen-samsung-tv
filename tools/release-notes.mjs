@@ -5,11 +5,17 @@ import { readNotes, readVersion } from "./build.mjs";
 
 const version = process.argv[2] || readVersion();
 const notes = readNotes()[version];
-if (!notes || !notes.en) { console.error("app/notes.json has no English notes for " + version); process.exit(1); }
+if (!notes || !notes.en) {
+  console.error("app/notes.json has no English notes for " + version);
+  process.exit(1);
+}
 const REPO = "https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv";
 process.stdout.write(`## What's new
 
-${notes.en.split("\n").map((l) => "- " + l).join("\n")}
+${notes.en
+  .split("\n")
+  .map((l) => "- " + l)
+  .join("\n")}
 
 ## Install or update
 

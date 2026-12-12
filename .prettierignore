@@ -1,0 +1,15 @@
+build/
+dist/
+node_modules/
+release-assets/
+server/data/
+updates/.wrangler/
+updates/node_modules/
+app/qrcode.js
+app/socket.io.min.js
+app/index.html
+app/config.xml
+*.md
+*.html
+*.yml
+*.json
