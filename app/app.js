@@ -1367,7 +1367,7 @@
   var HISTORY = SERVER.replace(/:\d+$/, ":8099") + "/history", past = [], pastState = "";
   function loadHistory() {
     load(dryRun ? "/history" : HISTORY, function (v) {
-      pastState = Array.isArray(v) ? "" : "L'historique du NAS ne répond pas";
+      pastState = Array.isArray(v) ? "" : "L'historique du serveur ne répond pas";
       if (Array.isArray(v)) { past = v.filter(function (p) { return p && p.title; }); }
       buildShelves();
       drawList();
@@ -1812,7 +1812,7 @@
     stateAt = 0;
     volume = null;
     screenSaver(false);
-    waiting("Connexion au NAS...");
+    waiting("Connexion au serveur...");
   });
   socket.on("lyrics-get", readLyrics);
   socket.on("device-api", onApi);
@@ -2671,7 +2671,7 @@
           fadeMs = ks[n]; store("fadeMs", String(fadeMs));
         } },
         { title: "Fondu sur un titre choisi", val: fadePick ? "Activé" : "Désactivé", help: "Quand tu choisis ou sautes une chanson, la pochette et les couleurs changent d'un coup. Active ce réglage pour qu'elles passent aussi en fondu. À la fin naturelle d'une chanson, le fondu se fait toujours.", adjust: function () { fadePick = !fadePick; store("fadePick", fadePick ? "1" : "0"); }, run: function () { fadePick = !fadePick; store("fadePick", fadePick ? "1" : "0"); } },
-        { title: "Décalage des paroles", val: offsetWords(), help: "Si les paroles arrivent trop tôt ou trop tard, décale-les par pas d'une demi-seconde. Droite : plus tôt. Gauche : plus tard. OK remet à zéro. Le choix est gardé sur le NAS.", adjust: function (x) { shiftLyrics(x * 500); }, run: function () { shiftLyrics(0); drawList(); } }
+        { title: "Décalage des paroles", val: offsetWords(), help: "Si les paroles arrivent trop tôt ou trop tard, décale-les par pas d'une demi-seconde. Droite : plus tôt. Gauche : plus tard. OK remet à zéro. Le choix est gardé sur le serveur.", adjust: function (x) { shiftLyrics(x * 500); }, run: function () { shiftLyrics(0); drawList(); } }
       ] };
     } }, 0);
   }
@@ -2715,7 +2715,7 @@
         { title: "Minuterie de sommeil", val: "Choisir", help: "Le WiiM s'éteint tout seul après le délai choisi.", run: choices("Minuterie", "Le WiiM s'éteint après le délai", function () {
           return [api("Annuler la minuterie", "setShutdown:-1", "Minuterie annulée")].concat([15, 30, 45, 60, 90].map(function (m) { return api(m + " minutes", "setShutdown:" + m * 60, "Arrêt dans " + m + " minutes"); }));
         }) },
-        { title: "Historique d'écoute", sub: pastState || (past.length ? "Dernier : " + past[0].title : "Rien encore"), help: "Les derniers titres écoutés sur le WiiM, notés par le NAS. OK sur un titre pour le rejouer.", run: openHistory },
+        { title: "Historique d'écoute", sub: pastState || (past.length ? "Dernier : " + past[0].title : "Rien encore"), help: "Les derniers titres écoutés sur le WiiM, notés par le serveur. OK sur un titre pour le rejouer.", run: openHistory },
         { title: "Rafraîchir la bibliothèque", help: "Relit les albums, listes et préréglages, par exemple après un ajout dans l'app WiiM Home.", run: function () { loadedAt = 0; loadLibrary(); send("device-api", "getPresetInfo"); osd("Rafraîchissement"); } },
         { title: "Mises à jour", val: upd.latest && newerThan(upd.latest, VERSION) && (store("upd.active") || "") !== upd.latest ? "Version " + upd.latest + " disponible" : VERSION, help: "Chercher et installer une nouvelle version de l'app, choisir le mode, ou revenir à une version précédente.", run: pageUpdates },
         { title: "Statistiques anonymes", val: statsOn() ? "Actives" : "Coupées", help: "Une fois par jour, l'app envoie un identifiant tiré au hasard, sa version et sa langue, pour compter combien de télés utilisent WiiM TV. Aucune adresse, aucun nom, rien de ce que tu écoutes. Couper ce réglage arrête l'envoi.", adjust: function () { store("stats", statsOn() ? "0" : "1"); }, run: function () { store("stats", statsOn() ? "0" : "1"); drawList(); } },
