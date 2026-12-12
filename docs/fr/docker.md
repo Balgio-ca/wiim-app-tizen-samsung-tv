@@ -199,28 +199,33 @@ L'app de la télé se met à jour toute seule, selon **Réglages > Système > Mi
 
 ## 14. Passer de l'ancienne installation
 
-Avant la version 1.61, le serveur comptait quatre conteneurs lancés depuis le dossier `server` du dépôt, avec un fichier `.env` et `setup.sh`. La nouvelle image les remplace tous. Pour passer à la nouvelle :
+Avant la version 1.61, le serveur comptait quatre conteneurs lancés depuis le dossier `server` du dépôt, avec un fichier `.env` et `setup.sh`. La nouvelle image les remplace tous. Ton historique et ta vidéo du foyer suivent, donc le serveur ne retélécharge pas la vidéo. Pour passer à la nouvelle :
 
-1. **Arrête l'ancien serveur,** dans son dossier `server` :
-
-   ```bash
-   docker compose down
-   ```
-
-2. **Démarre le nouveau** en suivant une des sections 3 à 7, depuis un nouveau dossier.
-3. **Garde ton historique et la vidéo du foyer** (facultatif), depuis l'ancien dossier `server`, une fois le nouveau serveur démarré :
+1. **Copie ton historique et la vidéo du foyer** dans le volume du nouveau serveur. Lance ceci dans l'ancien dossier `server`, pendant que l'ancien serveur tourne encore. Les anciens fichiers sont seulement lus :
 
    ```bash
+   docker volume create wiim-tv-data
    docker run --rm --user 0 --entrypoint sh \
      -v wiim-tv-data:/data -v "$PWD:/old:ro" ghcr.io/balgio-ca/wiim-tv:latest -c \
      'mkdir -p /data/history /data/fire;
       cp /old/data/history/history.jsonl /data/history/ 2>/dev/null;
       cp /old/fire/media/fire.mp4 /data/fire/ 2>/dev/null;
-      chown -R 1000:1000 /data'
-   docker restart wiim-tv
+      chown -R 1000:1000 /data; ls -l /data/history /data/fire'
    ```
 
-L'app de la télé garde son adresse : si le nouveau serveur tourne sur la même machine, rien ne change sur la télé.
+   La liste à la fin montre ce qui a été copié. Si elle est vide, il n'y avait rien à garder : le nouveau serveur démarre avec un historique vide et télécharge la vidéo.
+
+2. **Arrête l'ancien serveur,** dans le même dossier. `stop` garde ses conteneurs, donc `docker compose start` permet de revenir en arrière :
+
+   ```bash
+   docker compose stop
+   ```
+
+3. **Démarre le nouveau** en suivant une des sections 3 à 7, depuis un nouveau dossier.
+
+Au démarrage du nouveau serveur, Docker peut dire que le volume `wiim-tv-data` « already exists but was not created by Docker Compose ». C'est sans conséquence : c'est le volume rempli à l'étape 1, et le serveur l'utilise.
+
+L'app de la télé garde son adresse : si le nouveau serveur tourne sur la même machine, rien ne change sur la télé. Le téléphone affiche une fois de plus l'avertissement de certificat à l'ouverture du visualiseur, parce que le nouveau serveur a son propre certificat. Quand tout fonctionne, tu peux supprimer les anciens conteneurs avec `docker compose down` dans l'ancien dossier.
 
 ## 15. Sécurité
 

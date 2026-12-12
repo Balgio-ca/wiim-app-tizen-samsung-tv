@@ -199,28 +199,33 @@ The TV app updates itself, as set in **Settings > System > Updates**.
 
 ## 14. Moving from the old setup
 
-Before version 1.61, the server was four containers started from the repository's `server` folder, with a `.env` file and `setup.sh`. The new image replaces all of them. To move:
+Before version 1.61, the server was four containers started from the repository's `server` folder, with a `.env` file and `setup.sh`. The new image replaces all of them. Your history and your fireplace video come along, so the server does not download the video again. To move:
 
-1. **Stop the old server,** in its `server` folder:
-
-   ```bash
-   docker compose down
-   ```
-
-2. **Start the new one** with one of sections 3 to 7, from a new folder.
-3. **Keep your history and the fireplace video** (optional), from the old `server` folder, once the new one has started:
+1. **Copy your history and the fireplace video** into the new server's volume. Run this in the old `server` folder, while the old server still runs. It only reads the old files:
 
    ```bash
+   docker volume create wiim-tv-data
    docker run --rm --user 0 --entrypoint sh \
      -v wiim-tv-data:/data -v "$PWD:/old:ro" ghcr.io/balgio-ca/wiim-tv:latest -c \
      'mkdir -p /data/history /data/fire;
       cp /old/data/history/history.jsonl /data/history/ 2>/dev/null;
       cp /old/fire/media/fire.mp4 /data/fire/ 2>/dev/null;
-      chown -R 1000:1000 /data'
-   docker restart wiim-tv
+      chown -R 1000:1000 /data; ls -l /data/history /data/fire'
    ```
 
-The TV app keeps its address: if the new server runs on the same machine, nothing changes on the TV.
+   The list at the end shows what was copied. Nothing listed means there was nothing to keep: the new server starts with an empty history and downloads the video.
+
+2. **Stop the old server,** in the same folder. `stop` keeps its containers, so you can go back with `docker compose start`:
+
+   ```bash
+   docker compose stop
+   ```
+
+3. **Start the new one** with one of sections 3 to 7, from a new folder.
+
+When the new server starts, Docker may say that the volume `wiim-tv-data` "already exists but was not created by Docker Compose". It is harmless: it is the volume you filled in step 1, and the server uses it.
+
+The TV app keeps its address: if the new server runs on the same machine, nothing changes on the TV. The phone shows the certificate warning one more time when you open the visualizer, because the new server has its own certificate. When everything works, you can delete the old containers with `docker compose down` in the old folder.
 
 ## 15. Security
 
