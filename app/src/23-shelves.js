@@ -86,7 +86,7 @@ function buildShelves() {
   if (mine.length > 1) {
     out.push({
       id: "here",
-      title: "Albums de « " + queueName + " »",
+      title: queueName ? "Albums de « " + queueName + " »" : "Albums de la file d'attente",
       items: mine.map(function (t) {
         return {
           title: t.album,
