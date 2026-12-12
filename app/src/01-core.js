@@ -5,7 +5,7 @@
   var HOST = "";
   try { HOST = localStorage.getItem("server") || ""; } catch (e) { /* no storage */ }
   var SERVER = "http://" + (HOST || "127.0.0.1") + ":8098";
-  var VERSION = "1.59.3";
+  var VERSION = "__VERSION__"; // from package.json, set by tools/build.mjs
   var VOLUME_STEP = 1;         // one point per press
   var VOLUME_REPEAT_MS = 150;  // slows down a held key
   var ACTION_GAP_MS = 400;     // one press = one skip
