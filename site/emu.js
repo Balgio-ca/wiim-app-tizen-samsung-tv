@@ -195,8 +195,13 @@
   ];
   var HOST = "wiim-tv.demo",
     PQ = "urn:schemas-wiimu-com:service:PlayQueue:1";
+  // the demo's own choices, written here because a browser may reload this frame before the page's script runs:
+  // this server, English, a remote already chosen, no tutorial, no statistics, no update checks
   try {
-    localStorage.setItem("server", HOST);
+    var prefs = { server: HOST, lang: "en", remote: "solar", tutoDone: "1", stats: "0", supportShown: "1", "upd.mode": "never" };
+    Object.keys(prefs).forEach(function (k) {
+      localStorage.setItem(k, prefs[k]);
+    });
   } catch (e) {
     /* private mode */
   }
