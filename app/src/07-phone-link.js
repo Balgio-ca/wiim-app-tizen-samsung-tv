@@ -1,6 +1,7 @@
 // ---- link to the phone ----
 function visConnect() {
-  if (!visOn || visWs) {
+  // test pages and the website demo have no server: their levels come from __test.visFrame
+  if (!visOn || visWs || dryRun) {
     return;
   }
   try {
