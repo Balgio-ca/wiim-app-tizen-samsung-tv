@@ -13,7 +13,21 @@ WiiM TV has two parts, and this page covers the second one:
 
 **Everything must be on the same network:** the TV, the WiiM, the server, and the computer or phone that runs Apps2Samsung. Most homes have one network and this is automatic. It is not if you have a guest Wi-Fi, separate VLANs, or a second router or access point that makes its own network (its devices get addresses like `192.168.1.x` while the others get `192.168.0.x`). In that case the TV cannot find the server or the WiiM. Put the second router in access point (bridge) mode, or connect everything to the same one. See [Troubleshooting](troubleshooting.md#network).
 
-## 1. Turn on Developer Mode on the TV
+## 1. Get Apps2Samsung
+
+Apps2Samsung is free. Install it on a computer if you can: it is the simplest.
+
+| On | How |
+| --- | --- |
+| **Windows** | `winget install Apps2Samsung.Apps2Samsung`, or the `-win-x64.zip` from the [latest release](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest). |
+| **macOS** | The `-macos-arm64.dmg` (Apple silicon) or `-macos-x64.dmg` (Intel) from the [latest release](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest). |
+| **Linux** | The `.deb`, `.rpm`, AppImage or `.tar.gz` from the [latest release](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest). |
+| **Android** | The `-android.apk` from the [latest release](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest), or through Obtainium or F-Droid as their page explains. |
+| **iPhone** | Not on the App Store: it goes through SideStore, which needs a computer once. Prefer a computer. |
+
+Details and special cases: the [Apps2Samsung page](https://github.com/Apps2Samsung/Apps2Samsung).
+
+## 2. Turn on Developer Mode on the TV
 
 1. On the TV, open the **Apps** menu.
 2. Press **Down** on the remote to reach the **See all apps** button, and select it.
@@ -24,7 +38,7 @@ WiiM TV has two parts, and this page covers the second one:
 
 If your network has two routers, enter the address of the device as the TV sees it. The [Apps2Samsung FAQ](https://github.com/Apps2Samsung/Apps2Samsung) and our [Troubleshooting](troubleshooting.md) page cover the special cases.
 
-## 2. Install the app
+## 3. Install the app
 
 There are two ways. The first is the simplest.
 
@@ -45,7 +59,7 @@ Use it if you want a specific version, or if the catalog is not available to you
 3. Choose to install a custom `.wgt` file and pick the file you downloaded.
 4. Wait for the end of the install. **WiiM TV** shows up in the TV's apps.
 
-## 3. First start
+## 4. First start
 
 The app looks for the server on your network. See [Connect the TV app](docker.md#8-connect-the-tv-app). A short tutorial then shows the remote keys. You can open it again in **Settings > Help**.
 

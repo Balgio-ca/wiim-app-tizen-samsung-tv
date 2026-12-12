@@ -13,7 +13,21 @@ WiiM TV a deux parties, et cette page couvre la deuxième :
 
 **Tout doit être sur le même réseau :** la télé, le WiiM, le serveur, et l'ordinateur ou le téléphone qui fait tourner Apps2Samsung. Dans la plupart des maisons, il n'y a qu'un réseau et c'est automatique. Ce n'est pas le cas avec un Wi-Fi invité, des VLAN séparés, ou un deuxième routeur ou point d'accès qui crée son propre réseau (ses appareils reçoivent des adresses comme `192.168.1.x` alors que les autres ont `192.168.0.x`). La télé ne trouve alors ni le serveur ni le WiiM. Mets le deuxième routeur en mode point d'accès (pont), ou branche tout sur le même. Voir [Dépannage](troubleshooting.md#réseau).
 
-## 1. Activer le mode développeur de la télé
+## 1. Obtenir Apps2Samsung
+
+Apps2Samsung est gratuit. Installe-le sur un ordinateur si tu peux, c'est le plus simple.
+
+| Sur | Comment |
+| --- | --- |
+| **Windows** | `winget install Apps2Samsung.Apps2Samsung`, ou le fichier `-win-x64.zip` de la [dernière version](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest). |
+| **macOS** | Le fichier `-macos-arm64.dmg` (puce Apple) ou `-macos-x64.dmg` (Intel) de la [dernière version](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest). |
+| **Linux** | Le `.deb`, le `.rpm`, l'AppImage ou le `.tar.gz` de la [dernière version](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest). |
+| **Android** | Le fichier `-android.apk` de la [dernière version](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest), ou par Obtainium ou F-Droid comme l'explique leur page. |
+| **iPhone** | Il n'est pas dans l'App Store : il passe par SideStore, qui demande un ordinateur une première fois. Préfère un ordinateur. |
+
+Détails et cas particuliers : la [page d'Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung).
+
+## 2. Activer le mode développeur de la télé
 
 1. Sur la télé, ouvre le menu **Applications**.
 2. Appuie sur **Bas** sur la télécommande jusqu'au bouton **Voir toutes les applications**, puis sélectionne-le.
@@ -24,7 +38,7 @@ WiiM TV a deux parties, et cette page couvre la deuxième :
 
 Si ton réseau a deux routeurs, entre l'adresse de l'appareil telle que la télé la voit. La [FAQ d'Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung) et notre page [Dépannage](troubleshooting.md) couvrent les cas particuliers.
 
-## 2. Installer l'app
+## 3. Installer l'app
 
 Il y a deux façons de faire, et la première est la plus simple.
 
@@ -45,7 +59,7 @@ Utile si tu veux une version précise, ou si le catalogue n'est pas offert chez 
 3. Choisis d'installer un fichier `.wgt` personnalisé, puis le fichier téléchargé.
 4. Attends la fin de l'installation : **WiiM TV** apparaît dans les applications de la télé.
 
-## 3. Premier démarrage
+## 4. Premier démarrage
 
 L'app cherche le serveur sur ton réseau. Voir [Brancher l'app de la télé](docker.md#8-brancher-lapp-de-la-télé). Un court tutoriel montre ensuite les touches de la télécommande. Tu peux le revoir dans **Réglages > Aide**.
 
