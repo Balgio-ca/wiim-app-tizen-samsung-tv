@@ -8,7 +8,10 @@ Thanks for helping. Bugs and ideas go in the [issues](https://github.com/Balgio-
 | --- | --- |
 | `app/` | The TV app (Tizen web app). `src/NN-name.js` holds the code, one file per feature; `lib.js` the pure helpers; `i18n.js` the translations; `notes.json` the release notes. |
 | `tools/` | `build.mjs` (build and packages), `lint.mjs`, `release-notes.mjs`. |
-| `server/` | The Docker services the app talks to (`docker-compose.yml`). |
+| `server/` | The server the app talks to: plain Python, built into one Docker image by `server/Dockerfile` (`core/`, `history/`, `visual/`). `docker-compose.yml` and `setup.sh` are the old four-container setup, kept for those who still run it. |
+| `install/` | The Compose files users copy (`docker-compose.yml`, `docker-compose.desktop.yml`). |
+| `site/` | The website, with the live demo (`emu.js` emulates the server and three WiiM players). `node tools/build-site.mjs` builds it into `build/site`. |
+| `docs/` | The guides, in English and in `docs/fr` in French. Change both. |
 | `updates/` | The Cloudflare Worker that tells TVs about a new version. |
 | `tests/` | `unit/` (Node), `e2e/` (Playwright), `server/` (Python). |
 
@@ -24,6 +27,7 @@ npm run format       # Prettier
 npm test             # unit tests
 npm run test:e2e     # screen tests (first run: npx playwright install chromium)
 python3 -m unittest discover -s tests/server
+node tools/build-site.mjs   # the website, after npm run build
 ```
 
 Open `build/app/index.html?dry=1` in Chrome at 1920 x 1080 to try the app without a WiiM: `window.__test` drives it from the console.

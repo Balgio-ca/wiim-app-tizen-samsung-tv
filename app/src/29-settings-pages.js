@@ -152,7 +152,7 @@ function pageCredits() {
             {
               title: "Feu et crépitement",
               val: "Pexels",
-              help: "La vidéo du feu et le son du crépitement viennent de Pexels, sous la licence Pexels."
+              help: "La vidéo du foyer et le son du crépitement viennent de Pexels, sous la licence Pexels."
             },
             {
               title: "Code",

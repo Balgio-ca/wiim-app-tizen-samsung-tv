@@ -10,7 +10,7 @@ L'app n'est pas dans la boutique Samsung. Tu l'installes toi-même depuis un ord
 
 WiiM TV a deux parties, et cette page couvre la deuxième :
 
-1. **Le serveur**, quelques petits conteneurs Docker sur un appareil de ton réseau toujours allumé (un NAS, un Raspberry Pi ou un ordinateur). Il parle au WiiM, garde l'historique, sert la vidéo du feu et relaie le visualiseur. Installe-le d'abord avec le guide [Installer le serveur avec Docker](docker.md). Sans lui, l'app n'affiche rien.
+1. **Le serveur**, un petit conteneur Docker sur un appareil de ton réseau toujours allumé (un NAS, un Raspberry Pi ou un ordinateur). Il parle au WiiM, garde l'historique, sert la vidéo du foyer et relaie le visualiseur. Installe-le d'abord avec le guide [Installer le serveur avec Docker](docker.md). Sans lui, l'app n'affiche rien.
 2. **L'app de la télé**, installée plus bas avec Apps2Samsung. Docker n'intervient pas dans cette partie.
 
 **Tout doit être sur le même réseau :** la télé, le WiiM, le serveur, et l'ordinateur ou le téléphone qui fait tourner Apps2Samsung. Dans la plupart des maisons, il n'y a qu'un réseau et c'est automatique. Ce n'est pas le cas avec un Wi-Fi invité, des VLAN séparés, ou un deuxième routeur ou point d'accès qui crée son propre réseau (ses appareils reçoivent des adresses comme `192.168.1.x` alors que les autres ont `192.168.0.x`). La télé ne trouve alors ni le serveur ni le WiiM. Mets le deuxième routeur en mode point d'accès (pont), ou branche tout sur le même. Voir [Dépannage](troubleshooting.md#réseau).

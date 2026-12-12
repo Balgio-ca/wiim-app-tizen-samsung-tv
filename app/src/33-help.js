@@ -103,14 +103,14 @@ function pageCheck() {
               title: "Mode foyer",
               sub: "Port 8097",
               val: checks.fire,
-              help: "Diffuse la vidéo du feu. Le serveur la télécharge à son premier démarrage, et sa page d'état montre où il en est. Avec l'ancien serveur à quatre conteneurs, relance setup.sh.",
+              help: "Diffuse la vidéo du foyer. Le serveur la télécharge à son premier démarrage, et sa page d'état montre où il en est. Avec l'ancien serveur à quatre conteneurs, relance setup.sh.",
               run: runChecks
             },
             {
               title: "Visualiseur",
               sub: "Ports 8101 et 8102",
               val: checks.visual,
-              help: "Reçoit les niveaux de la musique envoyés par le téléphone. Sur le téléphone, ouvre l'adresse du serveur en https au port 8102.",
+              help: "Reçoit les niveaux de la musique envoyés par le téléphone. Sur le téléphone, vise le code QR du visualiseur, ou ouvre l'adresse du serveur en https au port 8102.",
               run: runChecks
             }
           ]
@@ -145,11 +145,11 @@ function pageTrouble() {
             },
             {
               title: "Le visualiseur ne bouge pas",
-              help: "Sur un téléphone posé près des enceintes, ouvre l'adresse du serveur en https au port 8102, accepte l'avertissement du certificat, puis autorise le micro."
+              help: "Sur un téléphone posé près des enceintes, vise le code QR du visualiseur, ou ouvre l'adresse du serveur en https au port 8102. Accepte l'avertissement du certificat, puis autorise le micro."
             },
             {
               title: "Le feu ne s'affiche pas",
-              help: "La vidéo du feu n'est pas encore sur le serveur. Il la télécharge à son premier démarrage en quelques minutes, et sa page d'état montre où il en est. Avec l'ancien serveur, relance setup.sh. La section 12 du guide Docker explique comment mettre ta propre vidéo."
+              help: "La vidéo du foyer n'est pas encore sur le serveur. Il la télécharge à son premier démarrage en quelques minutes, et sa page d'état montre où il en est. Avec l'ancien serveur, relance setup.sh. La section 12 du guide Docker explique comment mettre ta propre vidéo."
             },
             {
               title: "L'historique reste vide",

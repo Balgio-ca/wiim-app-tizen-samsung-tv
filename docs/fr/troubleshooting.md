@@ -53,7 +53,7 @@ Elle se remplit avec ce que le WiiM a joué récemment. Lance un album depuis l'
 
 ### Le visualiseur ne bouge pas
 
-Sur un téléphone posé près des enceintes, ouvre l'adresse du serveur en https sur le port 8102, accepte l'avertissement du certificat, puis autorise le micro. Le téléphone doit être sur le même réseau que le serveur.
+Sur un téléphone posé près des enceintes, vise le code QR que le visualiseur affiche sur la télé, ou ouvre `https://<adresse du serveur>:8102`. Accepte l'avertissement du certificat, puis autorise le micro. Le téléphone doit être sur le même réseau que le serveur.
 
 ### Le feu ne s'affiche pas
 

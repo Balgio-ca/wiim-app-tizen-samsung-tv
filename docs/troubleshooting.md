@@ -53,7 +53,7 @@ It fills with what the WiiM played recently. Play an album from the WiiM Home ap
 
 ### The visualizer does not move
 
-On a phone placed near the speakers, open the server's address with https on port 8102, accept the certificate warning, then allow the microphone. The phone must be on the same network as the server.
+On a phone placed near the speakers, scan the QR code that the visualizer shows on the TV, or open `https://<server address>:8102`. Accept the certificate warning, then allow the microphone. The phone must be on the same network as the server.
 
 ### The fire does not show
 

@@ -130,7 +130,7 @@ Pour de vrais vumètres gauche et droite, branche une interface audio au télép
 
 - L'app trouve elle-même le serveur sur ton réseau. Sinon, tape son adresse avec le pavé à l'écran.
 - Un tutoriel en six cartes explique la télécommande. Revois-le dans **Réglages > Aide**.
-- **Test de connexion :** vérifie un par un le serveur, le WiiM, l'historique, la vidéo du feu et le visualiseur.
+- **Test de connexion :** vérifie un par un le serveur, le WiiM, l'historique, la vidéo du foyer et le visualiseur.
 - **Dépannage :** les problèmes courants et leurs solutions, sur la télé et dans [docs/fr/troubleshooting.md](docs/fr/troubleshooting.md).
 - **Mises à jour :** l'app vérifie une fois par jour, puis te demande, installe seule ou attend, selon ton choix. Chaque téléchargement est vérifié avant usage, la version précédente est gardée pour y revenir, et une version qui ne démarre pas deux fois de suite est retirée d'elle-même.
 - **Langues :** anglais, français, espagnol, italien, allemand, portugais, néerlandais, chinois, japonais, coréen et russe. L'anglais et le français sont complets. Toute aide pour les autres est la bienvenue.
