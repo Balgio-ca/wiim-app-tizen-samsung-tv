@@ -1,6 +1,6 @@
 # Credits
 
-- **WiiM Now Playing** by cvdlinden, the server that talks to the WiiM: <https://github.com/cvdlinden/wiim-now-playing>. Docker image by apwiggins.
+- **The server** is part of this project, under the MIT License. Inspired by and compatible with **WiiM Now Playing** by cvdlinden: <https://github.com/cvdlinden/wiim-now-playing>, which the app used until version 1.60.
 - **Fireplace video:** Pexels, video 11751758, under the [Pexels License](https://www.pexels.com/license/).
 - **Crackle sound:** Pexels, video 946600, under the [Pexels License](https://www.pexels.com/license/).
 - **Artist and album texts:** Wikipedia and Wikidata, under CC BY-SA.
@@ -10,5 +10,4 @@
 - **QR code generator:** qrcode-generator by Kazuhiko Arase, MIT License. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 
 WiiM and the WiiM logo (used as the app icon) are trademarks of Linkplay Technology Inc. The Hi-Res Audio logo is a trademark of the Japan Audio Society. Samsung and Tizen are trademarks of Samsung Electronics. They do not belong to this project, which is not affiliated with, endorsed by or sponsored by these companies.
-
-The server that talks to the WiiM, WiiM Now Playing by cvdlinden, is under the GPL-3.0 license. This project does not include its code: Docker downloads its image separately.
+- **Website demo:** album covers and track details from Apple's iTunes Search API; they belong to their owners. "Silent Night" words by Joseph Mohr, English by John Freeman Young, in the public domain.

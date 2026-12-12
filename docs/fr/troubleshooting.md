@@ -41,11 +41,11 @@ Ouvre le menu **Applications**, appuie sur **Bas** jusqu'au bouton **Voir toutes
 
 ### L'app reste sur « Connexion au serveur »
 
-Le serveur ne répond pas. Vérifie qu'il tourne avec `docker compose ps`, et que la télé et le serveur sont sur le même réseau. OK sur cet écran permet de changer l'adresse.
+Le serveur ne répond pas. Ouvre `http://<adresse du serveur>:8098` dans un ordinateur : la page d'état dit ce qui ne va pas. Si elle ne s'ouvre pas, vérifie que le conteneur tourne avec `docker ps`, et que la télé et le serveur sont sur le même réseau. OK sur cet écran permet de changer l'adresse.
 
 ### Aucun WiiM n'apparaît
 
-Ouvre l'adresse du serveur sur le port 8098 dans un ordinateur pour choisir ton WiiM. Un Wi-Fi invité ou des VLAN séparés bloquent la recherche du WiiM.
+Ouvre la page d'état du serveur, `http://<adresse du serveur>:8098`, pour voir s'il a trouvé le WiiM. Un Wi-Fi invité ou des VLAN séparés bloquent la recherche : inscris l'adresse du WiiM dans `WIIM_HOST` du fichier Compose, puis relance `docker compose up -d`.
 
 ### La bibliothèque est vide
 
@@ -57,11 +57,11 @@ Sur un téléphone posé près des enceintes, ouvre l'adresse du serveur en http
 
 ### Le feu ne s'affiche pas
 
-La vidéo `fire.mp4` manque dans le dossier `fire/media` du serveur. Relance `setup.sh` pour la télécharger, ou suis la section 9 du [guide Docker](docker.md).
+La vidéo du foyer n'est pas encore sur le serveur. La page d'état montre si elle se télécharge encore, si elle est désactivée (`FIRE_VIDEO: "off"`) ou si le téléchargement a échoué. Voir [la vidéo du foyer](docker.md#12-la-vidéo-du-foyer).
 
 ### L'historique reste vide
 
-Un titre s'ajoute après 30 secondes d'écoute. Vérifie aussi que `WIIM_HOST`, dans le fichier `.env` du serveur, est l'adresse de ton WiiM.
+Un titre s'ajoute après 30 secondes d'écoute. La page d'état montre combien de titres sont notés.
 
 ### Une touche ne fait pas ce qui est prévu
 

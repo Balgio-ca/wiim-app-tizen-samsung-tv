@@ -93,6 +93,17 @@ function localPrefix(done) {
     done(p);
   }
   try {
+    // the TV's own address, from Samsung's network API (needs the network.public privilege)
+    var ip = String(webapis.network.getIp() || "");
+    var own = /^(\d+\.\d+\.\d+)\.\d+$/.exec(ip);
+    if (own && isIPv4(ip)) {
+      give(own[1]);
+      return;
+    }
+  } catch (e) {
+    /* not on a TV, or no network API: ask the browser */
+  }
+  try {
     pc = new RTCPeerConnection({ iceServers: [] });
     pc.createDataChannel("x");
     pc.onicecandidate = function (ev) {
@@ -143,6 +154,12 @@ function setupScan() {
     var n = 0;
     (function net() {
       if (id !== setupScanId || !setupOn) {
+        return;
+      }
+      if (setupFound.length === 1) {
+        // one server on the network: connect to it, nothing to choose
+        setupScanning = false;
+        setupTry(setupFound[0]);
         return;
       }
       if (setupFound.length || n >= setupPrefixes.length) {
@@ -242,7 +259,7 @@ function setupView() {
   if (setupStep === "welcome") {
     return {
       title: "Bienvenue dans WiiM TV",
-      text: "L'app a besoin du serveur WiiM TV, installé avec Docker sur un appareil de ton réseau qui reste allumé, comme un NAS ou un Raspberry Pi.\n\nUne fois par jour, l'app envoie un compte anonyme pour savoir combien de télés l'utilisent. Réglages > Système permet de le couper.",
+      text: "L'app a besoin du serveur WiiM TV, installé avec Docker sur un appareil de ton réseau qui reste allumé, comme un NAS ou un Raspberry Pi.\n\nUne fois par jour, l'app envoie un compte anonyme pour savoir combien de télés l'utilisent. Réglages > Système permet de le couper.\n\nFaite avec amour à Sainte-Sophie, au Québec. Si tu la montres sur Instagram, identifie @matt_giosi.",
       opts: [
         {
           t: "Chercher le serveur",

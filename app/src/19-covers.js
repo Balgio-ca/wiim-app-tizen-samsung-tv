@@ -42,12 +42,13 @@ function prepCover(raw, done) {
       f(c);
     });
   };
-  if (!/^https?:/.test(raw)) {
+  if (!/^(https?:|data:image\/)/.test(raw)) {
     finish(null);
     return;
   }
   var img = new Image(),
-    isProxy = raw.indexOf("https:") === 0;
+    // the demo on the website has no server: its covers load directly
+    isProxy = raw.indexOf("https:") === 0 && !dryRun;
   if (isProxy) {
     img.crossOrigin = "anonymous";
   }

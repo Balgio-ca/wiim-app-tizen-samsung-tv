@@ -63,7 +63,7 @@ var lastVolumeAt = 0,
 var osdTimer = null;
 var saverOff = null;
 
-function osd(text, percent) {
+function osd(text, percent, ms) {
   $("osdText").textContent = tr(text);
   if (typeof percent === "number") {
     $("fill").style.width = percent + "%";
@@ -75,7 +75,7 @@ function osd(text, percent) {
   clearTimeout(osdTimer);
   osdTimer = setTimeout(function () {
     $("osd").classList.remove("on");
-  }, 2200);
+  }, ms || 2200);
 }
 
 function screenSaver(off) {

@@ -1,3 +1,5 @@
+# OLD SETUP, kept for those who still run it. Since version 1.61, one image replaces these four services:
+# see install/docker-compose.yml and docs/docker.md, section "Moving from the old setup".
 # WiiM app for Tizen – Samsung TV port: the server side.
 # Four small services, all on the local network only. Never forward these ports to the Internet.
 #   8098  server   WiiM Now Playing by cvdlinden: talks to the WiiM, the TV app talks to it

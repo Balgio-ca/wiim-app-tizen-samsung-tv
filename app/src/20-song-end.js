@@ -203,6 +203,9 @@ var log = [],
   noWiimTimer = null;
 socket.on("connect", function () {
   log.push([Date.now(), "connect", socket.io.engine.transport.name, document.hidden]);
+  if (viewLoc || store("follow")) {
+    socket.emit("wtv-follow", viewLoc || store("follow")); // this TV's own WiiM; other servers ignore it
+  }
   socket.emit("server-settings");
   socket.emit("device-api", "EQGetList"); // read only
   socket.emit("lyrics-get");

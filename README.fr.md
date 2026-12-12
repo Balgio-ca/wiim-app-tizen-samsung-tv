@@ -2,7 +2,7 @@
 
 **WiiM TV** fait d'une télé intelligente Samsung (Tizen) un écran « en cours de lecture » et une télécommande complète pour ton lecteur WiiM, avec un tourne-disque réaliste, des vumètres, un analyseur de spectre et un mode foyer. Elle fonctionne avec un petit serveur que tu héberges toi-même avec Docker.
 
-[English version](README.md) · [Installation](#installation) · [Dépannage](docs/fr/troubleshooting.md) · [Proposer une idée ou signaler un problème](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new/choose) · Questions : **wiimapp@balgio.ca**
+**[Essayer la démo et l'installation guidée](https://balgio-ca.github.io/wiim-app-tizen-samsung-tv/)** (en anglais) · [English version](README.md) · [Installation](#installation) · [Dépannage](docs/fr/troubleshooting.md) · [Proposer une idée ou signaler un problème](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new/choose) · Questions : **wiimapp@balgio.ca**
 
 Les captures sont en anglais. L'app est aussi complète en français.
 
@@ -141,13 +141,23 @@ Pour de vrais vumètres gauche et droite, branche une interface audio au télép
 
 - Un lecteur WiiM.
 - Une télé Samsung de 2021 ou plus récente (Tizen 6.0 et plus), en mode développeur.
-- Un appareil toujours allumé qui fait tourner Docker : un NAS, un Raspberry Pi ou un ordinateur.
+- Un appareil toujours allumé qui fait tourner Docker : un NAS (Synology, UGREEN, QNAP, Unraid, TrueNAS), un Raspberry Pi avec un système 64 bits, un ordinateur Linux, ou un Mac ou un PC Windows qui ne se met jamais en veille.
 - **La télé, le WiiM et le serveur sur le même réseau.** Plusieurs routeurs ou points d'accès qui créent chacun leur réseau, un Wi-Fi invité ou des VLAN séparés les empêchent de se voir. Voir [Dépannage > Réseau](docs/fr/troubleshooting.md#réseau).
 - Pour les vumètres, l'analyseur, les crêtes et le halo : un téléphone près des enceintes. Le vinyle n'en a pas besoin.
 
 ## Installation
 
-1. **Le serveur, avec Docker :** [Installer le serveur](docs/fr/docker.md). Compte une dizaine de minutes.
+Le plus simple reste l'[installation guidée sur le site](https://balgio-ca.github.io/wiim-app-tizen-samsung-tv/#install) (en anglais) : trois questions, puis seulement les étapes qui te concernent.
+
+1. **Le serveur :** une seule image Docker, `ghcr.io/balgio-ca/wiim-tv`. Sur un NAS, colle [`install/docker-compose.yml`](install/docker-compose.yml) dans un nouveau projet. Sur Linux ou un Raspberry Pi :
+
+   ```bash
+   mkdir -p ~/wiim-tv && cd ~/wiim-tv
+   curl -fsSLO https://raw.githubusercontent.com/Balgio-ca/wiim-app-tizen-samsung-tv/main/install/docker-compose.yml
+   sudo docker compose up -d
+   ```
+
+   Ouvre ensuite `http://<adresse du serveur>:8098` : la page d'état dit en mots simples ce qui fonctionne. Chaque système, étape par étape, Mac et Windows compris : [Installer le serveur](docs/fr/docker.md). Tu utilises encore l'ancien serveur à quatre conteneurs ? Voir [Passer de l'ancienne installation](docs/fr/docker.md#14-passer-de-lancienne-installation).
 2. **L'app de la télé, avec Apps2Samsung.** Docker n'intervient pas de ce côté. [Installer l'app sur la télé](docs/fr/install-tv.md) présente les deux façons :
    - **Recommandée :** dans Apps2Samsung, ouvre le catalogue, cherche **WiiM TV** et installe-la, sans fichier à télécharger.
    - **Autrement,** télécharge `WiiM-TV-<version>.wgt` dans la [dernière version publiée](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/releases/latest) et installe-le comme fichier personnalisé.
@@ -165,6 +175,8 @@ L'app grandit avec ceux qui l'utilisent. Dis-nous ce qui marche, ce qui brise et
 - **Une question ?** Écris à **wiimapp@balgio.ca**.
 
 Regarde d'abord les [demandes existantes](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues) : un pouce levé sur l'une d'elles nous aide à voir ce qui compte le plus. Tu peux écrire en français.
+
+**Tu aimes l'app ?** Elle est gratuite et sans publicité. [Paye-moi une bière sur Ko-fi](https://ko-fi.com/mathieugiosi), et si tu la montres sur Instagram, identifie [@matt_giosi](https://www.instagram.com/matt_giosi/). Faite avec amour à Sainte-Sophie, au Québec.
 
 ## Vie privée
 

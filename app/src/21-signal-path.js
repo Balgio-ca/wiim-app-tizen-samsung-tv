@@ -119,10 +119,44 @@ function onApi(cmd, res) {
     osd("Le WiiM n'a pas confirmé ce réglage");
   }
 }
+// a WiiM the TV has never seen: say so once, the choice of WiiM only shows when there are several
+function newPlayers() {
+  var known = (store("wiims") || "").split("\n").filter(Boolean),
+    fresh = players.filter(function (p) {
+      return known.indexOf(p.UDN || p.location) === -1;
+    });
+  if (!fresh.length) {
+    return;
+  }
+  if (known.length) {
+    osd(
+      (fresh.length === 1 ? "Nouvel appareil trouvé : " : "Nouveaux appareils trouvés : ") +
+        fresh
+          .map(function (p) {
+            return p.friendlyName;
+          })
+          .join(", ") +
+        ". Pour le choisir : Réglages, Pièces.",
+      undefined,
+      9000
+    );
+  }
+  store(
+    "wiims",
+    known
+      .concat(
+        fresh.map(function (p) {
+          return p.UDN || p.location;
+        })
+      )
+      .join("\n")
+  );
+}
 socket.on("devices-get", function (all) {
   players = (Array.isArray(all) ? all : []).filter(function (d) {
     return /linkplay|wiim/i.test((d.manufacturer || "") + " " + (d.modelName || ""));
   });
+  newPlayers();
   drawList();
 });
 socket.on("server-settings", function (msg) {
@@ -138,6 +172,8 @@ socket.on("server-settings", function (msg) {
   lyricsOffset = Number(ly.offsetMs) || 0;
   drawModes();
   drawLyrics();
+  perTvServer = !!(msg && msg.features && msg.features.perTv === true);
+  houseLoc = (msg && msg.defaultDevice) || "";
   deviceName = d.friendlyName || "";
   masterLoc = d.location || "";
   wiim = m ? m[1] : "";
@@ -211,7 +247,30 @@ function command(cmd, label) {
   osd(label);
 }
 
+// the WiiM whose sound and subwoofer are being set; "" = the one the TV shows
+var soundLoc = "",
+  SOUND_CMD = /^(EQ|getSubLPF|setSubLPF|getNewAudioOutputHardwareMode|setPlayerCmd:switchmode)/;
+function setSound(loc) {
+  soundLoc = loc === masterLoc ? "" : loc;
+  sub = null;
+  eqList = [];
+  send("device-api", "EQGetList");
+  askSignal();
+  drawList();
+}
+function resetSound() {
+  if (soundLoc) {
+    setSound("");
+  }
+}
 function send(event, message) {
+  if (event === "device-api" && soundLoc && perTvServer && SOUND_CMD.test(message)) {
+    sent.push("wtv-api:" + soundLoc + ":" + message);
+    if (!dryRun) {
+      socket.emit("wtv-api", { location: soundLoc, cmd: message });
+    }
+    return;
+  }
   sent.push(event + ":" + message);
   if (!dryRun) {
     socket.emit(event, message);

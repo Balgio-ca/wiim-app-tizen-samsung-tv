@@ -2,6 +2,7 @@
 var players = [],
   masterLoc = "",
   switching = false,
+  perTvServer = false, // the server lets each TV follow its own WiiM (beta)
   group = null,
   sub = null,
   subTimer = {},

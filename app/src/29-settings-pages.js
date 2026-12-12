@@ -116,14 +116,27 @@ function pageCredits() {
               help: "WiiM TV est conçue et entretenue par Mathieu Giosi, à Sainte-Sophie, au Québec."
             },
             {
+              title: "Instagram",
+              val: "@matt_giosi",
+              help: "Faite avec amour à Sainte-Sophie, au Québec. Si tu montres l'app sur Instagram, identifie @matt_giosi."
+            },
+            {
+              title: "Soutenir l'app",
+              val: "ko-fi.com/mathieugiosi",
+              help: "Tu aimes l'app ? Paye-moi une bière ! OK affiche un code à viser avec ton téléphone.",
+              run: function () {
+                supportShow(true);
+              }
+            },
+            {
               title: "Questions et idées",
               val: "wiimapp@balgio.ca",
               help: "Écris à wiimapp@balgio.ca pour une question, un problème ou une idée. Chaque message est lu."
             },
             {
               title: "Serveur",
-              val: "WiiM Now Playing",
-              help: "Le serveur qui parle au WiiM est WiiM Now Playing de cvdlinden, sous licence GPL-3.0."
+              val: "WiiM TV",
+              help: "Le serveur fait partie de ce projet, sous licence MIT. Il s'inspire de WiiM Now Playing de cvdlinden et reste compatible avec lui."
             },
             {
               title: "Textes sur les artistes",
@@ -168,17 +181,43 @@ function openSettings() {
   );
 }
 
+// the first row of Son and Caisson: which WiiM these settings change (the one shown, unless another is chosen)
+function soundDeviceRow() {
+  return {
+    title: "Appareil",
+    val: playerName(soundLoc) || deviceName || "WiiM affiché",
+    help: "Le WiiM que ces réglages changent. Par défaut, celui que la télé affiche. OK pour en choisir un autre.",
+    run: choices("Appareil", "Le WiiM à régler", function () {
+      return players.map(function (p) {
+        return {
+          title: p.friendlyName,
+          sub: p.modelName,
+          now: p.location === (soundLoc || masterLoc),
+          run: function () {
+            setSound(p.location);
+            closeList();
+          }
+        };
+      });
+    })
+  };
+}
+function withDevice(rows) {
+  return perTvServer && players.length > 1 ? [soundDeviceRow()].concat(rows) : rows;
+}
 function pageSound() {
+  resetSound();
   openPage(
     {
       id: "son",
       read: function () {
+        var other = !!soundLoc;
         return {
           name: "Son",
-          info: deviceName,
+          info: playerName(soundLoc) || deviceName,
           art: "son",
           help: "Chaque choix s'applique tout de suite au WiiM.",
-          rows: [
+          rows: withDevice([
             {
               title: "Volume",
               val: volume === null ? "?" : volume + " %",
@@ -188,6 +227,7 @@ function pageSound() {
               help: "Gauche et Droite changent le volume du WiiM. Les touches de volume de la télécommande font la même chose partout dans l'app."
             },
             {
+              mute: true,
               title: muted ? "Remettre le son" : "Couper le son",
               val: muted ? "Coupé" : "Actif",
               help: "Coupe la sortie du WiiM sans changer le volume. La touche sourdine de la télécommande fait la même chose.",
@@ -244,7 +284,10 @@ function pageSound() {
               help: "Fréquence de coupure, niveau, délai et phase du caisson branché au WiiM.",
               run: pageSub
             }
-          ]
+          ]).filter(function (r) {
+            // volume, mute and the signal path belong to the WiiM the TV shows
+            return !other || (["Volume", "Chemin du signal"].indexOf(r.title) === -1 && !r.mute);
+          })
         };
       }
     },
@@ -253,6 +296,9 @@ function pageSound() {
 }
 
 function pageSub() {
+  if (!(list && list.id === "son")) {
+    resetSound();
+  }
   send("device-api", "getSubLPF");
   openPage(
     {
@@ -263,21 +309,21 @@ function pageSub() {
             name: "Caisson de basse",
             info: "Lecture des réglages du WiiM...",
             art: "caisson",
-            rows: [
+            rows: withDevice([
               {
                 title: "Relire les réglages",
                 run: function () {
                   send("device-api", "getSubLPF");
                 }
               }
-            ]
+            ])
           };
         }
         return {
           name: "Caisson de basse",
-          info: sub.plugged ? "Caisson détecté" : "Aucun caisson détecté",
+          info: (soundLoc ? playerName(soundLoc) + " · " : "") + (sub.plugged ? "Caisson détecté" : "Aucun caisson détecté"),
           art: "caisson",
-          rows: [
+          rows: withDevice([
             {
               title: "Niveau",
               val: db(sub.level),
@@ -348,11 +394,50 @@ function pageSub() {
                 osd("Lecture du caisson");
               }
             }
-          ]
+          ])
         };
       }
     },
     0
+  );
+}
+
+// every WiiM on the network: OK shows one on this TV, OK held makes it this TV's default
+function pageWiims() {
+  var help = "OK : afficher ce WiiM sur cette télé. Garder OK enfoncé : en faire son WiiM par défaut. Les autres télés gardent le leur.";
+  openPage(
+    {
+      id: "wiims",
+      read: function () {
+        return {
+          name: "WiiM du réseau",
+          info: "Bêta : chaque télé a son WiiM par défaut",
+          art: "pieces",
+          help: help,
+          rows: players.map(function (p) {
+            var mark = p.location === defaultLoc() ? "Par défaut" : p.location === masterLoc ? "Affiché" : "";
+            return {
+              title: p.friendlyName,
+              val: mark || p.modelName.replace(/^WiiM /, ""),
+              now: p.location === masterLoc,
+              help: help,
+              run: function () {
+                showPlayer(p);
+              },
+              hold: function () {
+                makeDefault(p);
+              }
+            };
+          })
+        };
+      }
+    },
+    Math.max(
+      0,
+      players.findIndex(function (p) {
+        return p.location === masterLoc;
+      })
+    )
   );
 }
 
@@ -367,30 +452,59 @@ function pageRooms() {
         (group || []).forEach(function (x) {
           inGroup[x.ip] = true;
         });
-        rows.push({
-          title: deviceName || "WiiM principal",
-          val: players.length > 1 ? "Changer" : "Principal",
-          help:
-            "Le lecteur que cette télé contrôle. Les autres pièces suivent sa musique." +
-            (players.length > 1 ? " OK pour contrôler un autre lecteur." : ""),
-          run: function () {
-            if (players.length < 2) {
-              return;
-            }
-            choices("Lecteur contrôlé", "Le lecteur que cette télé contrôle", function () {
+        if (perTv() && players.length > 1) {
+          rows.push({
+            title: deviceName || "WiiM affiché",
+            val: "Changer",
+            help: "Le WiiM que cette télé affiche et contrôle. Les autres télés gardent le leur. OK pour voir tous les WiiM du réseau.",
+            run: pageWiims
+          });
+          rows.push({
+            title: "WiiM par défaut",
+            val: playerName(defaultLoc()) || "Choisir",
+            help: "Le seul WiiM que cette télé affiche au démarrage. Ce qui joue sur un autre WiiM n'apparaît pas ici. Raccourci : garde OK enfoncé sur un WiiM dans la liste.",
+            run: choices("WiiM par défaut", "Le WiiM que cette télé affiche au démarrage", function () {
               return players.map(function (p) {
                 return {
                   title: p.friendlyName,
                   sub: p.modelName,
-                  now: p.location === masterLoc,
+                  now: p.location === defaultLoc(),
                   run: function () {
-                    controlPlayer(p);
+                    makeDefault(p);
+                    closeList();
                   }
                 };
               });
-            })();
-          }
-        });
+            })
+          });
+        } else {
+          rows.push({
+            title: deviceName || "WiiM principal",
+            val: players.length > 1 ? "Changer" : "Principal",
+            help:
+              (perTv()
+                ? "Le lecteur que cette télé montre. Les autres télés gardent le leur."
+                : "Le lecteur que cette télé contrôle. Les autres pièces suivent sa musique.") +
+              (players.length > 1 ? " OK pour contrôler un autre lecteur." : ""),
+            run: function () {
+              if (players.length < 2) {
+                return;
+              }
+              choices("Lecteur contrôlé", "Le lecteur que cette télé contrôle", function () {
+                return players.map(function (p) {
+                  return {
+                    title: p.friendlyName,
+                    sub: p.modelName,
+                    now: p.location === masterLoc,
+                    run: function () {
+                      controlPlayer(p);
+                    }
+                  };
+                });
+              })();
+            }
+          });
+        }
         (group || []).forEach(function (x) {
           rows.push({
             title: x.name,
@@ -915,6 +1029,7 @@ function closeList() {
     listAt = at;
     go("list");
   } else {
+    resetSound();
     go("controls");
   }
 }

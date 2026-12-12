@@ -186,6 +186,7 @@ function arrow(x, y, rep) {
   }
 }
 
+var holdDone = false;
 function choose(repeat) {
   if (zone === "none") {
     if (!repeat) {
@@ -205,7 +206,17 @@ function choose(repeat) {
     return;
   }
   if (zone === "library" || zone === "list") {
-    if (repeat || Date.now() - lastActionAt < 700) {
+    if (repeat) {
+      // OK held: a row may do something more (make a WiiM the default), once per press
+      var held = zone === "list" && list && list.rows && list.rows[listAt];
+      if (held && held.hold && !holdDone) {
+        holdDone = true;
+        held.hold();
+      }
+      return;
+    }
+    holdDone = false;
+    if (Date.now() - lastActionAt < 700) {
       return;
     }
     var item = zone === "library" ? shelves[shelf] && shelves[shelf].items[place()] : list && list.rows && list.rows[listAt];

@@ -2,7 +2,7 @@
 
 **WiiM TV** turns a Samsung Smart TV (Tizen) into a now playing screen and a full remote for your WiiM streamer, with a realistic vinyl turntable, VU meters, a spectrum analyzer and a fireplace mode. It runs with a small server you host yourself with Docker.
 
-[Version française](README.fr.md) · [Install](#install) · [Troubleshooting](docs/troubleshooting.md) · [Suggest an idea or report a bug](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new/choose) · Questions: **wiimapp@balgio.ca**
+**[Try the live demo and the guided install](https://balgio-ca.github.io/wiim-app-tizen-samsung-tv/)** · [Version française](README.fr.md) · [Install](#install) · [Troubleshooting](docs/troubleshooting.md) · [Suggest an idea or report a bug](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new/choose) · Questions: **wiimapp@balgio.ca**
 
 ![Now playing](docs/images/now-playing.jpg)
 
@@ -151,13 +151,23 @@ For true left and right meters, plug an audio interface into the phone and feed 
 
 - A WiiM streamer.
 - A Samsung TV from 2021 or later (Tizen 6.0 and up), with Developer Mode on.
-- A device that stays on and runs Docker: a NAS, a Raspberry Pi or any computer.
+- A device that stays on and runs Docker: a NAS (Synology, UGREEN, QNAP, Unraid, TrueNAS), a Raspberry Pi with a 64-bit system, a Linux computer, or a Mac or Windows PC that never sleeps.
 - **The TV, the WiiM and the server on the same network.** Several routers or access points that each make their own network, a guest Wi-Fi or separate VLANs will keep them from seeing each other. See [Troubleshooting > Network](docs/troubleshooting.md#network).
 - For the VU meters, analyzer, ridges and halo: a phone near the speakers. The vinyl needs none.
 
 ## Install
 
-1. **The server, with Docker:** [Server setup](docs/docker.md). About ten minutes.
+The easiest way is the [guided install on the website](https://balgio-ca.github.io/wiim-app-tizen-samsung-tv/#install): three questions, then only the steps for your setup.
+
+1. **The server:** one Docker image, `ghcr.io/balgio-ca/wiim-tv`. On a NAS, paste [`install/docker-compose.yml`](install/docker-compose.yml) as a new project. On Linux or a Raspberry Pi:
+
+   ```bash
+   mkdir -p ~/wiim-tv && cd ~/wiim-tv
+   curl -fsSLO https://raw.githubusercontent.com/Balgio-ca/wiim-app-tizen-samsung-tv/main/install/docker-compose.yml
+   sudo docker compose up -d
+   ```
+
+   Then open `http://<server address>:8098`: the status page says what works. Every system, step by step, Mac and Windows included: [Server setup](docs/docker.md). Already running the old four-container server? See [Moving from the old setup](docs/docker.md#14-moving-from-the-old-setup).
 2. **The TV app, with Apps2Samsung.** No Docker on this side. [Install the TV app](docs/install-tv.md) shows both ways:
    - **Recommended:** in Apps2Samsung, open the catalog, search for **WiiM TV** and install it. No file to download.
    - **Or** download `WiiM-TV-<version>.wgt` from the [latest release](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/releases/latest) and install it as a custom file.
@@ -176,6 +186,8 @@ This app grows with its users. Tell us what works, what breaks and what you woul
 - **Code?** Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 Look through the [existing issues](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues) first: a thumbs up on one helps us see what matters most.
+
+**Liking the app?** It is free and has no ads. [Buy me a beer on Ko-fi](https://ko-fi.com/mathieugiosi), and if you post it on Instagram, tag [@matt_giosi](https://www.instagram.com/matt_giosi/). Made with love in Sainte-Sophie, Quebec.
 
 ## Privacy
 

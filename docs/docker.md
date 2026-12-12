@@ -2,329 +2,265 @@
 
 *[Version française](fr/docker.md)*
 
-The TV app does not talk to your WiiM alone: a small server on your home network does the work for it. This guide installs that server with Docker, on a NAS, a Raspberry Pi or any Linux computer that stays on.
+The TV app does not talk to your WiiM alone: a small server on your home network does the work for it. It is one Docker image, `ghcr.io/balgio-ca/wiim-tv`, that runs on a NAS, a Raspberry Pi, a Linux computer, a Mac or a Windows PC.
 
-**Time needed:** about 15 minutes.
+**Time needed:** about 10 minutes.
+
+> **The easy way:** the [install guide on the website](https://balgio-ca.github.io/wiim-app-tizen-samsung-tv/#install) asks three questions and shows only the steps for your setup, with the file ready to paste.
 
 ## Contents
 
 1. [What the server does](#1-what-the-server-does)
 2. [What you need](#2-what-you-need)
-3. [Reserve fixed IP addresses](#3-reserve-fixed-ip-addresses)
-4. [Install on Linux or a Raspberry Pi](#4-install-on-linux-or-a-raspberry-pi)
-5. [Install on a Synology NAS](#5-install-on-a-synology-nas)
-6. [Other systems: Unraid, QNAP, Portainer, Docker Desktop](#6-other-systems)
-7. [Check that everything works](#7-check-that-everything-works)
-8. [Connect the TV app](#8-connect-the-tv-app)
-9. [Fire mode: the fireplace video](#9-fire-mode-the-fireplace-video)
-10. [Update, stop, uninstall](#10-update-stop-uninstall)
-11. [Security](#11-security)
-12. [Troubleshooting](#12-troubleshooting)
+3. [Install on a Synology NAS](#3-install-on-a-synology-nas)
+4. [Install on a UGREEN NAS](#4-install-on-a-ugreen-nas)
+5. [Install on another NAS or in Portainer](#5-install-on-another-nas-or-in-portainer)
+6. [Install on Linux or a Raspberry Pi](#6-install-on-linux-or-a-raspberry-pi)
+7. [Install on a Mac or a Windows PC](#7-install-on-a-mac-or-a-windows-pc)
+8. [Check that everything works](#8-check-that-everything-works)
+9. [Connect the TV app](#9-connect-the-tv-app)
+10. [Reserve fixed IP addresses](#10-reserve-fixed-ip-addresses)
+11. [Settings](#11-settings)
+12. [The fireplace video](#12-the-fireplace-video)
+13. [Update, stop, uninstall](#13-update-stop-uninstall)
+14. [Moving from the old setup](#14-moving-from-the-old-setup)
+15. [Security](#15-security)
+16. [Troubleshooting](#16-troubleshooting)
 
 ## 1. What the server does
 
-The server is four small containers, started together by one `docker-compose.yml` file.
+One container does everything the TV app needs:
 
-| Container | Port | What it does |
-|---|---|---|
-| `wiim-tv-server` | 8098 | [WiiM Now Playing](https://github.com/cvdlinden/wiim-now-playing) by cvdlinden. It finds your WiiM and passes its state and commands to the TV app. |
-| `wiim-tv-history` | 8099 | Keeps your listening history. It reads what the WiiM plays every 10 seconds and never sends it a command. |
-| `wiim-tv-fire` | 8097 | Streams the fireplace video for the fire mode. |
-| `wiim-tv-visual` | 8101, 8102 | The visualizer: a phone near your speakers listens to the room on an HTTPS page (8102) and sends the music's levels to the TV (8101). No sound leaves the phone, only the levels. |
-| `wiim-tv-certs` | none | Runs once at the first start to make the certificate the phone page needs, then stops. |
+| Port | What it does |
+|---|---|
+| 8098 | Finds your WiiM, passes its state and the remote's commands, finds lyrics. Its page, `http://<server>:8098`, says in plain words what works. |
+| 8099 | Keeps the history of what played. |
+| 8097 | Streams the fireplace video. |
+| 8101 | Sends the visualizer's levels to the TV. |
+| 8102 | The phone page of the visualizer (HTTPS). The phone listens near the speakers and sends only levels, never sound. |
 
-All of them stay on your local network. Each container is read-only, runs as your user instead of root, and has its memory and processes capped.
+Everything is kept in one volume, `/data`: settings, history, the phone page's certificate and the fireplace video. The image is about 75 MB and uses about 64 MB of memory. It runs on `amd64` and `arm64`.
 
 ## 2. What you need
 
-- **A computer that stays on**, on the same network as the WiiM and the TV:
-  - a Synology, QNAP or Unraid NAS;
-  - a Raspberry Pi 4 or 5 with the **64-bit** Raspberry Pi OS;
-  - any Linux mini PC or server.
+- **Something that stays on,** on the same network as the WiiM and the TV: a NAS, a Raspberry Pi 3, 4 or 5 with the **64-bit** Raspberry Pi OS, a Linux mini PC, or a Mac or PC that never sleeps.
+- **Docker.** NAS systems have it in their app store (Container Manager on Synology, Docker on UGREEN, Container Station on QNAP). On a computer: Docker Engine on Linux, Docker Desktop on Mac and Windows.
+- **Free ports:** 8097, 8098, 8099, 8101 and 8102.
 
-  The server is light: the four containers are capped at under 500 MB of memory in total.
-- **Docker with Compose v2.** The command `docker compose version` must answer.
-- **Host networking.** The containers use the computer's own network so they can find the WiiM. This works on Linux and on NAS systems.
-- **Docker Desktop on Mac or Windows is not recommended.** Its host networking is limited and has not been tested with this project. See [section 6](#6-other-systems).
+Two Compose files are in the [`install`](../install) folder:
 
-These ports must be free on that computer: **8097, 8098, 8099, 8101 and 8102**.
+- [`docker-compose.yml`](../install/docker-compose.yml) for Linux, Raspberry Pi and NAS. It uses host networking, so the server finds the WiiM by itself.
+- [`docker-compose.desktop.yml`](../install/docker-compose.desktop.yml) for Docker Desktop on Mac and Windows. Host networking does not work there, so the ports are published and the WiiM's address must be given.
 
-## 3. Reserve fixed IP addresses
+## 3. Install on a Synology NAS
 
-The WiiM, the server and the TV find each other by their IP address. By default, your router hands out these addresses for a limited time and can give a device a new one after a power cut or a router restart. When that happens, the history loses the WiiM, or the TV loses the server.
+DSM 7.2 or later.
 
-A **DHCP reservation** fixes the problem: the router promises to always give the same address to the same device. It takes two minutes per device, and nothing changes on the devices themselves.
+1. **Install Container Manager:** open **Package Center**, search for **Container Manager**, then **Install**. It creates the `docker` shared folder.
+2. **Make a folder:** in **File Station**, open the `docker` shared folder and create a folder named `wiim-tv`.
+3. **Create the project:** open **Container Manager**, then **Project**, then **Create**.
+   - Project name: `wiim-tv`.
+   - Path: the `docker/wiim-tv` folder.
+   - Source: **Create docker-compose.yml**, then paste the content of [`install/docker-compose.yml`](../install/docker-compose.yml). Change `TZ` to your time zone.
+4. Choose **Next**, skip the web portal, then **Done**.
 
-| Device | Why its address must not change | Where it is used |
+It downloads the image, then starts. It starts again by itself after a restart of the NAS. Then go to [section 8](#8-check-that-everything-works).
+
+## 4. Install on a UGREEN NAS
+
+1. **Install Docker:** open the **App Center**, find **Docker**, then **Install**.
+2. Open **Docker**, then **Project**, then **Create**.
+3. Name it `wiim-tv`, pick a folder to keep it in, and paste the content of [`install/docker-compose.yml`](../install/docker-compose.yml) in the Compose box. Change `TZ` to your time zone.
+4. Choose **Deploy**.
+
+Button names can differ a little between UGOS versions. Then go to [section 8](#8-check-that-everything-works).
+
+## 5. Install on another NAS or in Portainer
+
+Every NAS has a place to paste a Compose file. Paste the content of [`install/docker-compose.yml`](../install/docker-compose.yml), change `TZ`, then deploy:
+
+- **QNAP:** Container Station, **Applications**, **Create**.
+- **TrueNAS SCALE** 24.10 or later: **Apps**, **Discover Apps**, the menu, **Install via YAML**.
+- **Unraid:** install the **Compose Manager** plugin, then **Add New Stack**.
+- **Portainer** or **Dockge**, on any system: **Stacks**, **Add stack**.
+- **CasaOS:** **Custom Install**, then **Import** the Compose file.
+
+## 6. Install on Linux or a Raspberry Pi
+
+1. **Install Docker,** if it is not there yet:
+
+   ```bash
+   curl -fsSL https://get.docker.com | sudo sh
+   ```
+
+2. **Start the server** in a new folder:
+
+   ```bash
+   mkdir -p ~/wiim-tv && cd ~/wiim-tv
+   curl -fsSLO https://raw.githubusercontent.com/Balgio-ca/wiim-app-tizen-samsung-tv/main/install/docker-compose.yml
+   sudo docker compose up -d
+   ```
+
+   Edit `TZ` in `docker-compose.yml` first if you want the history in your time zone.
+
+Without Compose, one command does the same:
+
+```bash
+docker run -d --name wiim-tv --network host --restart unless-stopped \
+  -e TZ=America/Toronto -v wiim-tv-data:/data \
+  --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true \
+  ghcr.io/balgio-ca/wiim-tv:latest
+```
+
+## 7. Install on a Mac or a Windows PC
+
+1. **Install Docker Desktop** from [docker.com](https://www.docker.com/products/docker-desktop/). On Windows, accept the WSL install if it asks, then restart. In its settings, turn on **Start Docker Desktop when you sign in**.
+2. **Find your WiiM's IP address:** in the **WiiM Home** app, choose your WiiM, the gear, then **Device info**.
+3. **Make a folder** named `wiim-tv`, and save [`install/docker-compose.desktop.yml`](../install/docker-compose.desktop.yml) in it under the name `docker-compose.yml`.
+4. **Put the WiiM's address** in `WIIM_HOST`, for example `WIIM_HOST: "192.168.1.30"`. Change `TZ`. You can also put the computer's own address in `SERVER_IP`, for the status page.
+5. **Start it:** open a terminal in that folder (on a Mac, Terminal, then `cd` and drag the folder in; on Windows, right-click in the folder, then **Open in Terminal**), then run:
+
+   ```bash
+   docker compose up -d
+   ```
+
+6. **Keep the computer awake.** On a Mac: System Settings, **Energy**, **Prevent automatic sleeping when the display is off**. On Windows: Settings, System, **Power**, sleep **Never** when plugged in. If Windows asks about the firewall, allow **private networks**.
+
+## 8. Check that everything works
+
+On any computer or phone of your network, open:
+
+```
+http://<server address>:8098
+```
+
+The server's address is the one you open your NAS with, or the first one `hostname -I` shows on Linux, or the one in your Wi-Fi settings on a Mac or PC.
+
+![The status page](images/status-page.png)
+
+The page says in plain words what works: the WiiM found, the TV connected, the fireplace video, the history, the visualizer and the lyrics. A green dot means ready, orange means something to look at, and the line tells you what. The TV dot turns green once the app is installed. It refreshes every 10 seconds; **Advanced** shows the technical details, also at `/status.json`.
+
+## 9. Connect the TV app
+
+Install the app on the TV with Apps2Samsung: [Install the TV app](install-tv.md). When it opens, it finds the server by itself. If it does not, type the server's address with the remote. **Settings > System > Server address** changes it later.
+
+## 10. Reserve fixed IP addresses
+
+The TV finds the server by its IP address, and the server finds the WiiM by its own. Your router can hand out new addresses after a power cut. A **DHCP reservation** keeps them: the router always gives the same address to the same device. It takes two minutes per device.
+
+1. Open your router's app (Deco, eero, Google Home, Orbi...) or its web page, often `http://192.168.0.1` or `http://192.168.1.1`.
+2. Find the setting called **Address Reservation**, **DHCP Reservation**, **Reserve IP**, **Static Lease** or **Fixed IP**, often under **Advanced**, **LAN** or **DHCP Server**.
+3. Choose the server in the list of devices and keep the address it already has. Do the same for the WiiM, and for the TV.
+
+Reserve the address each device already uses: then nothing needs to change anywhere else.
+
+## 11. Settings
+
+Every setting is an environment variable in the Compose file. All are optional.
+
+| Variable | Default | What it does |
 |---|---|---|
-| **WiiM** | The history reads the WiiM at this address. | `WIIM_HOST` in the server's `.env` |
-| **Server** (NAS, Raspberry Pi, Linux computer) | The TV app connects to this address. | **Settings > System > Server address** in the TV app |
-| **TV** | Recommended: installing a new version of the app with apps2samsung uses it. | The apps2samsung install command |
+| `TZ` | `UTC` | Your time zone, for the history and the clock, for example `America/Toronto` or `Europe/Paris`. |
+| `WIIM_HOST` | empty | The WiiM's IP address. Found by itself with host networking; required on Docker Desktop. A port may follow, as in `192.168.1.30:49152`. |
+| `FIRE_VIDEO` | `on` | `off` skips the fireplace video download (323 MB). |
+| `SERVER_IP` | guessed | The address the status page shows for this server, when it guesses wrong. |
 
-### Find the current addresses
+**Several WiiM players:** the server finds every WiiM on the network. Each TV chooses the one it shows in **Settings > Rooms**, and keeps its own default (beta).
 
-- **The WiiM:** in the **WiiM Home** app, open your WiiM, then its settings. The IP address is in the device information, for example `192.168.1.50`.
-- **The server:** on a Synology, in **Control Panel > Network > Network Interface**. On Linux or a Raspberry Pi, run `hostname -I`; the first address is the one.
-- **The TV:** **Settings > General > Network > Network Status > IP Settings** (the menu names vary slightly between TV models).
+## 12. The fireplace video
 
-You can also find all three in your router's list of connected devices.
+At its first start, the server downloads the fireplace video (323 MB) into the volume. The status page shows the progress. To skip it, set `FIRE_VIDEO: "off"`.
 
-### Make the reservation in your router
-
-1. Open your router's settings: its app (Deco, eero, Google Home, Orbi...) or its web page, often `http://192.168.0.1` or `http://192.168.1.1`.
-2. Find the reservation setting. Its name changes from one brand to another: **Address Reservation**, **DHCP Reservation**, **Reserve IP**, **Static Lease** or **Fixed IP**. It is usually under **Advanced**, **LAN** or **DHCP Server**, or in the settings of the device itself.
-3. Choose the device in the list of connected devices, and keep the address it already has. That way, nothing needs to change anywhere else.
-4. Save. Repeat for the server and the TV.
-
-> **Tip:** reserve the address the device already uses. If you pick a new one, restart the device so it takes it, then update `WIIM_HOST` in `.env` (for the WiiM) or the server address in the TV app (for the server).
-
-> **Why not a static IP set on the device itself?** It works for the server, but a reservation is safer: the router knows the address is taken and never gives it to another device. The WiiM has no static IP setting anyway.
-
-## 4. Install on Linux or a Raspberry Pi
-
-**Step 1. Install Docker,** if it is not there yet. Follow the official guide for your system: <https://docs.docker.com/engine/install/>. Then let your user run Docker without `sudo`:
+To use your own video, put it in the volume's `fire` folder under the name `fire.mp4`. From the folder that holds your video, here `my-fire.mp4`:
 
 ```bash
-sudo usermod -aG docker $USER
+docker run --rm --user 0 --entrypoint sh \
+  -v wiim-tv-data:/data -v "$PWD:/new:ro" ghcr.io/balgio-ca/wiim-tv:latest -c \
+  'cp /new/my-fire.mp4 /data/fire/fire.mp4 && chown 1000:1000 /data/fire/fire.mp4'
+docker restart wiim-tv
 ```
 
-Log out and back in for this to take effect.
+An H.264 MP4 in 1080p or 4K with a seamless loop works best.
 
-**Step 2. Download the server files.** With git:
+## 13. Update, stop, uninstall
+
+In the folder of the Compose file:
 
 ```bash
-git clone https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv.git
-cd wiim-app-tizen-samsung-tv/server
+docker compose pull && docker compose up -d   # update the server
+docker logs -f wiim-tv                          # see what it is doing
+docker compose down                             # stop it
+docker compose down -v                          # stop it and erase its data
 ```
 
-Without git, download the latest release's `.zip` from the project's **Releases** page, unzip it, and open its `server` folder.
+On a NAS, the same buttons are in the project's page (**Action**, **Build** or **Update** in Container Manager). For automatic updates, point Watchtower or your NAS's update tool at `ghcr.io/balgio-ca/wiim-tv`.
 
-**Step 3. Prepare the folder.** Run the setup script as your normal user, without `sudo`:
+The TV app updates itself, as set in **Settings > System > Updates**.
 
-```bash
-./setup.sh
-```
+## 14. Moving from the old setup
 
-It creates the data folders with you as their owner, creates the `.env` settings file, asks for your WiiM's IP address, and offers to download the fireplace video.
+Before version 1.61, the server was four containers started from the repository's `server` folder, with a `.env` file and `setup.sh`. The new image replaces all of them. To move:
 
-**Step 4. Check the settings.** Open `.env` and check its three values:
+1. **Stop the old server,** in its `server` folder:
 
-| Setting | Meaning |
-|---|---|
-| `WIIM_HOST` | Your WiiM's IP address. Required. |
-| `TZ` | Your time zone, for the history. For example `America/Toronto` or `Europe/Paris`. |
-| `PUID`, `PGID` | Your user and group numbers, filled in by `setup.sh`. |
+   ```bash
+   docker compose down
+   ```
 
-**Step 5. Start the server:**
+2. **Start the new one** with one of sections 3 to 7, from a new folder.
+3. **Keep your history and the fireplace video** (optional), from the old `server` folder, once the new one has started:
 
-```bash
-docker compose up -d
-```
+   ```bash
+   docker run --rm --user 0 --entrypoint sh \
+     -v wiim-tv-data:/data -v "$PWD:/old:ro" ghcr.io/balgio-ca/wiim-tv:latest -c \
+     'mkdir -p /data/history /data/fire;
+      cp /old/data/history/history.jsonl /data/history/ 2>/dev/null;
+      cp /old/fire/media/fire.mp4 /data/fire/ 2>/dev/null;
+      chown -R 1000:1000 /data'
+   docker restart wiim-tv
+   ```
 
-The first start downloads the images, which takes a minute or two. Then go to [section 7](#7-check-that-everything-works).
+The TV app keeps its address: if the new server runs on the same machine, nothing changes on the TV.
 
-## 5. Install on a Synology NAS
+## 15. Security
 
-This guide uses DSM 7.2 and Container Manager.
+- The server is made for your home network and has no password. **Never forward its ports to the Internet.**
+- The container runs as a normal user, read-only, with no Linux capabilities, `no-new-privileges` and a 256 MB memory limit.
+- Its pages refuse requests sent from other websites.
+- It only talks to your WiiM, to lrclib.net when lyrics are on, to cover art servers, and once to download the fireplace video.
 
-**Step 1. Install Container Manager.** In **Package Center**, search for *Container Manager* and install it. This also creates the `docker` shared folder.
+## 16. Troubleshooting
 
-**Step 2. Turn on SSH,** to run two commands: **Control Panel > Terminal & SNMP > Enable SSH service**. You can turn it off again at the end.
+### The status page does not open
 
-**Step 3. Copy the files.** Download the latest release's `.zip` from the project's **Releases** page and unzip it on your computer. In **File Station**, create a folder `wiim-tv` inside the `docker` shared folder. Upload the **contents** of the `server` folder into it. You should then have `/docker/wiim-tv/docker-compose.yml`.
+- Check that the container runs: `docker ps` must list `wiim-tv`. If it keeps restarting, `docker logs wiim-tv` says why.
+- Check that the computer and the server are on the same network, and that the server's address is right.
+- On Windows, allow Docker Desktop on **private networks** in the firewall.
 
-**Step 4. Connect with SSH** from a terminal on your computer. Use your NAS account and your NAS's address:
+### The status page shows no WiiM
 
-```bash
-ssh your-user@192.168.1.10
-cd /volume1/docker/wiim-tv
-```
+- With host networking, the server looks for the WiiM on the network. Guest Wi-Fi, separate VLANs or a second router block that search: see [Troubleshooting > Network](troubleshooting.md#network).
+- Put the WiiM's address in `WIIM_HOST`, then run `docker compose up -d` again. On Docker Desktop, it is required.
 
-**Step 5. Prepare and start.** Run the setup script as yourself, without `sudo`, then start the server:
+### "Address already in use"
 
-```bash
-sh setup.sh
-sudo docker compose up -d
-```
-
-The script asks for your WiiM's IP address, and `sudo` asks for your NAS password. On older DSM versions, use `sudo docker-compose up -d`, with a dash.
-
-The five containers then appear in **Container Manager > Container**. If the Synology firewall is on, allow TCP ports 8097 to 8102 from your local network in **Control Panel > Security > Firewall**.
-
-## 6. Other systems
-
-**Unraid, QNAP, Portainer, CasaOS:**
-- Create a "stack" or "compose" project from the project's `docker-compose.yml`.
-- Keep `network_mode: host`.
-- Set `WIIM_HOST`, `TZ`, `PUID` and `PGID` in the stack's environment variables.
-- The `server` folder's files must sit next to the compose file, because they are mounted from there: `history/`, `visual/`, `fire/`, and the empty folders `data/server`, `data/history` and `data/certs`.
-- Those folders must belong to `PUID:PGID`.
-
-**Docker Desktop on Mac or Windows:** not recommended and not tested.
-- The containers need host networking. In Docker Desktop it is a beta setting: **Settings > Resources > Network > Enable host networking**.
-- Even with it on, finding the WiiM and being reached by the TV may fail.
-- A Raspberry Pi or a NAS is the reliable choice.
-
-## 7. Check that everything works
-
-**The containers:**
-
-```bash
-docker compose ps
-```
-
-`wiim-tv-server`, `wiim-tv-history`, `wiim-tv-fire` and `wiim-tv-visual` should be **running**. `wiim-tv-certs` should be **exited (0)**, which is normal: it only runs once.
-
-**From a computer or phone on the same network,** replace `192.168.1.10` with the server's address:
-
-| Open | You should see |
-|---|---|
-| `http://192.168.1.10:8098` | The WiiM Now Playing page with what your WiiM is playing. |
-| `http://192.168.1.10:8099/history` | A list of titles in JSON. It is empty until a song has played for 30 seconds. |
-| `https://192.168.1.10:8102` | The visualizer's phone page. The browser first warns about the certificate, which is expected: see [section 12](#the-phone-says-the-connection-is-not-private). |
-
-**The logs, if something is wrong:**
-
-```bash
-docker compose logs --tail 50
-```
-
-## 8. Connect the TV app
-
-The first time the app opens on the TV, it looks for this server on your network by itself. It tries your TV's network first, then the most common home networks. When it finds the server, choose it and press OK.
-
-If the search finds nothing, choose **Enter the address** and type the IP address of the computer running Docker, with the number pad on the screen or the digit keys of your remote. The app tests the address before saving it.
-
-You can change the address later in **Settings > System > Server address**, and check every service in **Settings > Help > Test the connection**.
-
-Installing the app on the TV is covered in [Install the TV app](install-tv.md).
-
-## 9. Fire mode: the fireplace video
-
-The fire mode shows a fireplace behind what is playing, with the sound of the crackle. The video is a 4K loop of 5 minutes, 323 MB. It is too large for the code repository, so it is attached to each release instead.
-
-**With `setup.sh`:** the script asks whether to download it. Answer **Y** and it downloads the video into `fire/media/fire.mp4`, then checks that the file is intact.
-
-**By hand:** download `fire.mp4` from the latest release on the project's **Releases** page and put it in the `fire/media` folder.
-
-**Your own video:** replace `fire/media/fire.mp4` with any fireplace loop you have the right to use.
-- an **MP4** file in **H.264 or H.265 (HEVC)**, 1080p or 4K;
-- a loop of a few minutes;
-- **with its sound**, because the crackle you hear is the video's own sound track.
-
-Nothing needs restarting. The next time you turn on the fire, the TV plays it.
-
-**Credits:** fireplace video from [Pexels](https://www.pexels.com/video/11751758/), crackle sound from [Pexels](https://www.pexels.com/video/946600/), both under the [Pexels License](https://www.pexels.com/license/).
-
-## 10. Update, stop, uninstall
-
-**Update** to a new release. Replace the files with the new release's, keep your `.env` and `data` folder, then:
-
-```bash
-git pull                 # or copy the new release's files
-docker compose pull
-docker compose up -d
-```
-
-**Stop:**
-
-```bash
-docker compose down
-```
-
-**Uninstall:** run `docker compose down`, then delete the folder. Your history is in `data/history`, so keep that folder if you want it back later.
-
-## 11. Security
-
-- **Keep the server on your local network.** Never forward its ports to the Internet in your router.
-  - The WiiM Now Playing page (8098) has no password, and anyone who can open it can control your WiiM and update the server.
-  - That is also why this container is read-only.
-- The phone page uses a **self-signed certificate**, made on your server at the first start. It only serves to give the phone's browser the right to use the microphone.
-- The visualizer sends no sound: the phone measures the music's levels and sends only those numbers to the TV.
-- The history only reads what the WiiM plays. It never sends it a command.
-
-## 12. Troubleshooting
-
-### `WIIM_HOST` error at start
-
-```
-required variable WIIM_HOST is missing a value: Set WIIM_HOST in .env to your WiiM's IP address
-```
-
-The `.env` file has no WiiM address. Run `./setup.sh` again, or edit `.env`, then `docker compose up -d`.
-
-### "Address already in use" or a container keeps restarting
-
-Another program already uses one of the ports 8097 to 8102. Find which one:
-
-```bash
-sudo ss -ltnp | grep -E ':(8097|8098|8099|8101|8102)\b'
-```
-
-Stop that program, or move it to another port. This project's ports cannot be changed, because the TV app expects them.
-
-### "Permission denied" in the logs
-
-The `data` folders do not belong to the user in `PUID`/`PGID`. This happens when they were created by `sudo` or by Docker itself. Fix it from the `server` folder:
-
-```bash
-sudo chown -R "$(id -u):$(id -g)" data
-```
-
-Check that `PUID` and `PGID` in `.env` match `id -u` and `id -g`, then `docker compose up -d`.
-
-### The server page shows no WiiM
-
-- Check that the server and the WiiM are on the **same network**. Separate VLANs or a guest Wi-Fi network block the discovery.
-- Check that the container uses `network_mode: host`.
-- A firewall on the server may block the discovery replies. Allow UDP port 1900, or turn the firewall off for a test.
-- Restart it: `docker compose restart server`.
+Another program uses one of the ports 8097 to 8102. The old four-container server is the usual one: stop it ([section 14](#14-moving-from-the-old-setup)).
 
 ### The TV cannot reach the server
 
-- From a phone on the same Wi-Fi network as the TV, open `http://SERVER-IP:8098`. If it does not open, the server is not reachable from that network.
-- On Linux with `ufw`, allow the ports:
-
-  ```bash
-  sudo ufw allow 8097:8099/tcp
-  sudo ufw allow 8101:8102/tcp
-  ```
-
-- On a Synology NAS, check **Control Panel > Security > Firewall**.
+- The TV and the server must be on the same network.
+- On Docker Desktop, the TV connects to the computer's address, not to Docker's: put it in `SERVER_IP` so the status page shows the right one.
+- A firewall on the server must let ports 8097 to 8102 through on the local network.
 
 ### The phone says the connection is not private
 
-This is expected: the certificate is made by your own server, not by a public authority.
-- On iPhone, tap **Show Details**, then **visit this website**.
-- On Android with Chrome, tap **Advanced**, then **Proceed**.
-
-The browser then lets the page use the microphone.
-
-### The phone page loads but the microphone is refused
-
-- The page must be opened with **https://** and port **8102**.
-- Check that the browser has the right to use the microphone, in the phone's settings.
-- iPhone: Safari works, while some other browsers do not get microphone access.
-
-### The fire mode shows no video
-
-- Check that `fire/media/fire.mp4` exists and that the TV can read it: open `http://SERVER-IP:8097/fire.mp4` on a computer, and the video should play.
-- Use H.264 or H.265 in MP4. Other formats, such as WebM or AV1, may not play on every TV.
-
-### The history or the TV lost track after a power cut
-
-The WiiM or the server got a new address from the router. Find the new one (see [section 3](#3-reserve-fixed-ip-addresses)), then:
-- for the WiiM, update `WIIM_HOST` in `.env` and run `docker compose up -d`;
-- for the server, change **Settings > System > Server address** in the TV app, or press OK on the "Connecting to the server" screen.
-
-Then make a DHCP reservation so it does not happen again.
+The phone page uses a certificate made by the server, which browsers do not know. Choose **Show details**, then **Visit this website** (or **Advanced**, then **Proceed**). It stays inside your network.
 
 ### Starting over from scratch
 
 ```bash
-docker compose down
-rm -rf data/certs    # a new certificate is made at the next start
+docker compose down -v
 docker compose up -d
 ```
 
-Deleting `data/history` erases the history, and deleting `data/server` erases the WiiM Now Playing settings.
+This erases the history, the certificate and the fireplace video, which downloads again.

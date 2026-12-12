@@ -126,6 +126,29 @@ window.WNP_I18N = {
     "Le lecteur que cette télé contrôle. Les autres pièces suivent sa musique. OK pour contrôler un autre lecteur.":
       "The player this TV controls. The other rooms follow its music. OK to control another player.",
     "Lecteur contrôlé": "Controlled player",
+    "Le lecteur que cette télé montre. Les autres télés gardent le leur.": "The player this TV shows. The other TVs keep theirs.",
+    "Le lecteur que cette télé montre. Les autres télés gardent le leur. OK pour contrôler un autre lecteur.":
+      "The player this TV shows. The other TVs keep theirs. OK to control another player.",
+    "Affiché : {}": "Showing: {1}",
+    "{} : WiiM par défaut de cette télé": "{1}: this TV's default WiiM",
+    "WiiM affiché": "WiiM shown",
+    "Le WiiM que cette télé affiche et contrôle. Les autres télés gardent le leur. OK pour voir tous les WiiM du réseau.":
+      "The WiiM this TV shows and controls. The other TVs keep theirs. OK to see every WiiM on the network.",
+    "WiiM par défaut": "Default WiiM",
+    "Le seul WiiM que cette télé affiche au démarrage. Ce qui joue sur un autre WiiM n'apparaît pas ici. Raccourci : garde OK enfoncé sur un WiiM dans la liste.":
+      "The only WiiM this TV shows when it starts. What plays on another WiiM does not appear here. Shortcut: hold OK on a WiiM in the list.",
+    "Le WiiM que cette télé affiche au démarrage": "The WiiM this TV shows when it starts",
+    "OK : afficher ce WiiM sur cette télé. Garder OK enfoncé : en faire son WiiM par défaut. Les autres télés gardent le leur.":
+      "OK: show this WiiM on this TV. Hold OK: make it its default WiiM. The other TVs keep theirs.",
+    "WiiM du réseau": "WiiM players on the network",
+    "Bêta : chaque télé a son WiiM par défaut": "Beta: each TV has its own default WiiM",
+    "Par défaut": "Default",
+    "Appareil": "Device",
+    "Le WiiM que ces réglages changent. Par défaut, celui que la télé affiche. OK pour en choisir un autre.":
+      "The WiiM these settings change. By default, the one the TV shows. OK to choose another one.",
+    "Le WiiM à régler": "The WiiM to set",
+    "Nouvel appareil trouvé : {}. Pour le choisir : Réglages, Pièces.": "New device found: {1}. To choose it: Settings, Rooms.",
+    "Nouveaux appareils trouvés : {}. Pour le choisir : Réglages, Pièces.": "New devices found: {1}. To choose them: Settings, Rooms.",
     "Le lecteur que cette télé contrôle": "The player this TV controls",
     "Contrôle : {}": "Controlling: {1}",
     "Muet": "Muted",
@@ -750,11 +773,20 @@ window.WNP_I18N = {
     "WiiM TV est conçue et entretenue par Mathieu Giosi, à Sainte-Sophie, au Québec.":
       "WiiM TV is designed and maintained by Mathieu Giosi, in Sainte-Sophie, Quebec.",
     "Questions et idées": "Questions and ideas",
+    "Soutenir l'app": "Support the app",
+    "Tu aimes l'app ? Paye-moi une bière ! OK affiche un code à viser avec ton téléphone.":
+      "Liking the app? Buy me a beer! OK shows a code to point your phone at.",
+    "Tu aimes l'app ? Paye-moi une bière !": "Liking the app? Buy me a beer!",
+    "Vise ce code avec ton téléphone, ou va sur :": "Point your phone at this code, or go to:",
+    "Une touche de la télécommande ferme cette carte.": "Any key on the remote closes this card.",
+    "Instagram": "Instagram",
+    "Faite avec amour à Sainte-Sophie, au Québec. Si tu montres l'app sur Instagram, identifie @matt_giosi.":
+      "Made with love in Sainte-Sophie, Quebec. If you post the app on Instagram, tag @matt_giosi.",
     "Écris à wiimapp@balgio.ca pour une question, un problème ou une idée. Chaque message est lu.":
       "Write to wiimapp@balgio.ca with a question, a problem or an idea. Every message is read.",
     "Serveur": "Server",
-    "Le serveur qui parle au WiiM est WiiM Now Playing de cvdlinden, sous licence GPL-3.0.":
-      "The server that talks to the WiiM is WiiM Now Playing by cvdlinden, under the GPL-3.0 license.",
+    "Le serveur fait partie de ce projet, sous licence MIT. Il s'inspire de WiiM Now Playing de cvdlinden et reste compatible avec lui.":
+      "The server is part of this project, under the MIT License. Inspired by and compatible with WiiM Now Playing by cvdlinden.",
     "Textes sur les artistes": "Artist texts",
     "Wikipédia, Wikidata": "Wikipedia, Wikidata",
     "Les biographies et les fiches viennent de Wikipédia et de Wikidata, sous licence CC BY-SA.":
@@ -769,8 +801,8 @@ window.WNP_I18N = {
     "Code": "Code",
     "Le client socket.io et qrcode-generator de Kazuhiko Arase, tous deux sous licence MIT.":
       "The socket.io client and qrcode-generator by Kazuhiko Arase, both under the MIT License.",
-    "L'app a besoin du serveur WiiM TV, installé avec Docker sur un appareil de ton réseau qui reste allumé, comme un NAS ou un Raspberry Pi.\n\nUne fois par jour, l'app envoie un compte anonyme pour savoir combien de télés l'utilisent. Réglages > Système permet de le couper.":
-      "The app needs the WiiM TV server, installed with Docker on a device of your network that stays on, such as a NAS or a Raspberry Pi.\n\nOnce a day, the app sends an anonymous count to know how many TVs use it. Settings > System lets you turn it off.",
+    "L'app a besoin du serveur WiiM TV, installé avec Docker sur un appareil de ton réseau qui reste allumé, comme un NAS ou un Raspberry Pi.\n\nUne fois par jour, l'app envoie un compte anonyme pour savoir combien de télés l'utilisent. Réglages > Système permet de le couper.\n\nFaite avec amour à Sainte-Sophie, au Québec. Si tu la montres sur Instagram, identifie @matt_giosi.":
+      "The app needs the WiiM TV server, installed with Docker on a device of your network that stays on, such as a NAS or a Raspberry Pi.\n\nOnce a day, the app sends an anonymous count to know how many TVs use it. Settings > System lets you turn it off.\n\nMade with love in Sainte-Sophie, Quebec. If you post it on Instagram, tag @matt_giosi.",
     "WiiM TV {}, pour les télés Samsung. Lecteur : {}{}. Serveur : {}, port 8098.":
       "WiiM TV {1}, for Samsung TVs. Player: {2}{3}. Server: {4}, port 8098.",
     "File d’attente": "Queue",

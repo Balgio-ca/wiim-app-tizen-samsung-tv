@@ -1,0 +1,30 @@
+# WiiM TV server for Docker Desktop on Mac and Windows.
+# Docker Desktop cannot find the WiiM by itself: put its IP address in WIIM_HOST
+# (WiiM Home app > your device > the gear > Device info > IP address).
+# Local network only: never forward these ports to the Internet.
+services:
+  wiim-tv:
+    image: ghcr.io/balgio-ca/wiim-tv:latest
+    container_name: wiim-tv
+    restart: unless-stopped
+    ports:
+      - "8097-8102:8097-8102"
+    environment:
+      TZ: America/Toronto         # your time zone, for the history and the clock
+      WIIM_HOST: ""               # required here: your WiiM's IP address, for example 192.168.1.30
+      FIRE_VIDEO: "on"            # "off" to skip the fireplace video download (323 MB)
+      SERVER_IP: ""               # this computer's IP address, shown on the status page (optional)
+    volumes:
+      - wiim-tv-data:/data        # settings, history, certificate and fireplace video
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }
+
+volumes:
+  wiim-tv-data:
+    name: wiim-tv-data          # a fixed name, so the commands in the guide find it

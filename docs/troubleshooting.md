@@ -17,7 +17,7 @@ You probably have more than one network if:
 - your network uses **separate VLANs** for TVs or smart devices;
 - a mesh system or extender is set up as a **router** instead of an access point.
 
-How to check: compare the first three numbers of the addresses. On the TV, open **Settings > General > Network > Network Status > IP Settings**. The WiiM Home app shows the WiiM's IP address in the device's settings, and so does your router's list of devices. The server's address is the one you reserved during the [server setup](docker.md#3-reserve-fixed-ip-addresses). If the TV has `192.168.0.40` and the WiiM has `192.168.0.25`, they are on the same network. If one has `192.168.1.x`, they are not.
+How to check: compare the first three numbers of the addresses. On the TV, open **Settings > General > Network > Network Status > IP Settings**. The WiiM Home app shows the WiiM's IP address in the device's settings, and so does your router's list of devices. The server's address is the one you reserved during the [server setup](docker.md#10-reserve-fixed-ip-addresses). If the TV has `192.168.0.40` and the WiiM has `192.168.0.25`, they are on the same network. If one has `192.168.1.x`, they are not.
 
 How to fix it:
 
@@ -41,11 +41,11 @@ Open the **Apps** menu, press **Down** to the **See all apps** button, select it
 
 ### The app stays on "Connecting to the server"
 
-The server is not answering. Check that it runs with `docker compose ps`, and that the TV and the server are on the same network. OK on that screen lets you change the address.
+The server is not answering. Open `http://<server address>:8098` on a computer: the status page says what is wrong. If it does not open, check that the container runs with `docker ps`, and that the TV and the server are on the same network. OK on that screen lets you change the address.
 
 ### No WiiM appears
 
-Open the server's address on port 8098 on a computer to choose your WiiM. A guest Wi-Fi network or separate VLANs block the search for the WiiM.
+Open the server's status page, `http://<server address>:8098`, to see whether it found the WiiM. A guest Wi-Fi network or separate VLANs block the search: put the WiiM's address in `WIIM_HOST` in the Compose file, then run `docker compose up -d` again.
 
 ### The library is empty
 
@@ -57,11 +57,11 @@ On a phone placed near the speakers, open the server's address with https on por
 
 ### The fire does not show
 
-The `fire.mp4` video is missing from the server's `fire/media` folder. Run `setup.sh` again to download it, or follow [section 9 of the Docker guide](docker.md#9-fire-mode-the-fireplace-video).
+The fireplace video is not on the server yet. The status page shows whether it is still downloading, off (`FIRE_VIDEO: "off"`) or failed. See [the fireplace video](docker.md#12-the-fireplace-video).
 
 ### The history stays empty
 
-A track is added after 30 seconds of listening. Also check that `WIIM_HOST`, in the server's `.env` file, is your WiiM's address.
+A track is added after 30 seconds of listening. The status page shows how many titles are noted.
 
 ### A key does not do what it should
 
@@ -73,4 +73,4 @@ A track is added after 30 seconds of listening. Also check that `WIIM_HOST`, in 
 
 ## On the server
 
-Docker errors, ports already in use, firewall rules and the phone's certificate warning are covered in the [server guide's troubleshooting section](docker.md#12-troubleshooting).
+Docker errors, ports already in use, firewall rules and the phone's certificate warning are covered in the [server guide's troubleshooting section](docker.md#16-troubleshooting).

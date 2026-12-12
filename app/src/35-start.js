@@ -10,6 +10,13 @@ document.addEventListener("keydown", function (e) {
     }
     return;
   }
+  if (supportOn) {
+    e.preventDefault();
+    if (!rep) {
+      supportHide();
+    }
+    return;
+  }
   if (tutoOn) {
     e.preventDefault();
     if (!rep) {
@@ -426,6 +433,19 @@ window.__test = {
       );
     }
   },
+  // the demo on the website: lyrics, displays (test pages only, nothing reaches a WiiM)
+  lyricsDemo: function (synced, title) {
+    if (dryRun) {
+      lyricsOn = !!synced;
+      readLyrics(synced ? { status: "ok", payload: { syncedLyrics: synced }, signature: { trackName: title || trackTitle } } : null);
+      drawLyrics();
+    }
+  },
+  visSet: function (o) {
+    if (dryRun) {
+      visApply(o);
+    }
+  },
   cover: function (u) {
     if (dryRun) {
       setCover(u);
@@ -493,18 +513,26 @@ window.__test = {
   tr: function (t) {
     return tr(t);
   },
-  players: function (a) {
+  newDevices: function (a) {
+    if (dryRun) {
+      players = a;
+      newPlayers();
+    }
+  },
+  players: function (a, perTvOk) {
     if (dryRun) {
       players = a;
       masterLoc = "http://192.168.1.20:49152/description.xml";
+      perTvServer = !!perTvOk;
     }
   },
   get keyMap() {
     return keyMap;
   },
-  key: function (code) {
+  key: function (code, repeat) {
     var ev = new Event("keydown", { cancelable: true });
     Object.defineProperty(ev, "keyCode", { value: code });
+    Object.defineProperty(ev, "repeat", { value: !!repeat });
     document.dispatchEvent(ev);
   },
   fakeLyrics: function (m) {

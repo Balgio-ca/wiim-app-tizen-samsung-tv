@@ -1,0 +1,28 @@
+# WiiM TV server: one container for everything the TV app needs.
+# Works on Linux, Raspberry Pi and NAS (Synology, UGREEN, QNAP, Unraid, TrueNAS, CasaOS), and in Portainer or Dockge.
+# Local network only: never forward its ports (8097 to 8102) to the Internet.
+services:
+  wiim-tv:
+    image: ghcr.io/balgio-ca/wiim-tv:latest
+    container_name: wiim-tv
+    network_mode: host            # lets the server find the WiiM and the TV reach the server
+    restart: unless-stopped
+    environment:
+      TZ: America/Toronto         # your time zone, for the history and the clock
+      WIIM_HOST: ""               # optional: your WiiM's IP address. Needed on Mac and Windows; elsewhere it is found by itself
+      FIRE_VIDEO: "on"            # "off" to skip the fireplace video download (323 MB)
+      # SERVER_IP: ""             # advanced: the address the status page shows for this server, if it guesses wrong
+    volumes:
+      - wiim-tv-data:/data        # settings, history, certificate and fireplace video
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }
+
+volumes:
+  wiim-tv-data:
+    name: wiim-tv-data          # a fixed name, so the commands in the guide find it
