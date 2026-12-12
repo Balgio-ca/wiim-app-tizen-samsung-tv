@@ -6,6 +6,8 @@ L'app n'est pas dans la boutique Samsung. Tu l'installes toi-même depuis un ord
 
 ## Avant de commencer
 
+**Ta télé doit dater de 2021 ou plus tard (Tizen 6.0 et plus).** Les modèles plus anciens refusent l'installation.
+
 WiiM TV a deux parties, et cette page couvre la deuxième :
 
 1. **Le serveur**, quelques petits conteneurs Docker sur un appareil de ton réseau toujours allumé (un NAS, un Raspberry Pi ou un ordinateur). Il parle au WiiM, garde l'historique, sert la vidéo du feu et relaie le visualiseur. Installe-le d'abord avec le guide [Installer le serveur avec Docker](docker.md). Sans lui, l'app n'affiche rien.

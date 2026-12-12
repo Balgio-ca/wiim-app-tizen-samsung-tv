@@ -140,7 +140,7 @@ Pour de vrais vumètres gauche et droite, branche une interface audio au télép
 ## Ce qu'il te faut
 
 - Un lecteur WiiM.
-- Une télé Samsung sous Tizen 6.0 ou plus récent (la plupart des modèles depuis 2021), en mode développeur.
+- Une télé Samsung de 2021 ou plus récente (Tizen 6.0 et plus), en mode développeur.
 - Un appareil toujours allumé qui fait tourner Docker : un NAS, un Raspberry Pi ou un ordinateur.
 - **La télé, le WiiM et le serveur sur le même réseau.** Plusieurs routeurs ou points d'accès qui créent chacun leur réseau, un Wi-Fi invité ou des VLAN séparés les empêchent de se voir. Voir [Dépannage > Réseau](docs/fr/troubleshooting.md#réseau).
 - Pour les vumètres, l'analyseur, les crêtes et le halo : un téléphone près des enceintes. Le vinyle n'en a pas besoin.

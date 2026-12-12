@@ -150,7 +150,7 @@ For true left and right meters, plug an audio interface into the phone and feed 
 ## What you need
 
 - A WiiM streamer.
-- A Samsung TV running Tizen 6.0 or later (most models from 2021 on), with Developer Mode on.
+- A Samsung TV from 2021 or later (Tizen 6.0 and up), with Developer Mode on.
 - A device that stays on and runs Docker: a NAS, a Raspberry Pi or any computer.
 - **The TV, the WiiM and the server on the same network.** Several routers or access points that each make their own network, a guest Wi-Fi or separate VLANs will keep them from seeing each other. See [Troubleshooting > Network](docs/troubleshooting.md#network).
 - For the VU meters, analyzer, ridges and halo: a phone near the speakers. The vinyl needs none.
