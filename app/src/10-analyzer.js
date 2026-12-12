@@ -51,9 +51,9 @@
 
   // ---- ridges: the spectrum's recent history as stacked lines, calm and monochrome ----
   // the lines glide up continuously between two snapshots, and each line is a smooth curve
-  var ridgeCard = 0, ridge = [], ridgeAt = 0, RN = 9, RIDGE_MS = 260, ridgeB = new Float32Array(VN), ridgeS = new Float32Array(VN);
+  var ridgeCard = 0, ridge = [];
   // ---- dancing peaks: nothing scrolls; the front line bounces with the music and each line behind echoes it ----
-  var ridgeV = [], embers = [], ridgeBeat = 0;
+  var embers = [], ridgeBeat = 0;
   function rgbOf(cs) {
     if (cs.indexOf("rgb") === 0) { return cs.replace(/rgba?\(|\)/g, "").split(",").slice(0, 3).map(Number); }
     return [parseInt(cs.substr(1, 2), 16), parseInt(cs.substr(3, 2), 16), parseInt(cs.substr(5, 2), 16)];
@@ -73,7 +73,7 @@
     for (i = 0; i < VN; i++) { ridge[F][i] = peakF[i]; }
     for (m = F - 1; m >= 0; m--) { for (i = 0; i < VN; i++) { ridge[m][i] += (ridge[m + 1][i] * 0.92 - ridge[m][i]) * 0.3; } }
     var pal = anPal(), cFront = anColor === "pochette" ? visAccent : rgbOf(pal[0]), cFar = anColor === "pochette" ? visAccent2 : rgbOf(pal[2]);
-    var top = 250, bottom = 1010, gap = (bottom - top) / PR, amp = 230, padX = 40;
+    var top = 250, bottom = 1010, gap = (bottom - top) / PR, amp = 230;
     c.save();
     c.translate(960, top + (bottom - top) * 0.55); c.scale(1, 0.32);
     var glow = c.createRadialGradient(0, 0, 0, 0, 0, 1000);
@@ -114,7 +114,7 @@
     var top2 = top, RN2 = PR, gap2 = gap;
     // on a beat, a few sparks lift from the highest peaks and drift up, fading out
     if (beat && front && embers.length < 36) {
-      for (var t = 0; t < 3; t++) {
+      for (var spark = 0; spark < 3; spark++) {
         var best = 4 + Math.floor(Math.random() * (front.length - 8)), k2;
         for (k2 = 0; k2 < 6; k2++) { var o = 4 + Math.floor(Math.random() * (front.length - 8)); if (front[o][1] < front[best][1]) { best = o; } }
         if (front[best][1] < top2 + RN2 * gap2 - 40) { embers.push({ x: front[best][0], y: front[best][1] - 4, vx: (Math.random() - 0.5) * 0.3, vy: -0.4 - Math.random() * 0.5, at: now, life: 2200 + Math.random() * 1600, r: 1.4 + Math.random() * 1.6 }); }

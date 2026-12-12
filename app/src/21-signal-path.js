@@ -51,7 +51,7 @@
   });
   socket.on("server-settings", function (msg) {
     var d = msg && msg.selectedDevice || {};
-    var m = /^(http:\/\/[^\/]+)\//.exec(d.location || "");
+    var m = /^(http:\/\/[^/]+)\//.exec(d.location || "");
     var ly = msg && msg.features && msg.features.lyrics || {};
     if (!dryRun) {
       lyricsOn = ly.enabled === true;

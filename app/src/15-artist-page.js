@@ -40,7 +40,7 @@
   function askCredits(f) {
     if (!f.album || !f.artist) { return; }
     var MB = "https://musicbrainz.org/ws/2/";
-    var album = f.album.replace(/"/g, "").replace(/\s*[-(\[]\s*(single|ep|remaster(ed)?[^)\]]*|deluxe[^)\]]*)[)\]]?\s*$/i, "");
+    var album = f.album.replace(/"/g, "").replace(/\s*[-([]\s*(single|ep|remaster(ed)?[^)\]]*|deluxe[^)\]]*)[)\]]?\s*$/i, "");
     var q = 'release:"' + album + '" AND artist:"' + f.artist.replace(/"/g, "") + '"';
     load(MB + "release/?fmt=json&limit=5&query=" + encodeURIComponent(q), function (r) {
       var rel = (r && r.releases || []).filter(function (x) { return x.score >= 90; })[0];
@@ -127,7 +127,7 @@
       var artists = found.filter(function (e) { return isArtist(e) && called(e, f.artist); });
       if (!artists.length) { end(); return; }
       if (!f.album) { choose(null); return; }
-      var title = f.album.replace(/\s*[\(\[].*$/, "").trim() || f.album;
+      var title = f.album.replace(/\s*[([].*$/, "").trim() || f.album;
       find(title, function (list) {
         var known = artists.map(function (a) { return a.id; });
         choose((list || []).filter(function (e) {

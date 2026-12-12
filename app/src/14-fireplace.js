@@ -11,7 +11,7 @@
     v.muted = fireVol === "0";
   }
 
-  var fireOn = false, fireSong = null, fireHide = null, FIRE_SHOW_MS = 10000;
+  var fireOn = false, fireHide = null, FIRE_SHOW_MS = 10000;
   // the card floats in for 10 seconds when the view opens and at each new song, then fades away
   function fireCard() {
     $("fire").classList.add("show");

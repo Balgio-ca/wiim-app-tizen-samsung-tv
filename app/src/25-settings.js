@@ -1,7 +1,6 @@
   // ---- settings: a page per category; the left column shows a picture and explains the chosen row ----
   var players = [], masterLoc = "", switching = false, group = null, sub = null, subTimer = {}, slaveTimer = {};
 
-  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function art(kind) {
     if (kind.indexOf("remote") === 0) { return remoteArt(kind.split(":")[1]); }
     if (kind === "visual") { return visualArt(); }
@@ -43,8 +42,8 @@
         '<circle cx="105" cy="38" r="6" fill="#33383f"/>' + out.join("") + "</svg>";
     }
     if (model === "classic") {
-      var keys = "", n = 0;
-      for (var r = 0; r < 4; r++) { for (var c = 0; c < 3; c++) { keys += '<circle cx="' + (75 + c * 30) + '" cy="' + (52 + r * 30) + '" r="10" fill="#33383f"/>'; n++; } }
+      var keys = "";
+      for (var r = 0; r < 4; r++) { for (var c = 0; c < 3; c++) { keys += '<circle cx="' + (75 + c * 30) + '" cy="' + (52 + r * 30) + '" r="10" fill="#33383f"/>'; } }
       var colors = ["#c9453c", "#4f9a55", "#d6b33f", "#4a78c2"], codes = ["ColorF0Red", "ColorF1Green", "ColorF2Yellow", "ColorF3Blue"];
       colors.forEach(function (col, i) {
         keys += '<rect x="' + (56 + i * 26) + '" y="186" width="20" height="11" rx="3" fill="' + col + '"/>';
