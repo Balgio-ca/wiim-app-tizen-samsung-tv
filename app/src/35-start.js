@@ -279,17 +279,17 @@ if (store("fire") === "1" && !dryRun) {
 
 window.__test = {
   fire: function (on) {
-    if (dryRun) {
+    if (testHooks) {
       fire(on);
     }
   },
   visual: function (on) {
-    if (dryRun) {
+    if (testHooks) {
       visual(on);
     }
   },
   visFrame: function (f) {
-    if (dryRun) {
+    if (testHooks) {
       visTake(new Uint8Array(f));
     }
   },
@@ -297,7 +297,7 @@ window.__test = {
     return fireOn;
   },
   fireVol: function (k) {
-    if (dryRun) {
+    if (testHooks) {
       fireVol = k;
       fireSound();
     }
@@ -307,7 +307,7 @@ window.__test = {
     return [v.paused, v.muted, v.volume];
   },
   back: function (img) {
-    if (dryRun) {
+    if (testHooks) {
       var t = performance.now();
       backdrop(img);
       return Math.round(performance.now() - t);
@@ -320,19 +320,19 @@ window.__test = {
     return ambientOn;
   },
   idleFor: function (ms) {
-    if (dryRun) {
+    if (testHooks) {
       lastKeyAt = Date.now() - ms;
       checkAmbient();
     }
   },
   plain: function (t) {
-    if (dryRun) {
+    if (testHooks) {
       lines = [];
       plainFor(t);
     }
   },
   findPlain: function () {
-    if (dryRun) {
+    if (testHooks) {
       lines = [];
       plainKey = "";
       findPlain();
@@ -351,17 +351,17 @@ window.__test = {
     return lyricsOffset;
   },
   setTrack: function (t) {
-    if (dryRun) {
+    if (testHooks) {
       track = t;
     }
   },
   meta: function (m) {
-    if (dryRun) {
+    if (testHooks) {
       drawTrack(m);
     }
   },
   play: function (pos, dur) {
-    if (dryRun) {
+    if (testHooks) {
       state = "PLAYING";
       stateAt = baseAt = Date.now();
       base = pos;
@@ -369,7 +369,7 @@ window.__test = {
     }
   },
   queue: function (q, i) {
-    if (dryRun) {
+    if (testHooks) {
       lists.queue = q;
       queueIndex = i;
     }
@@ -394,22 +394,29 @@ window.__test = {
     return Math.sqrt((sx - cx) * (sx - cx) + (sy - cy) * (sy - cy));
   },
   api: function (c, r) {
-    if (dryRun) {
+    if (testHooks) {
       onApi(c, r);
     }
   },
   signal: function () {
-    if (dryRun) {
+    if (testHooks) {
       pageSignal();
     }
   },
   openFicheT: function () {
-    if (dryRun) {
+    if (testHooks) {
       openFiche();
     }
   },
+  lib: function () {
+    if (testHooks) {
+      drawShelves();
+      shelf = 0;
+      go("library");
+    }
+  },
   libT: function (a) {
-    if (dryRun) {
+    if (testHooks) {
       shelves = a;
       drawShelves();
       shelf = 0;
@@ -417,7 +424,7 @@ window.__test = {
     }
   },
   listT: function (n) {
-    if (dryRun) {
+    if (testHooks) {
       openPage(
         {
           id: "menu",
@@ -435,19 +442,19 @@ window.__test = {
   },
   // the demo on the website: lyrics, displays (test pages only, nothing reaches a WiiM)
   lyricsDemo: function (synced, title) {
-    if (dryRun) {
+    if (testHooks) {
       lyricsOn = !!synced;
       readLyrics(synced ? { status: "ok", payload: { syncedLyrics: synced }, signature: { trackName: title || trackTitle } } : null);
       drawLyrics();
     }
   },
   visSet: function (o) {
-    if (dryRun) {
+    if (testHooks) {
       visApply(o);
     }
   },
   cover: function (u) {
-    if (dryRun) {
+    if (testHooks) {
       setCover(u);
     }
   },
@@ -467,7 +474,7 @@ window.__test = {
     });
   },
   open: function (n) {
-    if (dryRun) {
+    if (testHooks) {
       openSettings();
       var f = {
         son: pageSound,
@@ -484,18 +491,18 @@ window.__test = {
     }
   },
   down: function (k) {
-    if (dryRun) {
+    if (testHooks) {
       listAt = k;
       drawList();
     }
   },
   setup: function () {
-    if (dryRun) {
+    if (testHooks) {
       remoteSetup();
     }
   },
   model: function (m) {
-    if (dryRun) {
+    if (testHooks) {
       remoteModel = m;
     }
   },
@@ -503,7 +510,7 @@ window.__test = {
     return learning;
   },
   lang: function (c) {
-    if (dryRun) {
+    if (testHooks) {
       langPick = c;
       setLang();
       LANG0 = lang;
@@ -514,13 +521,13 @@ window.__test = {
     return tr(t);
   },
   newDevices: function (a) {
-    if (dryRun) {
+    if (testHooks) {
       players = a;
       newPlayers();
     }
   },
   players: function (a, perTvOk) {
-    if (dryRun) {
+    if (testHooks) {
       players = a;
       masterLoc = "http://192.168.1.20:49152/description.xml";
       perTvServer = !!perTvOk;
@@ -536,7 +543,7 @@ window.__test = {
     document.dispatchEvent(ev);
   },
   fakeLyrics: function (m) {
-    if (dryRun) {
+    if (testHooks) {
       readLyrics(m);
     }
   },

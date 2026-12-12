@@ -47,9 +47,10 @@ function prepCover(raw, done) {
     return;
   }
   var img = new Image(),
-    // the demo on the website has no server: its covers load directly
-    isProxy = raw.indexOf("https:") === 0 && !dryRun;
-  if (isProxy) {
+    https = raw.indexOf("https:") === 0,
+    // the demo on the website has no server: its covers load directly, from a host that allows it
+    isProxy = https && !testHooks;
+  if (https) {
     img.crossOrigin = "anonymous";
   }
   img.onload = function () {

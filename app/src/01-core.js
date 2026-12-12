@@ -48,6 +48,9 @@ var KEY = {
 };
 
 var dryRun = location.search.indexOf("dry=1") !== -1; // tests: nothing reaches the WiiM
+// the website demo: a server and WiiM players emulated inside the page (emu.js); never set on a TV
+var emulated = !!window.WTV_EMU,
+  testHooks = dryRun || emulated;
 var sent = [];
 var $ = function (id) {
   return document.getElementById(id);

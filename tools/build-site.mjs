@@ -18,7 +18,15 @@ cpSync(join(root, "build", "app"), join(out, "demo"), { recursive: true });
 rmSync(join(out, "demo", "config.xml"), { force: true });
 // the Samsung TV library exists only on the TV
 const demoHtml = join(out, "demo", "index.html");
-writeFileSync(demoHtml, readFileSync(demoHtml, "utf8").replace(/\s*<script src="\$WEBAPIS[^"]*"><\/script>/, ""));
+// the demo has no server: the emulator in the page (emu.js) stands in for the socket.io client
+const html = readFileSync(demoHtml, "utf8")
+  .replace(/\s*<script src="\$WEBAPIS[^"]*"><\/script>/, "")
+  .replace('<script src="socket.io.min.js"></script>', '<script src="../emu.js"></script>');
+if (!html.includes("../emu.js")) {
+  throw new Error("build-site: the socket.io script tag of the app was not found");
+}
+writeFileSync(demoHtml, html);
+rmSync(join(out, "demo", "socket.io.min.js"), { force: true });
 const compose = {
   host: readFileSync(join(root, "install", "docker-compose.yml"), "utf8"),
   desktop: readFileSync(join(root, "install", "docker-compose.desktop.yml"), "utf8")
