@@ -103,7 +103,7 @@ function pageCheck() {
               title: "Mode foyer",
               sub: "Port 8097",
               val: checks.fire,
-              help: "Diffuse la vidéo du feu. Si la vidéo manque, place fire.mp4 dans le dossier fire/media du serveur, ou relance setup.sh pour la télécharger.",
+              help: "Diffuse la vidéo du feu. Le serveur la télécharge à son premier démarrage, et sa page d'état montre où il en est. Avec l'ancien serveur à quatre conteneurs, relance setup.sh.",
               run: runChecks
             },
             {
@@ -149,7 +149,7 @@ function pageTrouble() {
             },
             {
               title: "Le feu ne s'affiche pas",
-              help: "La vidéo fire.mp4 manque dans le dossier fire/media du serveur. Relance setup.sh pour la télécharger, ou suis la section 9 du guide Docker."
+              help: "La vidéo du feu n'est pas encore sur le serveur. Il la télécharge à son premier démarrage en quelques minutes, et sa page d'état montre où il en est. Avec l'ancien serveur, relance setup.sh. La section 12 du guide Docker explique comment mettre ta propre vidéo."
             },
             {
               title: "L'historique reste vide",

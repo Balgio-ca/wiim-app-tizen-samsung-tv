@@ -676,8 +676,8 @@ window.WNP_I18N = {
       "The WiiM the server follows. To choose another, open the server's address on port 8098 on a computer, or use Settings > Rooms.",
     "Garde la liste des titres écoutés. Vérifie WIIM_HOST dans le fichier .env du serveur s'il ne répond pas.":
       "Keeps the list of tracks played. Check WIIM_HOST in the server's .env file if it does not answer.",
-    "Diffuse la vidéo du feu. Si la vidéo manque, place fire.mp4 dans le dossier fire/media du serveur, ou relance setup.sh pour la télécharger.":
-      "Streams the fireplace video. If the video is missing, put fire.mp4 in the server's fire/media folder, or run setup.sh again to download it.",
+    "Diffuse la vidéo du feu. Le serveur la télécharge à son premier démarrage, et sa page d'état montre où il en est. Avec l'ancien serveur à quatre conteneurs, relance setup.sh.":
+      "Streams the fireplace video. The server downloads it at its first start, and its status page shows how far along it is. With the old four-container server, run setup.sh again.",
     "Reçoit les niveaux de la musique envoyés par le téléphone. Sur le téléphone, ouvre l'adresse du serveur en https au port 8102.":
       "Receives the music levels sent by the phone. On the phone, open the server's address with https on port 8102.",
     "Choisis un problème pour voir sa solution.": "Choose a problem to see its fix.",
@@ -694,8 +694,8 @@ window.WNP_I18N = {
     "Sur un téléphone posé près des enceintes, ouvre l'adresse du serveur en https au port 8102, accepte l'avertissement du certificat, puis autorise le micro.":
       "On a phone placed near the speakers, open the server's address with https on port 8102, accept the certificate warning, then allow the microphone.",
     "Le feu ne s'affiche pas": "The fire does not show",
-    "La vidéo fire.mp4 manque dans le dossier fire/media du serveur. Relance setup.sh pour la télécharger, ou suis la section 9 du guide Docker.":
-      "The fire.mp4 video is missing from the server's fire/media folder. Run setup.sh again to download it, or follow section 9 of the Docker guide.",
+    "La vidéo du feu n'est pas encore sur le serveur. Il la télécharge à son premier démarrage en quelques minutes, et sa page d'état montre où il en est. Avec l'ancien serveur, relance setup.sh. La section 12 du guide Docker explique comment mettre ta propre vidéo.":
+      "The fireplace video is not on the server yet. It downloads it in a few minutes at its first start, and its status page shows how far along it is. With the old server, run setup.sh again. Section 12 of the Docker guide explains how to use your own video.",
     "L'historique reste vide": "The history stays empty",
     "Un titre y entre après 30 secondes d'écoute. Vérifie aussi que WIIM_HOST, dans le fichier .env du serveur, est bien l'adresse de ton WiiM.":
       "A track is added after 30 seconds of listening. Also check that WIIM_HOST, in the server's .env file, is your WiiM's address.",
