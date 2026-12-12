@@ -171,6 +171,7 @@ This app grows with its users. Tell us what works, what breaks and what you woul
 - **An idea?** [Suggest a feature](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues/new?template=feature_request.md). We read every request, weigh it and plan the best ones.
 - **A translation fix?** Open an issue or a pull request on `app/i18n.js`.
 - **A question?** Write to **wiimapp@balgio.ca**.
+- **Code?** Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 Look through the [existing issues](https://github.com/Balgio-ca/wiim-app-tizen-samsung-tv/issues) first: a thumbs up on one helps us see what matters most.
 

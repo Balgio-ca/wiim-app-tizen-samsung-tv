@@ -1,10 +1,11 @@
 # Publishing a version
 
-1. Raise `VERSION` in `app/app.js`, `var B` in `app/index.html` (the loader) and `version` in `app/config.xml`. Add the release notes to `NOTES` in `app/app.js`.
-2. Build the TV package: `cd app && zip -qX ../WiiM-TV-<version>.wgt config.xml index.html app.js i18n.js qrcode.js socket.io.min.js icon.png`
-3. Build the in-app update package: `python3 tools/make-bundle.py app dist --fr "..." --en "..."`. It writes `app-bundle.json` and `app-bundle.sha256`.
-4. Create a GitHub release tagged `v<version>` with these files: the `.wgt`, `app-bundle.json`, `app-bundle.sha256` and `fire.mp4`.
+1. Raise `version` in `package.json`. The build writes it into `config.xml`, the loader in `index.html` and the app.
+2. Add the release notes to `app/notes.json`, newest first, in French and English, one change per line.
+3. Check: `npm run lint`, `npm test`, `npm run test:e2e`, and `npm run build:release`. The last one writes `dist/WiiM-TV-<version>.wgt`, `dist/app-bundle.json` and `dist/app-bundle.sha256`, and refuses a version without notes.
+4. Install the `.wgt` on a TV and try it before publishing.
+5. Merge to `main`, then push the tag: `git tag v<version> && git push origin v<version>`. The Release workflow builds again, checks that the tag matches `package.json`, and creates the GitHub release with the `.wgt`, the bundle, its `.sha256` and `fire.mp4` (taken from the previous release).
 
-The update service (`updates/`, a Cloudflare Worker) reads the latest release. TVs see it within a day, or at once with **Check for updates**.
+The update service (`updates/`, a Cloudflare Worker) reads the latest release within the hour. TVs see it within a day, or at once with **Check for updates**.
 
 An in-app update replaces the page and its code only. A version that adds a file to the TV package must be installed with Apps2Samsung: say so in its notes.
