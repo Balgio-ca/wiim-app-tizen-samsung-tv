@@ -3,7 +3,8 @@
 // [2, beat, VU, peak, 31 third-octave bands from 20 Hz to 20 kHz], each 0-255
 var VIS_HOST = (location.search.match(/[?&]vis=([^&]+)/) || [])[1] || SERVER.replace(/^https?:\/\//, "").split(":")[0],
   VIS_WS = "ws://" + VIS_HOST + ":8101/tv",
-  VIS_PAGE = VIS_HOST + ":8102";
+  // https: a phone gives its microphone only to a secure page, and port 8102 speaks nothing else
+  VIS_PAGE = "https://" + VIS_HOST + ":8102";
 var visOn = false,
   visWs = null,
   visPhones = 0,

@@ -206,7 +206,7 @@ function visQr() {
     return;
   }
   try {
-    document.querySelector("#visHelp img").src = qrSvg("http://" + VIS_PAGE);
+    document.querySelector("#visHelp img").src = qrSvg(VIS_PAGE);
     visQrFor = VIS_PAGE;
   } catch (e) {
     /* the address stays written under the code */
