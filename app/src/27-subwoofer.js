@@ -46,12 +46,6 @@ function subToggle(key, a, b) {
     drawList();
   }
 }
-function db(v) {
-  return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + " dB";
-}
-function delayWords(v) {
-  return v === 0 ? "Aucun" : Math.abs(v) + " ms " + (v > 0 ? "au caisson" : "aux enceintes");
-}
 function subRestore() {
   var o = null;
   try {
