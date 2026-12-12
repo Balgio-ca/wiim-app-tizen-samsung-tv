@@ -3,7 +3,16 @@ import globals from "globals";
 
 // The TV app is written in ES5 so it runs on every Tizen TV this app supports (Tizen 6 and later, and older
 // web engines too): parsing it as ES5 turns any newer syntax into an error.
-const tvGlobals = { ...globals.browser, Uint8Array: "readonly", Float32Array: "readonly", Float64Array: "readonly", tizen: "readonly", webapis: "readonly", io: "readonly", qrcode: "readonly" };
+const tvGlobals = {
+  ...globals.browser,
+  Uint8Array: "readonly",
+  Float32Array: "readonly",
+  Float64Array: "readonly",
+  tizen: "readonly",
+  webapis: "readonly",
+  io: "readonly",
+  qrcode: "readonly"
+};
 
 export default [
   { ignores: ["build/", "dist/", "node_modules/", "app/qrcode.js", "app/socket.io.min.js", "updates/.wrangler/", "updates/node_modules/"] },

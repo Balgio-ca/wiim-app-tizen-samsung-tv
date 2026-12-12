@@ -12,7 +12,9 @@
     "build": "node tools/build.mjs",
     "build:release": "node tools/build.mjs --release",
     "lint": "node tools/lint.mjs",
-    "release-notes": "node tools/release-notes.mjs"
+    "release-notes": "node tools/release-notes.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

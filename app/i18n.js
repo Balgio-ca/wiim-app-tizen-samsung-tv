@@ -3,7 +3,19 @@
  * {} in a key stands for a value (a name, a number); {1}, {2} place those values in the translation.
  * A missing entry falls back to English, then to the French text.
  * To add a language: give it an entry in WNP_LANGS, then a dictionary in WNP_I18N with the same keys as "en". */
-window.WNP_LANGS = [{"code": "fr", "name": "Français"}, {"code": "en", "name": "English"}, {"code": "es", "name": "Español"}, {"code": "it", "name": "Italiano"}, {"code": "de", "name": "Deutsch"}, {"code": "pt", "name": "Português"}, {"code": "nl", "name": "Nederlands"}, {"code": "zh", "name": "中文"}, {"code": "ja", "name": "日本語"}, {"code": "ko", "name": "한국어"}, {"code": "ru", "name": "Русский"}];
+window.WNP_LANGS = [
+  { "code": "fr", "name": "Français" },
+  { "code": "en", "name": "English" },
+  { "code": "es", "name": "Español" },
+  { "code": "it", "name": "Italiano" },
+  { "code": "de", "name": "Deutsch" },
+  { "code": "pt", "name": "Português" },
+  { "code": "nl", "name": "Nederlands" },
+  { "code": "zh", "name": "中文" },
+  { "code": "ja", "name": "日本語" },
+  { "code": "ko", "name": "한국어" },
+  { "code": "ru", "name": "Русский" }
+];
 window.WNP_I18N = {
   "en": {
     "Réglages": "Settings",
@@ -23,24 +35,33 @@ window.WNP_I18N = {
     "éteint": "off",
     "Ce que fait chaque touche, touches à changer": "What each key does, keys you can change",
     "Minuterie, historique, version {}": "Sleep timer, history, version {1}",
-    "Ce que le WiiM joue et comment il le rend : la source, l'égaliseur, le volume et les réglages du caisson de basse.": "What the WiiM plays and how it sounds: the source, the equalizer, the volume and the subwoofer settings.",
-    "Regroupe d'autres lecteurs WiiM pour jouer la même musique dans plusieurs pièces, avec un volume pour chacune.": "Groups other WiiM players so the same music plays in several rooms, each with its own volume.",
-    "Ce que l'écran montre pendant l'écoute : les prochains titres, le mode ambiance et le décalage des paroles.": "What the screen shows while you listen: the next tracks, ambient mode and the lyrics offset.",
-    "Le feu de foyer avec son crépitement, qui joue sur la télé sous la musique du WiiM.": "The fireplace and its crackle, playing on the TV under the WiiM's music.",
-    "Le dessin montre ce que fait chaque touche dans l'app. Certaines touches peuvent faire autre chose, à ton choix.": "The drawing shows what each key does in the app. Some keys can be given another job of your choice.",
-    "La minuterie de sommeil, l'historique d'écoute, la version de l'app et sa réinitialisation.": "The sleep timer, listening history, app version and reset.",
+    "Ce que le WiiM joue et comment il le rend : la source, l'égaliseur, le volume et les réglages du caisson de basse.":
+      "What the WiiM plays and how it sounds: the source, the equalizer, the volume and the subwoofer settings.",
+    "Regroupe d'autres lecteurs WiiM pour jouer la même musique dans plusieurs pièces, avec un volume pour chacune.":
+      "Groups other WiiM players so the same music plays in several rooms, each with its own volume.",
+    "Ce que l'écran montre pendant l'écoute : les prochains titres, le mode ambiance et le décalage des paroles.":
+      "What the screen shows while you listen: the next tracks, ambient mode and the lyrics offset.",
+    "Le feu de foyer avec son crépitement, qui joue sur la télé sous la musique du WiiM.":
+      "The fireplace and its crackle, playing on the TV under the WiiM's music.",
+    "Le dessin montre ce que fait chaque touche dans l'app. Certaines touches peuvent faire autre chose, à ton choix.":
+      "The drawing shows what each key does in the app. Some keys can be given another job of your choice.",
+    "La minuterie de sommeil, l'historique d'écoute, la version de l'app et sa réinitialisation.":
+      "The sleep timer, listening history, app version and reset.",
     "Chaque choix s'applique tout de suite au WiiM.": "Every choice applies to the WiiM right away.",
     "Volume": "Volume",
-    "Gauche et Droite changent le volume du WiiM. Les touches de volume de la télécommande font la même chose partout dans l'app.": "Left and Right change the WiiM's volume. The remote's volume keys do the same anywhere in the app.",
+    "Gauche et Droite changent le volume du WiiM. Les touches de volume de la télécommande font la même chose partout dans l'app.":
+      "Left and Right change the WiiM's volume. The remote's volume keys do the same anywhere in the app.",
     "Couper le son": "Mute",
     "Remettre le son": "Unmute",
     "Coupé": "Muted",
     "Actif": "On",
-    "Coupe la sortie du WiiM sans changer le volume. La touche sourdine de la télécommande fait la même chose.": "Silences the WiiM without changing the volume. The remote's mute key does the same.",
+    "Coupe la sortie du WiiM sans changer le volume. La touche sourdine de la télécommande fait la même chose.":
+      "Silences the WiiM without changing the volume. The remote's mute key does the same.",
     "Source": "Source",
     "Choisir": "Choose",
     "Change ce que le WiiM joue": "Changes what the WiiM plays",
-    "Change l'entrée que le WiiM joue : le réseau (Qobuz, Spotify, AirPlay et les autres), le HDMI de la télé, l'optique, l'entrée ligne, le phono ou le Bluetooth.": "Changes the input the WiiM plays: network (Qobuz, Spotify, AirPlay and others), the TV's HDMI, optical, line in, phono or Bluetooth.",
+    "Change l'entrée que le WiiM joue : le réseau (Qobuz, Spotify, AirPlay et les autres), le HDMI de la télé, l'optique, l'entrée ligne, le phono ou le Bluetooth.":
+      "Changes the input the WiiM plays: network (Qobuz, Spotify, AirPlay and others), the TV's HDMI, optical, line in, phono or Bluetooth.",
     "Réseau (Wi-Fi / Ethernet)": "Network (Wi-Fi / Ethernet)",
     "HDMI ARC (télé)": "HDMI ARC (TV)",
     "Optique": "Optical",
@@ -53,11 +74,13 @@ window.WNP_I18N = {
     "Désactivé": "Off",
     "Égaliseur désactivé": "Equalizer off",
     "Égaliseur : {}": "Equalizer: {1}",
-    "Les courbes d'égalisation enregistrées dans le WiiM. « Désactivé » rend le son sans aucune correction, ce que préfèrent la plupart des audiophiles.": "The equalizer curves stored in the WiiM. \"Off\" plays the sound with no correction at all, which most audiophiles prefer.",
+    "Les courbes d'égalisation enregistrées dans le WiiM. « Désactivé » rend le son sans aucune correction, ce que préfèrent la plupart des audiophiles.":
+      'The equalizer curves stored in the WiiM. "Off" plays the sound with no correction at all, which most audiophiles prefer.',
     "Caisson de basse": "Subwoofer",
     "Lecture...": "Reading...",
     "{} Hz · {}": "{1} Hz · {2}",
-    "Fréquence de coupure, niveau, délai et phase du caisson branché au WiiM.": "Crossover, level, delay and phase of the subwoofer connected to the WiiM.",
+    "Fréquence de coupure, niveau, délai et phase du caisson branché au WiiM.":
+      "Crossover, level, delay and phase of the subwoofer connected to the WiiM.",
     "Lecture des réglages du WiiM...": "Reading the WiiM's settings...",
     "Caisson détecté": "Subwoofer detected",
     "Aucun caisson détecté": "No subwoofer detected",
@@ -74,45 +97,60 @@ window.WNP_I18N = {
     "Gardées": "Kept",
     "Par le WiiM": "By the WiiM",
     "Contourné": "Bypassed",
-    "Le volume du caisson par rapport aux enceintes. Monte-le si les basses manquent, baisse-le si elles couvrent les voix. De −15 à +15 dB.": "The subwoofer's volume relative to the speakers. Raise it if bass is missing, lower it if it covers voices. From −15 to +15 dB.",
-    "Sous cette fréquence, le son va au caisson. Choisis une valeur un peu au-dessus de la limite basse de tes enceintes : 80 Hz convient à la plupart des enceintes de bibliothèque. Garde la touche pour aller plus vite.": "Below this frequency, sound goes to the subwoofer. Pick a value slightly above your speakers' low limit: 80 Hz suits most bookshelf speakers. Hold the key to go faster.",
-    "Aligne le caisson sur les enceintes quand ils ne sont pas à la même distance. Vers la droite, le caisson joue plus tard. Vers la gauche, ce sont les enceintes qui attendent.": "Aligns the subwoofer with the speakers when they are not at the same distance. To the right, the subwoofer plays later. To the left, the speakers wait.",
-    "Inverse le caisson. Garde la position qui donne les basses les plus pleines à ta place d'écoute, souvent 0° quand le caisson est près des enceintes.": "Inverts the subwoofer. Keep the position that gives the fullest bass at your seat, often 0° when the subwoofer sits near the speakers.",
-    "« Retirées » laisse toutes les basses sous la coupure au caisson, ce qui soulage les enceintes. « Gardées » les fait jouer aussi par les enceintes, pour plus de corps avec de petits haut-parleurs.": "\"Removed\" leaves all bass below the crossover to the subwoofer, which eases the speakers. \"Kept\" lets the speakers play it too, for more body with small drivers.",
-    "Le WiiM coupe le haut du signal envoyé au caisson. Contourne ce filtre seulement si le caisson a son propre filtre, réglé à la main.": "The WiiM cuts the top of the signal sent to the subwoofer. Bypass this filter only if the subwoofer has its own filter, set by hand.",
+    "Le volume du caisson par rapport aux enceintes. Monte-le si les basses manquent, baisse-le si elles couvrent les voix. De −15 à +15 dB.":
+      "The subwoofer's volume relative to the speakers. Raise it if bass is missing, lower it if it covers voices. From −15 to +15 dB.",
+    "Sous cette fréquence, le son va au caisson. Choisis une valeur un peu au-dessus de la limite basse de tes enceintes : 80 Hz convient à la plupart des enceintes de bibliothèque. Garde la touche pour aller plus vite.":
+      "Below this frequency, sound goes to the subwoofer. Pick a value slightly above your speakers' low limit: 80 Hz suits most bookshelf speakers. Hold the key to go faster.",
+    "Aligne le caisson sur les enceintes quand ils ne sont pas à la même distance. Vers la droite, le caisson joue plus tard. Vers la gauche, ce sont les enceintes qui attendent.":
+      "Aligns the subwoofer with the speakers when they are not at the same distance. To the right, the subwoofer plays later. To the left, the speakers wait.",
+    "Inverse le caisson. Garde la position qui donne les basses les plus pleines à ta place d'écoute, souvent 0° quand le caisson est près des enceintes.":
+      "Inverts the subwoofer. Keep the position that gives the fullest bass at your seat, often 0° when the subwoofer sits near the speakers.",
+    "« Retirées » laisse toutes les basses sous la coupure au caisson, ce qui soulage les enceintes. « Gardées » les fait jouer aussi par les enceintes, pour plus de corps avec de petits haut-parleurs.":
+      '"Removed" leaves all bass below the crossover to the subwoofer, which eases the speakers. "Kept" lets the speakers play it too, for more body with small drivers.',
+    "Le WiiM coupe le haut du signal envoyé au caisson. Contourne ce filtre seulement si le caisson a son propre filtre, réglé à la main.":
+      "The WiiM cuts the top of the signal sent to the subwoofer. Bypass this filter only if the subwoofer has its own filter, set by hand.",
     "Revenir aux valeurs d'origine": "Back to original values",
-    "Remet les réglages lus la première fois que cette page a été ouverte sur cette télé.": "Restores the settings read the first time this page was opened on this TV.",
+    "Remet les réglages lus la première fois que cette page a été ouverte sur cette télé.":
+      "Restores the settings read the first time this page was opened on this TV.",
     "Relire les réglages": "Read settings again",
-    "Relit les valeurs dans le WiiM, par exemple après un changement fait dans l'app WiiM Home.": "Reads the values from the WiiM again, for example after a change made in the WiiM Home app.",
+    "Relit les valeurs dans le WiiM, par exemple après un changement fait dans l'app WiiM Home.":
+      "Reads the values from the WiiM again, for example after a change made in the WiiM Home app.",
     "Aucune valeur d'origine enregistrée": "No original values saved",
     "Caisson : valeurs d'origine": "Subwoofer: original values",
     "Lecture du caisson": "Reading the subwoofer",
     "WiiM principal": "Main WiiM",
     "Changer": "Change",
     "Principal": "Main",
-    "Le lecteur que cette télé contrôle. Les autres pièces suivent sa musique.": "The player this TV controls. The other rooms follow its music.",
-    "Le lecteur que cette télé contrôle. Les autres pièces suivent sa musique. OK pour contrôler un autre lecteur.": "The player this TV controls. The other rooms follow its music. OK to control another player.",
+    "Le lecteur que cette télé contrôle. Les autres pièces suivent sa musique.":
+      "The player this TV controls. The other rooms follow its music.",
+    "Le lecteur que cette télé contrôle. Les autres pièces suivent sa musique. OK pour contrôler un autre lecteur.":
+      "The player this TV controls. The other rooms follow its music. OK to control another player.",
     "Lecteur contrôlé": "Controlled player",
     "Le lecteur que cette télé contrôle": "The player this TV controls",
     "Contrôle : {}": "Controlling: {1}",
     "Muet": "Muted",
     "{} %": "{1} %",
-    "Gauche et Droite règlent le volume de cette pièce seulement. OK pour couper son son ou la retirer du groupe.": "Left and Right set this room's volume only. OK to mute it or remove it from the group.",
+    "Gauche et Droite règlent le volume de cette pièce seulement. OK pour couper son son ou la retirer du groupe.":
+      "Left and Right set this room's volume only. OK to mute it or remove it from the group.",
     "Pièce du groupe": "Room in the group",
     "Couper le son de la pièce": "Mute this room",
     "Remettre le son de la pièce": "Unmute this room",
     "Retirer du groupe": "Remove from the group",
-    "La pièce arrête de jouer la musique du groupe. Tu peux l'ajouter de nouveau ensuite.": "The room stops playing the group's music. You can add it again later.",
+    "La pièce arrête de jouer la musique du groupe. Tu peux l'ajouter de nouveau ensuite.":
+      "The room stops playing the group's music. You can add it again later.",
     "Ajouter {}": "Add {1}",
-    "Ce lecteur rejoint le groupe et joue la même musique, en synchro. L'opération prend quelques secondes.": "This player joins the group and plays the same music in sync. It takes a few seconds.",
+    "Ce lecteur rejoint le groupe et joue la même musique, en synchro. L'opération prend quelques secondes.":
+      "This player joins the group and plays the same music in sync. It takes a few seconds.",
     "Ajout de {} au groupe": "Adding {1} to the group",
     "Adresse du WiiM principal inconnue": "Main WiiM address unknown",
     "Dissoudre le groupe": "Ungroup all",
-    "Chaque pièce redevient indépendante. La musique continue seulement sur le lecteur principal.": "Each room becomes independent again. Music keeps playing only on the main player.",
+    "Chaque pièce redevient indépendante. La musique continue seulement sur le lecteur principal.":
+      "Each room becomes independent again. Music keeps playing only on the main player.",
     "Chercher d'autres lecteurs": "Look for other players",
     "Recherche des lecteurs": "Looking for players",
     "La recherche prend environ cinq secondes.": "The search takes about five seconds.",
-    "Aucun autre lecteur WiiM n'a été trouvé sur le réseau pour l'instant. Le caisson WiiM Sub Pro ne compte pas comme une pièce : il se règle dans Son, Caisson de basse. La recherche prend environ cinq secondes.": "No other WiiM player has been found on the network yet. The WiiM Sub Pro subwoofer is not a room: it is set in Sound, Subwoofer. The search takes about five seconds.",
+    "Aucun autre lecteur WiiM n'a été trouvé sur le réseau pour l'instant. Le caisson WiiM Sub Pro ne compte pas comme une pièce : il se règle dans Son, Caisson de basse. La recherche prend environ cinq secondes.":
+      "No other WiiM player has been found on the network yet. The WiiM Sub Pro subwoofer is not a room: it is set in Sound, Subwoofer. The search takes about five seconds.",
     "Lecture du groupe...": "Reading the group...",
     "{} pièces jouent ensemble": "{1} rooms playing together",
     "Aucun groupe en ce moment": "No group right now",
@@ -123,21 +161,25 @@ window.WNP_I18N = {
     "Les trois prochains titres de la file, sous le titre en cours.": "The next three tracks in the queue, under the current one.",
     "Mode ambiance": "Ambient mode",
     "Après {} min": "After {1} min",
-    "Après un moment sans toucher à la télécommande, la pochette s'affiche en grand avec un fond flou. N'importe quelle touche ramène l'écran normal.": "After a while without touching the remote, the cover is shown large on a blurred background. Any key brings the normal screen back.",
+    "Après un moment sans toucher à la télécommande, la pochette s'affiche en grand avec un fond flou. N'importe quelle touche ramène l'écran normal.":
+      "After a while without touching the remote, the cover is shown large on a blurred background. Any key brings the normal screen back.",
     "Décalage des paroles": "Lyrics offset",
     "sans décalage": "no offset",
     "{} s plus tôt": "{1} s earlier",
     "{} s plus tard": "{1} s later",
     "Paroles : {}": "Lyrics: {1}",
-    "Si les paroles arrivent trop tôt ou trop tard, décale-les par pas d'une demi-seconde. Droite : plus tôt. Gauche : plus tard. OK remet à zéro. Le choix est gardé sur le serveur.": "If the lyrics come too early or too late, shift them in half-second steps. Right: earlier. Left: later. OK resets. The choice is kept on the server.",
+    "Si les paroles arrivent trop tôt ou trop tard, décale-les par pas d'une demi-seconde. Droite : plus tôt. Gauche : plus tard. OK remet à zéro. Le choix est gardé sur le serveur.":
+      "If the lyrics come too early or too late, shift them in half-second steps. Right: earlier. Left: later. OK resets. The choice is kept on the server.",
     "Le feu est allumé": "The fire is on",
     "Le feu est éteint": "The fire is off",
     "Allumer le feu": "Light the fire",
     "Éteindre le feu": "Put out the fire",
-    "Le bouton du feu dans la barre du bas fait la même chose. En mode foyer, Haut et Bas règlent le crépitement, OK ramène la barre, Retour éteint le feu.": "The fire button in the bottom bar does the same. In fireplace mode, Up and Down set the crackle, OK brings the bar back, Back puts the fire out.",
+    "Le bouton du feu dans la barre du bas fait la même chose. En mode foyer, Haut et Bas règlent le crépitement, OK ramène la barre, Retour éteint le feu.":
+      "The fire button in the bottom bar does the same. In fireplace mode, Up and Down set the crackle, OK brings the bar back, Back puts the fire out.",
     "Son du feu": "Fire sound",
     "Son du feu : {}": "Fire sound: {1}",
-    "Le crépitement joue sur la télé, sous la musique du WiiM. Gauche et Droite changent son niveau.": "The crackle plays on the TV, under the WiiM's music. Left and Right change its level.",
+    "Le crépitement joue sur la télé, sous la musique du WiiM. Gauche et Droite changent son niveau.":
+      "The crackle plays on the TV, under the WiiM's music. Left and Right change its level.",
     "Ce que fait chaque touche": "What each key does",
     "Ce que fait cette touche": "What this key does",
     "Chaîne +": "Channel +",
@@ -147,13 +189,16 @@ window.WNP_I18N = {
     "Touche jaune": "Yellow key",
     "Touche bleue": "Blue key",
     "OK pour choisir ce que fait cette touche dans l'app.": "OK to choose what this key does in the app.",
-    "Les touches de couleur sont dans le pavé 123 de la télécommande. OK pour choisir ce que fait cette touche dans l'app.": "The color keys are in the remote's 123 pad. OK to choose what this key does in the app.",
+    "Les touches de couleur sont dans le pavé 123 de la télécommande. OK pour choisir ce que fait cette touche dans l'app.":
+      "The color keys are in the remote's 123 pad. OK to choose what this key does in the app.",
     "Chiffres 1 à 9": "Digits 1 to 9",
     "Préréglages": "Presets",
-    "Chaque chiffre lance le préréglage du WiiM qui porte ce numéro, comme dans l'app WiiM Home. Les chiffres sont dans le pavé 123 de la télécommande.": "Each digit starts the WiiM preset with that number, as in the WiiM Home app. The digits are in the remote's 123 pad.",
+    "Chaque chiffre lance le préréglage du WiiM qui porte ce numéro, comme dans l'app WiiM Home. Les chiffres sont dans le pavé 123 de la télécommande.":
+      "Each digit starts the WiiM preset with that number, as in the WiiM Home app. The digits are in the remote's 123 pad.",
     "Rétablir les touches d'origine": "Restore default keys",
     "Touches d'origine rétablies": "Default keys restored",
-    "Remet chaque touche à son rôle de départ : Chaîne + et − pour changer de titre, rouge pour le feu, vert pour les paroles, jaune pour la file, bleu pour la bibliothèque.": "Gives each key back its first job: Channel + and − change track, red for the fire, green for lyrics, yellow for the queue, blue for the library.",
+    "Remet chaque touche à son rôle de départ : Chaîne + et − pour changer de titre, rouge pour le feu, vert pour les paroles, jaune pour la file, bleu pour la bibliothèque.":
+      "Gives each key back its first job: Channel + and − change track, red for the fire, green for lyrics, yellow for the queue, blue for the library.",
     "{} : {}": "{1}: {2}",
     "Rien": "Nothing",
     "Titre suivant": "Next track",
@@ -185,18 +230,22 @@ window.WNP_I18N = {
     "{} minutes": "{1} minutes",
     "Arrêt dans {} minutes": "Stopping in {1} minutes",
     "Historique d'écoute": "Listening history",
-    "Les derniers titres écoutés sur le WiiM, notés par le serveur. OK sur un titre pour le rejouer.": "The latest tracks played on the WiiM, logged by the server. OK on a track to play it again.",
+    "Les derniers titres écoutés sur le WiiM, notés par le serveur. OK sur un titre pour le rejouer.":
+      "The latest tracks played on the WiiM, logged by the server. OK on a track to play it again.",
     "Rien encore": "Nothing yet",
     "Dernier : {}": "Last: {1}",
     "L'historique du serveur ne répond pas": "The server's history is not answering",
     "Rafraîchir la bibliothèque": "Refresh the library",
-    "Relit les albums, listes et préréglages, par exemple après un ajout dans l'app WiiM Home.": "Reads albums, playlists and presets again, for example after adding something in the WiiM Home app.",
+    "Relit les albums, listes et préréglages, par exemple après un ajout dans l'app WiiM Home.":
+      "Reads albums, playlists and presets again, for example after adding something in the WiiM Home app.",
     "Rafraîchissement": "Refreshing",
     "À propos": "About",
     "Réinitialiser l'application": "Reset the app",
-    "Efface tous les réglages de l'app sur cette télé. Une confirmation sera demandée.": "Erases all of the app's settings on this TV. You will be asked to confirm.",
+    "Efface tous les réglages de l'app sur cette télé. Une confirmation sera demandée.":
+      "Erases all of the app's settings on this TV. You will be asked to confirm.",
     "Cette action ne peut pas être annulée": "This cannot be undone",
-    "Tous les réglages de l'app sur cette télé seront effacés : les touches de la télécommande, le son du feu, le mode ambiance, l'affichage des titres à suivre et les valeurs d'origine du caisson. Les réglages du WiiM lui-même ne changent pas. L'app redémarre ensuite.": "All of the app's settings on this TV will be erased: remote keys, fire sound, ambient mode, the up next display and the subwoofer's original values. The WiiM's own settings do not change. The app then restarts.",
+    "Tous les réglages de l'app sur cette télé seront effacés : les touches de la télécommande, le son du feu, le mode ambiance, l'affichage des titres à suivre et les valeurs d'origine du caisson. Les réglages du WiiM lui-même ne changent pas. L'app redémarre ensuite.":
+      "All of the app's settings on this TV will be erased: remote keys, fire sound, ambient mode, the up next display and the subwoofer's original values. The WiiM's own settings do not change. The app then restarts.",
     "Annuler": "Cancel",
     "Oui, tout effacer et redémarrer": "Yes, erase everything and restart",
     "Langue": "Language",
@@ -235,7 +284,7 @@ window.WNP_I18N = {
     "Jouer l'album au complet": "Play the whole album",
     "Retour à la liste": "Back to the list",
     "Écoutés sur ce WiiM": "Played on this WiiM",
-    "Albums de « {} »": "Albums by \"{1}\"",
+    "Albums de « {} »": 'Albums by "{1}"',
     "Préréglages et radios": "Presets and radio",
     "Albums récents": "Recent albums",
     "Playlists récentes": "Recent playlists",
@@ -285,19 +334,24 @@ window.WNP_I18N = {
     "Fort": "Loud",
     "Ta télécommande": "Your remote",
     "Première configuration": "First setup",
-    "Choisis le modèle qui ressemble le plus au tien. L'app s'adapte à ses touches. Tu pourras changer ce choix dans Réglages, Télécommande.": "Pick the model that looks most like yours. The app adapts to its keys. You can change this later in Settings, Remote.",
+    "Choisis le modèle qui ressemble le plus au tien. L'app s'adapte à ses touches. Tu pourras changer ce choix dans Réglages, Télécommande.":
+      "Pick the model that looks most like yours. The app adapts to its keys. You can change this later in Settings, Remote.",
     "SolarCell / One Remote": "SolarCell / One Remote",
     "Frame et télés Samsung depuis 2021": "Frame and Samsung TVs since 2021",
-    "Petite télécommande à recharge solaire ou USB-C. Elle a Lecture / pause, VOL et CH, mais pas de touches Suivant ni Précédent : CH les remplace. Les chiffres et les couleurs sont dans le pavé 123, à l'écran.": "Small remote charged by light or USB-C. It has Play / pause, VOL and CH, but no Next or Previous keys: CH stands in for them. Digits and colors are in the on-screen 123 pad.",
+    "Petite télécommande à recharge solaire ou USB-C. Elle a Lecture / pause, VOL et CH, mais pas de touches Suivant ni Précédent : CH les remplace. Les chiffres et les couleurs sont dans le pavé 123, à l'écran.":
+      "Small remote charged by light or USB-C. It has Play / pause, VOL and CH, but no Next or Previous keys: CH stands in for them. Digits and colors are in the on-screen 123 pad.",
     "Smart Remote": "Smart Remote",
     "Télés Samsung de 2016 à 2020": "Samsung TVs from 2016 to 2020",
-    "Télécommande à piles avec micro. Comme la SolarCell, elle a Lecture / pause, VOL et CH, et le bouton 123 ouvre les chiffres et les couleurs à l'écran.": "Battery remote with a microphone. Like the SolarCell, it has Play / pause, VOL and CH, and the 123 button opens digits and colors on screen.",
+    "Télécommande à piles avec micro. Comme la SolarCell, elle a Lecture / pause, VOL et CH, et le bouton 123 ouvre les chiffres et les couleurs à l'écran.":
+      "Battery remote with a microphone. Like the SolarCell, it has Play / pause, VOL and CH, and the 123 button opens digits and colors on screen.",
     "Télécommande classique": "Classic remote",
     "Avec chiffres, couleurs et touches de lecture": "With digits, colors and playback keys",
-    "Grande télécommande avec un pavé de chiffres, quatre touches de couleur et des touches de lecture, d'avance et de piste. Toutes ces touches marchent directement.": "Large remote with a number pad, four color keys and play, seek and track keys. All of these keys work directly.",
+    "Grande télécommande avec un pavé de chiffres, quatre touches de couleur et des touches de lecture, d'avance et de piste. Toutes ces touches marchent directement.":
+      "Large remote with a number pad, four color keys and play, seek and track keys. All of these keys work directly.",
     "Autre télécommande": "Other remote",
     "L'app apprend tes touches": "The app learns your keys",
-    "Une télécommande universelle ou un autre modèle. Après ce choix, appuie sur chaque touche à utiliser pour lui donner un rôle.": "A universal remote or another model. After this choice, press each key you want to use and give it a job.",
+    "Une télécommande universelle ou un autre modèle. Après ce choix, appuie sur chaque touche à utiliser pour lui donner un rôle.":
+      "A universal remote or another model. After this choice, press each key you want to use and give it a job.",
     "Modèle": "Model",
     "Le modèle de télécommande": "The remote model",
     "{} OK pour changer de modèle.": "{1} OK to change the model.",
@@ -306,12 +360,17 @@ window.WNP_I18N = {
     "Appuie sur une touche...": "Press a key...",
     "Appuie sur la touche à configurer": "Press the key to set up",
     "Apprentissage annulé": "Learning cancelled",
-    "OK, puis appuie sur la touche de ta télécommande à configurer, puis choisis son rôle. Les flèches, OK, Retour et le volume gardent leur rôle. Retour annule.": "OK, then press the key on your remote to set up, then choose its job. Arrows, OK, Back and volume keep their job. Back cancels.",
+    "OK, puis appuie sur la touche de ta télécommande à configurer, puis choisis son rôle. Les flèches, OK, Retour et le volume gardent leur rôle. Retour annule.":
+      "OK, then press the key on your remote to set up, then choose its job. Arrows, OK, Back and volume keep their job. Back cancels.",
     "Cette touche sert déjà dans l'app. Essaie une autre touche.": "This key is already used by the app. Try another key.",
-    "Les chiffres et les couleurs sont dans le pavé 123 de la télécommande. OK pour choisir ce que fait cette touche dans l'app.": "Digits and colors are in the remote's 123 pad. OK to choose what this key does in the app.",
-    "Chaque chiffre lance le préréglage du WiiM qui porte ce numéro, comme dans l'app WiiM Home. Les chiffres et les couleurs sont dans le pavé 123 de la télécommande. ": "Each digit starts the WiiM preset with that number, as in the WiiM Home app. Digits and colors are in the remote's 123 pad.",
-    "Chaque chiffre lance le préréglage du WiiM qui porte ce numéro, comme dans l'app WiiM Home. ": "Each digit starts the WiiM preset with that number, as in the WiiM Home app.",
-    "Remet chaque touche à son rôle de départ : Chaîne + et − pour changer de titre, rouge pour le feu, vert pour les paroles, jaune pour la file, bleu pour la bibliothèque. Les touches apprises sont oubliées.": "Gives each key back its first job: Channel + and − change track, red for the fire, green for lyrics, yellow for the queue, blue for the library. Learned keys are forgotten.",
+    "Les chiffres et les couleurs sont dans le pavé 123 de la télécommande. OK pour choisir ce que fait cette touche dans l'app.":
+      "Digits and colors are in the remote's 123 pad. OK to choose what this key does in the app.",
+    "Chaque chiffre lance le préréglage du WiiM qui porte ce numéro, comme dans l'app WiiM Home. Les chiffres et les couleurs sont dans le pavé 123 de la télécommande. ":
+      "Each digit starts the WiiM preset with that number, as in the WiiM Home app. Digits and colors are in the remote's 123 pad.",
+    "Chaque chiffre lance le préréglage du WiiM qui porte ce numéro, comme dans l'app WiiM Home. ":
+      "Each digit starts the WiiM preset with that number, as in the WiiM Home app.",
+    "Remet chaque touche à son rôle de départ : Chaîne + et − pour changer de titre, rouge pour le feu, vert pour les paroles, jaune pour la file, bleu pour la bibliothèque. Les touches apprises sont oubliées.":
+      "Gives each key back its first job: Channel + and − change track, red for the fire, green for lyrics, yellow for the queue, blue for the library. Learned keys are forgotten.",
     "Avance rapide": "Fast forward",
     "Retour rapide": "Rewind",
     "Piste suivante": "Next track key",
@@ -331,14 +390,16 @@ window.WNP_I18N = {
     "Visualiseur": "Visualizer",
     "Écoute avec ton téléphone": "Listen with your phone",
     "Vise ce code avec l'appareil photo, ou ouvre cette adresse :": "Point the camera at this code, or open this address:",
-    "Accepte le certificat du serveur, touche Démarrer, puis pose le téléphone près des enceintes.": "Accept the server's certificate, tap Start, then put the phone near the speakers.",
+    "Accepte le certificat du serveur, touche Démarrer, puis pose le téléphone près des enceintes.":
+      "Accept the server's certificate, tap Start, then put the phone near the speakers.",
     "Allumé": "On",
     "Éteint": "Off",
     "{} · avec un téléphone": "{1} · with a phone",
     "Allumer le visualiseur": "Turn the visualizer on",
     "Éteindre le visualiseur": "Turn the visualizer off",
     "Le téléphone": "The phone",
-    "La musique ne passe pas par la télé : un téléphone posé près des enceintes l'écoute pour elle. Ouvre https://{} sur le téléphone, ou vise le code QR affiché par le visualiseur. Le navigateur prévient que le certificat n'est pas reconnu : c'est celui du serveur, il faut l'accepter une fois. Touche Démarrer et laisse la page ouverte. Aucun son ne quitte le téléphone, seulement les niveaux.": "The music does not go through the TV: a phone near the speakers listens for it. Open https://{1} on the phone, or point it at the QR code shown by the visualizer. The browser warns that the certificate is not recognized: it is the server's own, accept it once. Tap Start and keep the page open. No sound leaves the phone, only the levels.",
+    "La musique ne passe pas par la télé : un téléphone posé près des enceintes l'écoute pour elle. Ouvre https://{} sur le téléphone, ou vise le code QR affiché par le visualiseur. Le navigateur prévient que le certificat n'est pas reconnu : c'est celui du serveur, il faut l'accepter une fois. Touche Démarrer et laisse la page ouverte. Aucun son ne quitte le téléphone, seulement les niveaux.":
+      "The music does not go through the TV: a phone near the speakers listens for it. Open https://{1} on the phone, or point it at the QR code shown by the visualizer. The browser warns that the certificate is not recognized: it is the server's own, accept it once. Tap Start and keep the page open. No sound leaves the phone, only the levels.",
     "Une touche au choix": "Any key you like",
     "Appuie, puis choisis": "Press it, then pick",
     "ce qu'elle fait.": "what it does.",
@@ -348,8 +409,10 @@ window.WNP_I18N = {
     "NIVEAU · VU": "LEVEL · VU",
     "SPECTRE · 1/3 D'OCTAVE": "SPECTRUM · 1/3 OCTAVE",
     "MESURÉ DANS LA PIÈCE": "MEASURED IN THE ROOM",
-    "Un vumètre à aiguille et un analyseur de spectre par tiers d'octave, en plein écran, avec la fiche du titre comme en mode foyer. Le bouton du visualiseur dans la barre du bas fait la même chose. Retour l'éteint.": "A needle VU meter and a third-octave spectrum analyzer, full screen, with the song card as in fire mode. The visualizer button in the bottom bar does the same. Back turns it off.",
-    "Un vumètre à aiguille et un analyseur de spectre qui suivent la musique, grâce au micro d'un téléphone posé près des enceintes.": "A needle VU meter and a spectrum analyzer that follow the music, using the microphone of a phone near the speakers.",
+    "Un vumètre à aiguille et un analyseur de spectre par tiers d'octave, en plein écran, avec la fiche du titre comme en mode foyer. Le bouton du visualiseur dans la barre du bas fait la même chose. Retour l'éteint.":
+      "A needle VU meter and a third-octave spectrum analyzer, full screen, with the song card as in fire mode. The visualizer button in the bottom bar does the same. Back turns it off.",
+    "Un vumètre à aiguille et un analyseur de spectre qui suivent la musique, grâce au micro d'un téléphone posé près des enceintes.":
+      "A needle VU meter and a spectrum analyzer that follow the music, using the microphone of a phone near the speakers.",
     "VU-mètre": "VU meter",
     "Analyseur": "Analyzer",
     "Spectrogramme": "Spectrogram",
@@ -372,42 +435,61 @@ window.WNP_I18N = {
     "Style de l'analyseur": "Analyzer style",
     "Couleur du spectre": "Spectrum color",
     "Fiche du titre": "Song card",
-    "Le visualiseur en plein écran, avec la fiche du titre comme en mode foyer. Le bouton du visualiseur dans la barre du bas fait la même chose. Dans le visualiseur, Haut et Bas changent d'affichage, Retour l'éteint.": "The visualizer full screen, with the song card as in fire mode. The visualizer button in the bottom bar does the same. In the visualizer, Up and Down change the display, Back turns it off.",
-    "VU-mètre : une aiguille qui suit le niveau, comme sur un amplificateur. Analyseur : les fréquences de 20 Hz à 20 kHz, par tiers d'octave. Spectrogramme : les fréquences qui défilent dans le temps. Crêtes : les derniers instants du spectre, en lignes superposées.": "VU meter: a needle that follows the level, as on an amplifier. Analyzer: the frequencies from 20 Hz to 20 kHz, in third octaves. Spectrogram: the frequencies scrolling over time. Ridges: the last moments of the spectrum, as stacked lines.",
-    "Le cadran du VU-mètre : crème comme les appareils classiques, ambre rétroéclairé, bleu nuit, ou noir.": "The VU meter dial: cream like classic gear, backlit amber, midnight blue, or black.",
-    "Segments lumineux, barres fines avec un repère de crête, ou une courbe continue.": "Lit segments, thin bars with a peak marker, or a continuous curve.",
-    "La couleur de l'analyseur, du spectrogramme et des crêtes. Couleurs de la pochette suit chaque album.": "The color of the analyzer, spectrogram and ridges. Cover colors follows each album.",
-    "Comme le mode foyer : la fiche apparaît à chaque chanson puis s'efface. Toujours affichée : elle reste. Masquée, plein écran : l'instrument occupe tout l'écran.": "Like fire mode: the card appears with each song, then fades. Always shown: it stays. Hidden, full screen: the instrument fills the screen.",
-    "VU-mètre, analyseur, spectrogramme ou crêtes, qui suivent la musique grâce au micro d'un téléphone posé près des enceintes.": "VU meter, analyzer, spectrogram or ridges, following the music through the microphone of a phone near the speakers.",
-    "La musique ne passe pas par la télé : un téléphone posé près des enceintes l'écoute pour elle. Ouvre cette adresse sur le téléphone, ou vise le code QR du visualiseur. Le navigateur demandera d'accepter la connexion une fois. Garde la page à l'écran pendant l'écoute, car un téléphone coupe le micro des pages web quand on change d'app.": "The music does not go through the TV: a phone near the speakers listens for it. Open this address on the phone, or aim at the visualizer's QR code. The browser will ask once to accept the connection. Keep the page on screen while listening, because phones cut the microphone of web pages when you switch apps.",
-    "L'affichage et ses couleurs se choisissent sur la page du téléphone, qui écoute la musique pour la télé. La télé garde le dernier choix.": "The display and its colors are chosen on the phone page, which listens to the music for the TV. The TV keeps the last choice.",
-    "Le visualiseur en plein écran. Le bouton du visualiseur dans la barre du bas fait la même chose, Retour l'éteint.": "The visualizer full screen. The visualizer button in the bottom bar does the same, Back turns it off.",
-    "Le visualiseur, un VU-mètre, un analyseur ou des crêtes, qui suivent la musique grâce au micro d'un téléphone posé près des enceintes.": "The visualizer, a VU meter, an analyzer or ridges, following the music through the microphone of a phone near the speakers.",
-    "Visualiseur : la pochette dans un halo de lumière qui change de couleur avec la musique. VU-mètre : une aiguille qui suit le niveau, comme sur un amplificateur. Analyseur : les fréquences de 20 Hz à 20 kHz. Crêtes : le spectre en lignes qui défilent comme un paysage. Le choix se fait ici ou sur la page du téléphone.": "Visualizer: the cover in a halo of light that changes color with the music. VU meter: a needle that follows the level, as on an amplifier. Analyzer: the frequencies from 20 Hz to 20 kHz. Ridges: the spectrum as lines flowing like a landscape. Choose here or on the phone page.",
-    "La couleur de l'analyseur et des crêtes. Couleurs de la pochette suit chaque album.": "The color of the analyzer and ridges. Cover colors follows each album.",
-    "Comme le mode foyer : la fiche apparaît à chaque chanson puis s'efface. Toujours affichée : elle reste. Masquée, plein écran : l'affichage occupe tout l'écran.": "Like fire mode: the card appears with each song, then fades. Always shown: it stays. Hidden, full screen: the display fills the screen.",
+    "Le visualiseur en plein écran, avec la fiche du titre comme en mode foyer. Le bouton du visualiseur dans la barre du bas fait la même chose. Dans le visualiseur, Haut et Bas changent d'affichage, Retour l'éteint.":
+      "The visualizer full screen, with the song card as in fire mode. The visualizer button in the bottom bar does the same. In the visualizer, Up and Down change the display, Back turns it off.",
+    "VU-mètre : une aiguille qui suit le niveau, comme sur un amplificateur. Analyseur : les fréquences de 20 Hz à 20 kHz, par tiers d'octave. Spectrogramme : les fréquences qui défilent dans le temps. Crêtes : les derniers instants du spectre, en lignes superposées.":
+      "VU meter: a needle that follows the level, as on an amplifier. Analyzer: the frequencies from 20 Hz to 20 kHz, in third octaves. Spectrogram: the frequencies scrolling over time. Ridges: the last moments of the spectrum, as stacked lines.",
+    "Le cadran du VU-mètre : crème comme les appareils classiques, ambre rétroéclairé, bleu nuit, ou noir.":
+      "The VU meter dial: cream like classic gear, backlit amber, midnight blue, or black.",
+    "Segments lumineux, barres fines avec un repère de crête, ou une courbe continue.":
+      "Lit segments, thin bars with a peak marker, or a continuous curve.",
+    "La couleur de l'analyseur, du spectrogramme et des crêtes. Couleurs de la pochette suit chaque album.":
+      "The color of the analyzer, spectrogram and ridges. Cover colors follows each album.",
+    "Comme le mode foyer : la fiche apparaît à chaque chanson puis s'efface. Toujours affichée : elle reste. Masquée, plein écran : l'instrument occupe tout l'écran.":
+      "Like fire mode: the card appears with each song, then fades. Always shown: it stays. Hidden, full screen: the instrument fills the screen.",
+    "VU-mètre, analyseur, spectrogramme ou crêtes, qui suivent la musique grâce au micro d'un téléphone posé près des enceintes.":
+      "VU meter, analyzer, spectrogram or ridges, following the music through the microphone of a phone near the speakers.",
+    "La musique ne passe pas par la télé : un téléphone posé près des enceintes l'écoute pour elle. Ouvre cette adresse sur le téléphone, ou vise le code QR du visualiseur. Le navigateur demandera d'accepter la connexion une fois. Garde la page à l'écran pendant l'écoute, car un téléphone coupe le micro des pages web quand on change d'app.":
+      "The music does not go through the TV: a phone near the speakers listens for it. Open this address on the phone, or aim at the visualizer's QR code. The browser will ask once to accept the connection. Keep the page on screen while listening, because phones cut the microphone of web pages when you switch apps.",
+    "L'affichage et ses couleurs se choisissent sur la page du téléphone, qui écoute la musique pour la télé. La télé garde le dernier choix.":
+      "The display and its colors are chosen on the phone page, which listens to the music for the TV. The TV keeps the last choice.",
+    "Le visualiseur en plein écran. Le bouton du visualiseur dans la barre du bas fait la même chose, Retour l'éteint.":
+      "The visualizer full screen. The visualizer button in the bottom bar does the same, Back turns it off.",
+    "Le visualiseur, un VU-mètre, un analyseur ou des crêtes, qui suivent la musique grâce au micro d'un téléphone posé près des enceintes.":
+      "The visualizer, a VU meter, an analyzer or ridges, following the music through the microphone of a phone near the speakers.",
+    "Visualiseur : la pochette dans un halo de lumière qui change de couleur avec la musique. VU-mètre : une aiguille qui suit le niveau, comme sur un amplificateur. Analyseur : les fréquences de 20 Hz à 20 kHz. Crêtes : le spectre en lignes qui défilent comme un paysage. Le choix se fait ici ou sur la page du téléphone.":
+      "Visualizer: the cover in a halo of light that changes color with the music. VU meter: a needle that follows the level, as on an amplifier. Analyzer: the frequencies from 20 Hz to 20 kHz. Ridges: the spectrum as lines flowing like a landscape. Choose here or on the phone page.",
+    "La couleur de l'analyseur et des crêtes. Couleurs de la pochette suit chaque album.":
+      "The color of the analyzer and ridges. Cover colors follows each album.",
+    "Comme le mode foyer : la fiche apparaît à chaque chanson puis s'efface. Toujours affichée : elle reste. Masquée, plein écran : l'affichage occupe tout l'écran.":
+      "Like fire mode: the card appears with each song, then fades. Always shown: it stays. Hidden, full screen: the display fills the screen.",
     "Fondu des couleurs": "Color fade",
     "Court, 1 s": "Short, 1 s",
     "Moyen, 2,5 s": "Medium, 2.5 s",
     "Long, 5 s": "Long, 5 s",
     "Très long, 10 s": "Very long, 10 s",
-    "Le temps que prennent les changements : une pochette qui laisse place à la suivante, le fond flou, et les couleurs du visualiseur. Aucun change tout d'un coup.": "How long changes take: one cover giving way to the next, the blurred background, and the visualizer's colors. None changes at once.",
+    "Le temps que prennent les changements : une pochette qui laisse place à la suivante, le fond flou, et les couleurs du visualiseur. Aucun change tout d'un coup.":
+      "How long changes take: one cover giving way to the next, the blurred background, and the visualizer's colors. None changes at once.",
     "Crêtes dansantes": "Dancing Peaks",
     "Fondu sur un titre choisi": "Fade on a picked song",
     "Activé": "On",
-    "Quand tu choisis ou sautes une chanson, la pochette et les couleurs changent d'un coup. Active ce réglage pour qu'elles passent aussi en fondu. À la fin naturelle d'une chanson, le fondu se fait toujours.": "When you pick or skip a song, the cover and colors change at once. Turn this on to fade them too. When a song ends on its own, the fade always happens.",
+    "Quand tu choisis ou sautes une chanson, la pochette et les couleurs changent d'un coup. Active ce réglage pour qu'elles passent aussi en fondu. À la fin naturelle d'une chanson, le fondu se fait toujours.":
+      "When you pick or skip a song, the cover and colors change at once. Turn this on to fade them too. When a song ends on its own, the fade always happens.",
     "Vinyle": "Vinyl",
     "33 1/3 tr/min": "33 1/3 rpm",
-    "Gauche et droite changent l'affichage directement dans le visualiseur. Vinyle : un disque qui tourne quand la musique joue, sans téléphone, le bras suit la chanson. Visualiseur : la pochette dans un halo de lumière qui change de couleur avec la musique. VU-mètre : une aiguille qui suit le niveau, comme sur un amplificateur. Analyseur : les fréquences de 20 Hz à 20 kHz. Crêtes dansantes : une chaîne de montagnes tirée du spectre, les basses à gauche et les aigus à droite, une crête par bande. Les chaînes derrière reprennent la première avec un léger retard. Le choix se fait ici ou sur la page du téléphone.": "Left and right change the display right in the visualizer. Vinyl: a record that turns while music plays, no phone needed, and the arm follows the song. Visualizer: the cover in a halo of light that changes color with the music. VU meter: a needle that follows the level, as on an amplifier. Analyzer: the frequencies from 20 Hz to 20 kHz. Ridges: the spectrum as lines flowing like a landscape. Choose here or on the phone page.",
+    "Gauche et droite changent l'affichage directement dans le visualiseur. Vinyle : un disque qui tourne quand la musique joue, sans téléphone, le bras suit la chanson. Visualiseur : la pochette dans un halo de lumière qui change de couleur avec la musique. VU-mètre : une aiguille qui suit le niveau, comme sur un amplificateur. Analyseur : les fréquences de 20 Hz à 20 kHz. Crêtes dansantes : une chaîne de montagnes tirée du spectre, les basses à gauche et les aigus à droite, une crête par bande. Les chaînes derrière reprennent la première avec un léger retard. Le choix se fait ici ou sur la page du téléphone.":
+      "Left and right change the display right in the visualizer. Vinyl: a record that turns while music plays, no phone needed, and the arm follows the song. Visualizer: the cover in a halo of light that changes color with the music. VU meter: a needle that follows the level, as on an amplifier. Analyzer: the frequencies from 20 Hz to 20 kHz. Ridges: the spectrum as lines flowing like a landscape. Choose here or on the phone page.",
     "Disque du vinyle": "Vinyl record",
     "Pochette en étiquette": "Cover as label",
     "Disque imprimé": "Picture disc",
-    "Pochette en étiquette : la pochette au centre du disque noir, comme un vrai 33 tours. Disque imprimé : la pochette sur tout le disque, comme un picture disc.": "Cover as label: the cover in the middle of a black record, like a real LP. Picture disc: the cover printed across the whole record.",
+    "Pochette en étiquette : la pochette au centre du disque noir, comme un vrai 33 tours. Disque imprimé : la pochette sur tout le disque, comme un picture disc.":
+      "Cover as label: the cover in the middle of a black record, like a real LP. Picture disc: the cover printed across the whole record.",
     "Vitesse du vinyle": "Record speed",
     "Automatique": "Automatic",
     "33 tours": "33 rpm",
     "45 tours": "45 rpm",
-    "Automatique : 45 tours pour un single, 33 tours pour un album. Le 45 tours est un disque plus petit.": "Automatic: 45 rpm for a single, 33 rpm for an album. The 45 is a smaller record.",
+    "Automatique : 45 tours pour un single, 33 tours pour un album. Le 45 tours est un disque plus petit.":
+      "Automatic: 45 rpm for a single, 33 rpm for an album. The 45 is a smaller record.",
     "VU classique (300 ms)": "Classic VU (300 ms)",
     "Crête (PPM)": "Peak (PPM)",
     "Lente": "Slow",
@@ -454,28 +536,42 @@ window.WNP_I18N = {
     "Mastering": "Mastering",
     "Musiciens": "Musicians",
     "Source : MusicBrainz": "Source: MusicBrainz",
-    "VU classique : l'aiguille amortie des appareils d'époque, qui montre le niveau moyen comme l'oreille le perçoit. Crête (PPM) : elle monte tout de suite à chaque crête et redescend lentement, comme les crêtemètres de studio.": "Classic VU: the damped needle of vintage gear, showing the average level the way the ear hears it. Peak (PPM): it jumps at once to each peak and falls back slowly, like studio peak meters.",
-    "Automatique convient au micro du téléphone : le 0 suit les passages forts de la musique. Avec une interface branchée à la sortie du WiiM, choisis un niveau fixe : 0 VU correspond alors à ce niveau numérique. −18 dBFS est la norme européenne de studio, −20 dBFS la norme SMPTE, −14 dBFS convient à la musique moderne très compressée. Le double VU-mètre gauche et droite apparaît tout seul quand le téléphone ou l'ordinateur reçoit un signal stéréo.": "Automatic suits the phone's microphone: 0 follows the music's loud passages. With an audio interface on the WiiM's output, pick a fixed level: 0 VU then matches that digital level. −18 dBFS is the European studio standard, −20 dBFS the SMPTE standard, −14 dBFS suits heavily compressed modern music. The left and right double VU meter appears by itself when the phone or computer receives a stereo signal.",
-    "Combien de temps le repère de crête reste en haut de chaque bande de l'analyseur avant de redescendre. Aucun retire les repères.": "How long the peak marker stays at the top of each analyzer band before falling. None removes the markers.",
-    "La vitesse à laquelle les bandes redescendent après un son. Lente donne un affichage posé, rapide suit chaque note.": "How fast the bands fall after a sound. Slow gives a calm display, fast follows every note.",
-    "La pochette en grand avec un fond flou, ou le visualiseur sur l'affichage choisi, le vinyle par exemple. N'importe quelle touche ramène l'écran normal.": "The cover large over a blurred background, or the visualizer on its chosen display, the vinyl for example. Any key brings the normal screen back.",
-    "Le soir, tout l'écran baisse doucement de moitié, jusqu'à 7 h le matin. Pratique quand la télé reste allumée dans une pièce sombre.": "In the evening the whole screen gently dims by half, until 7 am. Handy when the TV stays on in a dark room.",
-    "Oui quand le WiiM ne touche pas au signal : égaliseur désactivé, volume à 100 % et aucun filtre de caisson sur les enceintes. Le WiiM peut aussi rééchantillonner selon son réglage de sortie, que l'app ne peut pas lire.": "Yes when the WiiM leaves the signal untouched: equalizer off, volume at 100 % and no subwoofer filter on the speakers. The WiiM may also resample according to its output setting, which the app cannot read.",
+    "VU classique : l'aiguille amortie des appareils d'époque, qui montre le niveau moyen comme l'oreille le perçoit. Crête (PPM) : elle monte tout de suite à chaque crête et redescend lentement, comme les crêtemètres de studio.":
+      "Classic VU: the damped needle of vintage gear, showing the average level the way the ear hears it. Peak (PPM): it jumps at once to each peak and falls back slowly, like studio peak meters.",
+    "Automatique convient au micro du téléphone : le 0 suit les passages forts de la musique. Avec une interface branchée à la sortie du WiiM, choisis un niveau fixe : 0 VU correspond alors à ce niveau numérique. −18 dBFS est la norme européenne de studio, −20 dBFS la norme SMPTE, −14 dBFS convient à la musique moderne très compressée. Le double VU-mètre gauche et droite apparaît tout seul quand le téléphone ou l'ordinateur reçoit un signal stéréo.":
+      "Automatic suits the phone's microphone: 0 follows the music's loud passages. With an audio interface on the WiiM's output, pick a fixed level: 0 VU then matches that digital level. −18 dBFS is the European studio standard, −20 dBFS the SMPTE standard, −14 dBFS suits heavily compressed modern music. The left and right double VU meter appears by itself when the phone or computer receives a stereo signal.",
+    "Combien de temps le repère de crête reste en haut de chaque bande de l'analyseur avant de redescendre. Aucun retire les repères.":
+      "How long the peak marker stays at the top of each analyzer band before falling. None removes the markers.",
+    "La vitesse à laquelle les bandes redescendent après un son. Lente donne un affichage posé, rapide suit chaque note.":
+      "How fast the bands fall after a sound. Slow gives a calm display, fast follows every note.",
+    "La pochette en grand avec un fond flou, ou le visualiseur sur l'affichage choisi, le vinyle par exemple. N'importe quelle touche ramène l'écran normal.":
+      "The cover large over a blurred background, or the visualizer on its chosen display, the vinyl for example. Any key brings the normal screen back.",
+    "Le soir, tout l'écran baisse doucement de moitié, jusqu'à 7 h le matin. Pratique quand la télé reste allumée dans une pièce sombre.":
+      "In the evening the whole screen gently dims by half, until 7 am. Handy when the TV stays on in a dark room.",
+    "Oui quand le WiiM ne touche pas au signal : égaliseur désactivé, volume à 100 % et aucun filtre de caisson sur les enceintes. Le WiiM peut aussi rééchantillonner selon son réglage de sortie, que l'app ne peut pas lire.":
+      "Yes when the WiiM leaves the signal untouched: equalizer off, volume at 100 % and no subwoofer filter on the speakers. The WiiM may also resample according to its output setting, which the app cannot read.",
     "Le service ou l'entrée qui joue.": "The service or input that is playing.",
     "La résolution que la source envoie au WiiM pour ce titre.": "The resolution the source sends to the WiiM for this track.",
-    "L'égaliseur du WiiM modifie le signal. On le change dans Son, Égaliseur.": "The WiiM's equalizer changes the signal. Change it in Sound, Equalizer.",
-    "Sous 100 %, le WiiM réduit le volume dans le numérique, ce qui modifie les échantillons.": "Below 100 %, the WiiM lowers the volume digitally, which changes the samples.",
-    "Avec le filtre sur les enceintes, le WiiM retire les basses des enceintes principales pour les donner au caisson.": "With the filter on the speakers, the WiiM removes the bass from the main speakers and gives it to the subwoofer.",
+    "L'égaliseur du WiiM modifie le signal. On le change dans Son, Égaliseur.":
+      "The WiiM's equalizer changes the signal. Change it in Sound, Equalizer.",
+    "Sous 100 %, le WiiM réduit le volume dans le numérique, ce qui modifie les échantillons.":
+      "Below 100 %, the WiiM lowers the volume digitally, which changes the samples.",
+    "Avec le filtre sur les enceintes, le WiiM retire les basses des enceintes principales pour les donner au caisson.":
+      "With the filter on the speakers, the WiiM removes the bass from the main speakers and gives it to the subwoofer.",
     "La sortie active du WiiM, selon ce qu'il déclare.": "The WiiM's active output, as it reports it.",
     "Demande de nouveau l'état du WiiM.": "Asks the WiiM for its state again.",
-    "Ce que le WiiM fait au son entre la source et la sortie : format, égaliseur, volume, caisson, et si le signal reste bit-perfect.": "What the WiiM does to the sound between the source and the output: format, equalizer, volume, subwoofer, and whether the signal stays bit-perfect.",
+    "Ce que le WiiM fait au son entre la source et la sortie : format, égaliseur, volume, caisson, et si le signal reste bit-perfect.":
+      "What the WiiM does to the sound between the source and the output: format, equalizer, volume, subwoofer, and whether the signal stays bit-perfect.",
     "Infos de diagnostic": "Diagnostic info",
     "Affichées": "Shown",
     "Masquées": "Hidden",
-    "Montre la version, la taille de l'écran et de la pochette en haut à droite quand la barre est ouverte, et les messages d'erreur du mode foyer. Utile pour un dépannage, masqué sinon.": "Shows the version, the screen and cover sizes at the top right when the bar is open, and the fire mode's error messages. Useful for troubleshooting, hidden otherwise.",
-    "Le serveur {} ne répond pas. Nouvel essai...\nOK : changer d'adresse": "The server {1} is not answering. Trying again...\nOK: change the address",
+    "Montre la version, la taille de l'écran et de la pochette en haut à droite quand la barre est ouverte, et les messages d'erreur du mode foyer. Utile pour un dépannage, masqué sinon.":
+      "Shows the version, the screen and cover sizes at the top right when the bar is open, and the fire mode's error messages. Useful for troubleshooting, hidden otherwise.",
+    "Le serveur {} ne répond pas. Nouvel essai...\nOK : changer d'adresse":
+      "The server {1} is not answering. Trying again...\nOK: change the address",
     "Connecté au serveur. En attente du WiiM...": "Connected to the server. Waiting for the WiiM...",
-    "Le serveur répond, mais aucun WiiM n'est choisi.\nOuvre http://{}:8098 sur un ordinateur pour choisir le tien.": "The server answers, but no WiiM is chosen.\nOpen http://{1}:8098 on a computer to choose yours.",
+    "Le serveur répond, mais aucun WiiM n'est choisi.\nOuvre http://{}:8098 sur un ordinateur pour choisir le tien.":
+      "The server answers, but no WiiM is chosen.\nOpen http://{1}:8098 on a computer to choose yours.",
     "Bienvenue dans WiiM TV": "Welcome to WiiM TV",
     "Chercher le serveur": "Find the server",
     "Entrer l'adresse": "Enter the address",
@@ -484,38 +580,49 @@ window.WNP_I18N = {
     "Recherche sur {}.x ({} sur {})": "Searching {1}.x ({2} of {3})",
     "Plusieurs serveurs trouvés. Choisis le tien.": "Several servers found. Choose yours.",
     "Serveur trouvé.": "Server found.",
-    "Aucun serveur trouvé sur les réseaux habituels. Entre son adresse à la main.": "No server found on the usual networks. Enter its address by hand.",
+    "Aucun serveur trouvé sur les réseaux habituels. Entre son adresse à la main.":
+      "No server found on the usual networks. Enter its address by hand.",
     "Serveur à {}": "Server at {1}",
     "Chercher de nouveau": "Search again",
     "Connexion": "Connection",
     "Connexion à {}...": "Connecting to {1}...",
     "Connecté. L'app redémarre...": "Connected. The app is restarting...",
-    "Aucun serveur WiiM TV ne répond à {}. Vérifie qu'il tourne et que la télé est sur le même réseau.": "No WiiM TV server answers at {1}. Check that it is running and that the TV is on the same network.",
+    "Aucun serveur WiiM TV ne répond à {}. Vérifie qu'il tourne et que la télé est sur le même réseau.":
+      "No WiiM TV server answers at {1}. Check that it is running and that the TV is on the same network.",
     "Réessayer": "Try again",
     "Modifier l'adresse": "Change the address",
     "Adresse du serveur": "Server address",
-    "Entre l'adresse IP de l'appareil où tourne le serveur, par exemple 192.168.1.50. Elle se trouve dans la liste des appareils de ton routeur.\n\nLes touches chiffrées de la télécommande fonctionnent aussi.": "Enter the IP address of the device running the server, for example 192.168.1.50. You will find it in your router's list of devices.\n\nThe remote's number keys work too.",
+    "Entre l'adresse IP de l'appareil où tourne le serveur, par exemple 192.168.1.50. Elle se trouve dans la liste des appareils de ton routeur.\n\nLes touches chiffrées de la télécommande fonctionnent aussi.":
+      "Enter the IP address of the device running the server, for example 192.168.1.50. You will find it in your router's list of devices.\n\nThe remote's number keys work too.",
     "Se connecter": "Connect",
     "Cette adresse n'est pas complète.": "This address is not complete.",
     "La barre de commandes": "The control bar",
-    "L'app montre ce que joue ton WiiM : la pochette, le titre, l'artiste et la qualité du signal. Tout se fait avec la télécommande de la télé.": "The app shows what your WiiM is playing: the cover, the title, the artist and the signal quality. Everything works with the TV's remote.",
-    "OK ou une flèche ouvre la barre du bas. Gauche et Droite choisissent un bouton, OK l'active, et Retour referme la barre.": "OK or an arrow opens the bottom bar. Left and Right choose a button, OK activates it, and Back closes the bar.",
+    "L'app montre ce que joue ton WiiM : la pochette, le titre, l'artiste et la qualité du signal. Tout se fait avec la télécommande de la télé.":
+      "The app shows what your WiiM is playing: the cover, the title, the artist and the signal quality. Everything works with the TV's remote.",
+    "OK ou une flèche ouvre la barre du bas. Gauche et Droite choisissent un bouton, OK l'active, et Retour referme la barre.":
+      "OK or an arrow opens the bottom bar. Left and Right choose a button, OK activates it, and Back closes the bar.",
     "Dans le titre et la file": "Within the track and the queue",
-    "Depuis la barre, la flèche Haut choisit la ligne du temps : Gauche et Droite reculent ou avancent de 10 secondes. La flèche Bas ouvre la file d'attente.": "From the bar, the Up arrow selects the timeline: Left and Right go back or forward 10 seconds. The Down arrow opens the queue.",
+    "Depuis la barre, la flèche Haut choisit la ligne du temps : Gauche et Droite reculent ou avancent de 10 secondes. La flèche Bas ouvre la file d'attente.":
+      "From the bar, the Up arrow selects the timeline: Left and Right go back or forward 10 seconds. The Down arrow opens the queue.",
     "Bibliothèque et volume": "Library and volume",
-    "Le bouton Bibliothèque montre tes albums et playlists récents, tes favoris et tes préréglages. Les touches de volume de la télécommande règlent le WiiM, pas la télé.": "The Library button shows your recent albums and playlists, your favourites and your presets. The remote's volume keys set the WiiM, not the TV.",
+    "Le bouton Bibliothèque montre tes albums et playlists récents, tes favoris et tes préréglages. Les touches de volume de la télécommande règlent le WiiM, pas la télé.":
+      "The Library button shows your recent albums and playlists, your favourites and your presets. The remote's volume keys set the WiiM, not the TV.",
     "Visualiseur et mode foyer": "Visualizer and fireplace mode",
-    "Le visualiseur suit la musique grâce au micro d'un téléphone posé près des enceintes. Le mode foyer allume un feu de foyer derrière ce qui joue.": "The visualizer follows the music through the microphone of a phone placed near the speakers. The fireplace mode lights a fire behind what is playing.",
+    "Le visualiseur suit la musique grâce au micro d'un téléphone posé près des enceintes. Le mode foyer allume un feu de foyer derrière ce qui joue.":
+      "The visualizer follows the music through the microphone of a phone placed near the speakers. The fireplace mode lights a fire behind what is playing.",
     "Besoin d'aide ?": "Need help?",
-    "Réglages > Aide rassemble ce tutoriel, un test de connexion et les solutions aux problèmes courants.": "Settings > Help holds this tutorial, a connection test and the fixes for common problems.",
+    "Réglages > Aide rassemble ce tutoriel, un test de connexion et les solutions aux problèmes courants.":
+      "Settings > Help holds this tutorial, a connection test and the fixes for common problems.",
     "OK : commencer · Gauche : précédent": "OK: start · Left: previous",
     "Droite : suivant · Gauche : précédent · Retour : passer": "Right: next · Left: previous · Back: skip",
     "Droite ou OK : suivant · Retour : passer": "Right or OK: next · Back: skip",
     "Aide": "Help",
     "Tutoriel, test de connexion, dépannage": "Tutorial, connection test, troubleshooting",
-    "Revoir le tutoriel, vérifier que chaque service du serveur répond, et les solutions aux problèmes courants.": "Replay the tutorial, check that each server service answers, and the fixes for common problems.",
+    "Revoir le tutoriel, vérifier que chaque service du serveur répond, et les solutions aux problèmes courants.":
+      "Replay the tutorial, check that each server service answers, and the fixes for common problems.",
     "Revoir le tutoriel": "Replay the tutorial",
-    "Les six écrans du premier démarrage : la barre, la ligne du temps, la bibliothèque, le visualiseur et le mode foyer.": "The six first-start screens: the bar, the timeline, the library, the visualizer and the fireplace mode.",
+    "Les six écrans du premier démarrage : la barre, la ligne du temps, la bibliothèque, le visualiseur et le mode foyer.":
+      "The six first-start screens: the bar, the timeline, the library, the visualizer and the fireplace mode.",
     "Tester la connexion": "Test the connection",
     "Vérifie que chaque service du serveur répond à la télé.": "Checks that each server service answers the TV.",
     "Dépannage": "Troubleshooting",
@@ -523,8 +630,10 @@ window.WNP_I18N = {
     "Touches de la télécommande": "Remote keys",
     "Ce que fait chaque touche dans l'app, et comment les changer.": "What each key does in the app, and how to change them.",
     "Aucune": "None",
-    "L'adresse IP de l'appareil où tourne le serveur WiiM TV. OK pour la changer. L'app redémarre après le changement.": "The IP address of the device running the WiiM TV server. OK to change it. The app restarts after the change.",
-    "L'adresse IP de l'ordinateur où tourne le serveur WiiM TV avec Docker. OK pour la changer ou chercher le serveur de nouveau. L'app redémarre après le changement.": "The IP address of the computer running the WiiM TV server with Docker. OK to change it or look for the server again. The app restarts after the change.",
+    "L'adresse IP de l'appareil où tourne le serveur WiiM TV. OK pour la changer. L'app redémarre après le changement.":
+      "The IP address of the device running the WiiM TV server. OK to change it. The app restarts after the change.",
+    "L'adresse IP de l'ordinateur où tourne le serveur WiiM TV avec Docker. OK pour la changer ou chercher le serveur de nouveau. L'app redémarre après le changement.":
+      "The IP address of the computer running the WiiM TV server with Docker. OK to change it or look for the server again. The app restarts after the change.",
     "Test de connexion": "Connection test",
     "OK relance le test.": "OK runs the test again.",
     "Serveur WiiM Now Playing": "WiiM TV server",
@@ -538,39 +647,57 @@ window.WNP_I18N = {
     "Ne répond pas": "No answer",
     "Vidéo présente": "Video found",
     "Vidéo manquante": "Video missing",
-    "Le service principal : il trouve le WiiM et transmet ses commandes. S'il ne répond pas, vérifie qu'il tourne avec « docker compose ps » sur le serveur.": "The main service: it finds the WiiM and passes on its commands. If it does not answer, check that it runs with \"docker compose ps\" on the server.",
-    "Le WiiM que le serveur suit. Pour en choisir un autre, ouvre l'adresse du serveur au port 8098 sur un ordinateur, ou passe par Réglages > Pièces.": "The WiiM the server follows. To choose another, open the server's address on port 8098 on a computer, or use Settings > Rooms.",
-    "Garde la liste des titres écoutés. Vérifie WIIM_HOST dans le fichier .env du serveur s'il ne répond pas.": "Keeps the list of tracks played. Check WIIM_HOST in the server's .env file if it does not answer.",
-    "Diffuse la vidéo du feu. Si la vidéo manque, place fire.mp4 dans le dossier fire/media du serveur, ou relance setup.sh pour la télécharger.": "Streams the fireplace video. If the video is missing, put fire.mp4 in the server's fire/media folder, or run setup.sh again to download it.",
-    "Reçoit les niveaux de la musique envoyés par le téléphone. Sur le téléphone, ouvre l'adresse du serveur en https au port 8102.": "Receives the music levels sent by the phone. On the phone, open the server's address with https on port 8102.",
+    "Le service principal : il trouve le WiiM et transmet ses commandes. S'il ne répond pas, vérifie qu'il tourne avec « docker compose ps » sur le serveur.":
+      'The main service: it finds the WiiM and passes on its commands. If it does not answer, check that it runs with "docker compose ps" on the server.',
+    "Le WiiM que le serveur suit. Pour en choisir un autre, ouvre l'adresse du serveur au port 8098 sur un ordinateur, ou passe par Réglages > Pièces.":
+      "The WiiM the server follows. To choose another, open the server's address on port 8098 on a computer, or use Settings > Rooms.",
+    "Garde la liste des titres écoutés. Vérifie WIIM_HOST dans le fichier .env du serveur s'il ne répond pas.":
+      "Keeps the list of tracks played. Check WIIM_HOST in the server's .env file if it does not answer.",
+    "Diffuse la vidéo du feu. Si la vidéo manque, place fire.mp4 dans le dossier fire/media du serveur, ou relance setup.sh pour la télécharger.":
+      "Streams the fireplace video. If the video is missing, put fire.mp4 in the server's fire/media folder, or run setup.sh again to download it.",
+    "Reçoit les niveaux de la musique envoyés par le téléphone. Sur le téléphone, ouvre l'adresse du serveur en https au port 8102.":
+      "Receives the music levels sent by the phone. On the phone, open the server's address with https on port 8102.",
     "Choisis un problème pour voir sa solution.": "Choose a problem to see its fix.",
-    "L'app reste sur « Connexion au serveur »": "The app stays on \"Connecting to the server\"",
-    "Le serveur ne répond pas. Vérifie qu'il tourne avec « docker compose ps », et que la télé et le serveur sont sur le même réseau. OK sur cet écran permet de changer l'adresse.": "The server is not answering. Check that it runs with \"docker compose ps\", and that the TV and the server are on the same network. OK on that screen lets you change the address.",
+    "L'app reste sur « Connexion au serveur »": 'The app stays on "Connecting to the server"',
+    "Le serveur ne répond pas. Vérifie qu'il tourne avec « docker compose ps », et que la télé et le serveur sont sur le même réseau. OK sur cet écran permet de changer l'adresse.":
+      'The server is not answering. Check that it runs with "docker compose ps", and that the TV and the server are on the same network. OK on that screen lets you change the address.',
     "Aucun WiiM n'apparaît": "No WiiM appears",
-    "Ouvre l'adresse du serveur au port 8098 sur un ordinateur pour choisir ton WiiM. Un réseau Wi-Fi invité ou des VLAN séparés bloquent la recherche du WiiM.": "Open the server's address on port 8098 on a computer to choose your WiiM. A guest Wi-Fi network or separate VLANs block the search for the WiiM.",
+    "Ouvre l'adresse du serveur au port 8098 sur un ordinateur pour choisir ton WiiM. Un réseau Wi-Fi invité ou des VLAN séparés bloquent la recherche du WiiM.":
+      "Open the server's address on port 8098 on a computer to choose your WiiM. A guest Wi-Fi network or separate VLANs block the search for the WiiM.",
     "La bibliothèque est vide": "The library is empty",
-    "Elle se remplit avec ce que le WiiM a joué récemment. Lance un album depuis l'app WiiM Home, puis rouvre la bibliothèque.": "It fills with what the WiiM played recently. Play an album from the WiiM Home app, then open the library again.",
+    "Elle se remplit avec ce que le WiiM a joué récemment. Lance un album depuis l'app WiiM Home, puis rouvre la bibliothèque.":
+      "It fills with what the WiiM played recently. Play an album from the WiiM Home app, then open the library again.",
     "Le visualiseur ne bouge pas": "The visualizer does not move",
-    "Sur un téléphone posé près des enceintes, ouvre l'adresse du serveur en https au port 8102, accepte l'avertissement du certificat, puis autorise le micro.": "On a phone placed near the speakers, open the server's address with https on port 8102, accept the certificate warning, then allow the microphone.",
+    "Sur un téléphone posé près des enceintes, ouvre l'adresse du serveur en https au port 8102, accepte l'avertissement du certificat, puis autorise le micro.":
+      "On a phone placed near the speakers, open the server's address with https on port 8102, accept the certificate warning, then allow the microphone.",
     "Le feu ne s'affiche pas": "The fire does not show",
-    "La vidéo fire.mp4 manque dans le dossier fire/media du serveur. Relance setup.sh pour la télécharger, ou suis la section 9 du guide Docker.": "The fire.mp4 video is missing from the server's fire/media folder. Run setup.sh again to download it, or follow section 9 of the Docker guide.",
+    "La vidéo fire.mp4 manque dans le dossier fire/media du serveur. Relance setup.sh pour la télécharger, ou suis la section 9 du guide Docker.":
+      "The fire.mp4 video is missing from the server's fire/media folder. Run setup.sh again to download it, or follow section 9 of the Docker guide.",
     "L'historique reste vide": "The history stays empty",
-    "Un titre y entre après 30 secondes d'écoute. Vérifie aussi que WIIM_HOST, dans le fichier .env du serveur, est bien l'adresse de ton WiiM.": "A track is added after 30 seconds of listening. Also check that WIIM_HOST, in the server's .env file, is your WiiM's address.",
+    "Un titre y entre après 30 secondes d'écoute. Vérifie aussi que WIIM_HOST, dans le fichier .env du serveur, est bien l'adresse de ton WiiM.":
+      "A track is added after 30 seconds of listening. Also check that WIIM_HOST, in the server's .env file, is your WiiM's address.",
     "Une touche ne fait pas ce qui est prévu": "A key does not do what it should",
-    "Réglages > Télécommande montre ce que fait chaque touche et permet de les changer une à une.": "Settings > Remote shows what each key does and lets you change them one by one.",
+    "Réglages > Télécommande montre ce que fait chaque touche et permet de les changer une à une.":
+      "Settings > Remote shows what each key does and lets you change them one by one.",
     "Le serveur a changé d'adresse": "The server's address changed",
-    "Réglages > Système > Adresse du serveur permet d'en entrer une nouvelle. Une réservation DHCP dans le routeur évite que l'adresse change.": "Settings > System > Server address lets you enter a new one. A DHCP reservation in the router keeps the address from changing.",
-    "Le visualiseur en plein écran. Le bouton du visualiseur dans la barre du bas fait la même chose, Retour ouvre ce qui joue par-dessus, et le bouton l'éteint.": "The visualizer full screen. The visualizer button in the bottom bar does the same, Back opens what is playing over it, and the button turns it off.",
-    "Depuis la barre, Haut choisit la ligne du temps : Gauche et Droite reculent ou avancent de 10 secondes, et Bas ouvre la file d'attente. Sur l'écran principal, Retour ouvre l'album ou la playlist en cours. Un second Retour quitte l'app.": "From the bar, Up selects the timeline: Left and Right go back or forward 10 seconds, and Down opens the queue. On the playing screen, Back opens the album or playlist being played. Back again leaves the app.",
+    "Réglages > Système > Adresse du serveur permet d'en entrer une nouvelle. Une réservation DHCP dans le routeur évite que l'adresse change.":
+      "Settings > System > Server address lets you enter a new one. A DHCP reservation in the router keeps the address from changing.",
+    "Le visualiseur en plein écran. Le bouton du visualiseur dans la barre du bas fait la même chose, Retour ouvre ce qui joue par-dessus, et le bouton l'éteint.":
+      "The visualizer full screen. The visualizer button in the bottom bar does the same, Back opens what is playing over it, and the button turns it off.",
+    "Depuis la barre, Haut choisit la ligne du temps : Gauche et Droite reculent ou avancent de 10 secondes, et Bas ouvre la file d'attente. Sur l'écran principal, Retour ouvre l'album ou la playlist en cours. Un second Retour quitte l'app.":
+      "From the bar, Up selects the timeline: Left and Right go back or forward 10 seconds, and Down opens the queue. On the playing screen, Back opens the album or playlist being played. Back again leaves the app.",
     "Mises à jour": "Updates",
     "Statistiques anonymes": "Anonymous statistics",
     "Actives": "On",
     "Coupées": "Off",
-    "Chercher et installer une nouvelle version de l'app, choisir le mode, ou revenir à une version précédente.": "Look for and install a new version of the app, choose the mode, or go back to a previous version.",
-    "Une fois par jour, l'app envoie un identifiant tiré au hasard, sa version et sa langue, pour compter combien de télés utilisent WiiM TV. Aucune adresse, aucun nom, rien de ce que tu écoutes. Couper ce réglage arrête l'envoi.": "Once a day, the app sends a random id, its version and its language, to count how many TVs use WiiM TV. No address, no name, nothing you listen to. Turning this off stops it.",
+    "Chercher et installer une nouvelle version de l'app, choisir le mode, ou revenir à une version précédente.":
+      "Look for and install a new version of the app, choose the mode, or go back to a previous version.",
+    "Une fois par jour, l'app envoie un identifiant tiré au hasard, sa version et sa langue, pour compter combien de télés utilisent WiiM TV. Aucune adresse, aucun nom, rien de ce que tu écoutes. Couper ce réglage arrête l'envoi.":
+      "Once a day, the app sends a random id, its version and its language, to count how many TVs use WiiM TV. No address, no name, nothing you listen to. Turning this off stops it.",
     "Version en cours": "Current version",
     "{} (d'origine)": "{1} (original)",
-    "Cette version a été téléchargée par l'app. La version installée sur la télé, dite d'origine, est la {}.": "This version was downloaded by the app. The version installed on the TV, the original one, is {1}.",
+    "Cette version a été téléchargée par l'app. La version installée sur la télé, dite d'origine, est la {}.":
+      "This version was downloaded by the app. The version installed on the TV, the original one, is {1}.",
     "La version installée sur la télé avec apps2samsung.": "The version installed on the TV with apps2samsung.",
     "Rechercher une mise à jour": "Check for updates",
     "Vérifier": "Check",
@@ -583,16 +710,20 @@ window.WNP_I18N = {
     "Version {} disponible : Réglages > Système > Mises à jour": "Version {1} available: Settings > System > Updates",
     "Installer la version {}": "Install version {1}",
     "Installer": "Install",
-    "Télécharge la nouvelle version, vérifie qu'elle est intacte, puis redémarre l'app avec elle. La version actuelle reste gardée pour revenir en arrière.": "Downloads the new version, checks that it is intact, then restarts the app with it. The current version is kept so you can go back.",
+    "Télécharge la nouvelle version, vérifie qu'elle est intacte, puis redémarre l'app avec elle. La version actuelle reste gardée pour revenir en arrière.":
+      "Downloads the new version, checks that it is intact, then restarts the app with it. The current version is kept so you can go back.",
     "Mode": "Mode",
     "Me demander": "Ask me",
     "Jamais": "Never",
-    "Me demander : l'app prévient quand une version sort. Automatique : elle la télécharge et l'utilise au lancement suivant. Jamais : seulement quand tu la cherches ici.": "Ask me: the app tells you when a version comes out. Automatic: it downloads it and uses it at the next start. Never: only when you look for it here.",
+    "Me demander : l'app prévient quand une version sort. Automatique : elle la télécharge et l'utilise au lancement suivant. Jamais : seulement quand tu la cherches ici.":
+      "Ask me: the app tells you when a version comes out. Automatic: it downloads it and uses it at the next start. Never: only when you look for it here.",
     "Revenir à la version {}": "Go back to version {1}",
     "Revenir": "Go back",
-    "Redémarre l'app avec la version utilisée avant la dernière mise à jour.": "Restarts the app with the version used before the last update.",
+    "Redémarre l'app avec la version utilisée avant la dernière mise à jour.":
+      "Restarts the app with the version used before the last update.",
     "Revenir à la version d'origine": "Go back to the original version",
-    "Redémarre l'app avec la version installée sur la télé. Les versions téléchargées restent gardées.": "Restarts the app with the version installed on the TV. Downloaded versions are kept.",
+    "Redémarre l'app avec la version installée sur la télé. Les versions téléchargées restent gardées.":
+      "Restarts the app with the version installed on the TV. Downloaded versions are kept.",
     "Nouveautés de cette version": "What's new in this version",
     "Nouveautés": "What's new",
     "Version {}": "Version {1}",
@@ -606,33 +737,45 @@ window.WNP_I18N = {
     "Redémarrage...": "Restarting...",
     "La version {} ne démarrait pas : l'app est revenue à la {}": "Version {1} did not start: the app went back to {2}",
     "WiiM TV {}": "WiiM TV {1}",
-    "Depuis la barre, Haut choisit la ligne du temps : Gauche et Droite reculent ou avancent de 10 secondes, et Bas ouvre la file d'attente. Sur l'écran principal, Retour ouvre l'album ou la playlist en cours, et un autre Retour referme cette page. Pour quitter, appuie trois fois de suite sur Retour ou sur le bouton Home.": "From the bar, Up selects the timeline: Left and Right go back or forward 10 seconds, and Down opens the queue. On the playing screen, Back opens the album or playlist being played, and Back again closes that page. To leave, press Back three times in a row or the Home button.",
+    "Depuis la barre, Haut choisit la ligne du temps : Gauche et Droite reculent ou avancent de 10 secondes, et Bas ouvre la file d'attente. Sur l'écran principal, Retour ouvre l'album ou la playlist en cours, et un autre Retour referme cette page. Pour quitter, appuie trois fois de suite sur Retour ou sur le bouton Home.":
+      "From the bar, Up selects the timeline: Left and Right go back or forward 10 seconds, and Down opens the queue. On the playing screen, Back opens the album or playlist being played, and Back again closes that page. To leave, press Back three times in a row or the Home button.",
     "Serveur WiiM TV": "WiiM TV server",
     "aucun": "none",
     "Haut et Bas : défiler\nRetour : fermer": "Up and Down: scroll\nBack: close",
     "Conception, sources et questions": "Design, sources and questions",
-    "Qui a fait l'app, d'où viennent les textes, les paroles et le feu, et où écrire pour une question.": "Who made the app, where the texts, lyrics and fire come from, and where to write with a question.",
+    "Qui a fait l'app, d'où viennent les textes, les paroles et le feu, et où écrire pour une question.":
+      "Who made the app, where the texts, lyrics and fire come from, and where to write with a question.",
     "Une question, un problème ou une idée ? Écris à wiimapp@balgio.ca.": "A question, a problem or an idea? Write to wiimapp@balgio.ca.",
     "Conception": "Design",
-    "WiiM TV est conçue et entretenue par Mathieu Giosi, à Sainte-Sophie, au Québec.": "WiiM TV is designed and maintained by Mathieu Giosi, in Sainte-Sophie, Quebec.",
+    "WiiM TV est conçue et entretenue par Mathieu Giosi, à Sainte-Sophie, au Québec.":
+      "WiiM TV is designed and maintained by Mathieu Giosi, in Sainte-Sophie, Quebec.",
     "Questions et idées": "Questions and ideas",
-    "Écris à wiimapp@balgio.ca pour une question, un problème ou une idée. Chaque message est lu.": "Write to wiimapp@balgio.ca with a question, a problem or an idea. Every message is read.",
+    "Écris à wiimapp@balgio.ca pour une question, un problème ou une idée. Chaque message est lu.":
+      "Write to wiimapp@balgio.ca with a question, a problem or an idea. Every message is read.",
     "Serveur": "Server",
-    "Le serveur qui parle au WiiM est WiiM Now Playing de cvdlinden, sous licence GPL-3.0.": "The server that talks to the WiiM is WiiM Now Playing by cvdlinden, under the GPL-3.0 license.",
+    "Le serveur qui parle au WiiM est WiiM Now Playing de cvdlinden, sous licence GPL-3.0.":
+      "The server that talks to the WiiM is WiiM Now Playing by cvdlinden, under the GPL-3.0 license.",
     "Textes sur les artistes": "Artist texts",
     "Wikipédia, Wikidata": "Wikipedia, Wikidata",
-    "Les biographies et les fiches viennent de Wikipédia et de Wikidata, sous licence CC BY-SA.": "Biographies and notes come from Wikipedia and Wikidata, under CC BY-SA.",
+    "Les biographies et les fiches viennent de Wikipédia et de Wikidata, sous licence CC BY-SA.":
+      "Biographies and notes come from Wikipedia and Wikidata, under CC BY-SA.",
     "Crédits des albums": "Album credits",
-    "Les notes et les crédits des albums viennent de MusicBrainz, dont les données sont sous licence CC0.": "Album notes and credits come from MusicBrainz, whose data is under CC0.",
+    "Les notes et les crédits des albums viennent de MusicBrainz, dont les données sont sous licence CC0.":
+      "Album notes and credits come from MusicBrainz, whose data is under CC0.",
     "Les paroles synchronisées viennent de LRCLIB, une base libre et ouverte.": "Synced lyrics come from LRCLIB, a free and open database.",
     "Feu et crépitement": "Fire and crackle",
-    "La vidéo du feu et le son du crépitement viennent de Pexels, sous la licence Pexels.": "The fire video and the crackle sound come from Pexels, under the Pexels License.",
+    "La vidéo du feu et le son du crépitement viennent de Pexels, sous la licence Pexels.":
+      "The fire video and the crackle sound come from Pexels, under the Pexels License.",
     "Code": "Code",
-    "Le client socket.io et qrcode-generator de Kazuhiko Arase, tous deux sous licence MIT.": "The socket.io client and qrcode-generator by Kazuhiko Arase, both under the MIT License.",
-    "L'app a besoin du serveur WiiM TV, installé avec Docker sur un appareil de ton réseau qui reste allumé, comme un NAS ou un Raspberry Pi.\n\nUne fois par jour, l'app envoie un compte anonyme pour savoir combien de télés l'utilisent. Réglages > Système permet de le couper.": "The app needs the WiiM TV server, installed with Docker on a device of your network that stays on, such as a NAS or a Raspberry Pi.\n\nOnce a day, the app sends an anonymous count to know how many TVs use it. Settings > System lets you turn it off.",
-    "WiiM TV {}, pour les télés Samsung. Lecteur : {}{}. Serveur : {}, port 8098.": "WiiM TV {1}, for Samsung TVs. Player: {2}{3}. Server: {4}, port 8098.",
+    "Le client socket.io et qrcode-generator de Kazuhiko Arase, tous deux sous licence MIT.":
+      "The socket.io client and qrcode-generator by Kazuhiko Arase, both under the MIT License.",
+    "L'app a besoin du serveur WiiM TV, installé avec Docker sur un appareil de ton réseau qui reste allumé, comme un NAS ou un Raspberry Pi.\n\nUne fois par jour, l'app envoie un compte anonyme pour savoir combien de télés l'utilisent. Réglages > Système permet de le couper.":
+      "The app needs the WiiM TV server, installed with Docker on a device of your network that stays on, such as a NAS or a Raspberry Pi.\n\nOnce a day, the app sends an anonymous count to know how many TVs use it. Settings > System lets you turn it off.",
+    "WiiM TV {}, pour les télés Samsung. Lecteur : {}{}. Serveur : {}, port 8098.":
+      "WiiM TV {1}, for Samsung TVs. Player: {2}{3}. Server: {4}, port 8098.",
     "File d’attente": "Queue",
-    "Pas encore de serveur ? Vise ce code avec ton téléphone pour ouvrir le guide qui l'installe en quelques minutes.": "No server yet? Point your phone at this code to open the guide that installs it in a few minutes."
+    "Pas encore de serveur ? Vise ce code avec ton téléphone pour ouvrir le guide qui l'installe en quelques minutes.":
+      "No server yet? Point your phone at this code to open the guide that installs it in a few minutes."
   },
   "es": {},
   "it": {},

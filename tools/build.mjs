@@ -12,7 +12,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = join(ROOT, "app"), OUT = join(ROOT, "build", "app"), DIST = join(ROOT, "dist");
+const SRC = join(ROOT, "app"),
+  OUT = join(ROOT, "build", "app"),
+  DIST = join(ROOT, "dist");
 const STATIC = ["config.xml", "index.html", "i18n.js", "qrcode.js", "socket.io.min.js", "icon.png"];
 const WGT_FILES = ["config.xml", "index.html", "app.js", "i18n.js", "qrcode.js", "socket.io.min.js", "icon.png"];
 
@@ -24,9 +26,13 @@ const HEADER = `// WiiM TV, an app for Samsung TVs (Tizen) that shows and contro
 
 // app/src/*.js are parts of one closure: they share its variables, so they are joined, not imported
 export function joinApp(srcDir = join(SRC, "src")) {
-  const parts = readdirSync(srcDir).filter((f) => /^\d\d-[a-z0-9-]+\.js$/.test(f)).sort();
-  if (!parts.length) { throw new Error("no app/src/NN-name.js files"); }
-  return HEADER + "(function () {\n  \"use strict\";\n" + parts.map((f) => readFileSync(join(srcDir, f), "utf8")).join("") + "})();\n";
+  const parts = readdirSync(srcDir)
+    .filter((f) => /^\d\d-[a-z0-9-]+\.js$/.test(f))
+    .sort();
+  if (!parts.length) {
+    throw new Error("no app/src/NN-name.js files");
+  }
+  return HEADER + '(function () {\n  "use strict";\n' + parts.map((f) => readFileSync(join(srcDir, f), "utf8")).join("") + "})();\n";
 }
 
 // the page stored in the TV for an update: index.html without its loader, i18n.js and app.js inside it;
@@ -34,17 +40,26 @@ export function joinApp(srcDir = join(SRC, "src")) {
 export function makeBundle(dir, notes) {
   const read = (n) => readFileSync(join(dir, n), "utf8");
   let html = read("index.html");
-  const app = read("app.js"), i18n = read("i18n.js");
+  const app = read("app.js"),
+    i18n = read("i18n.js");
   const version = /var VERSION = "(\d+\.\d+\.\d+)";/.exec(app)[1];
   const loader = /var B = "(\d+\.\d+\.\d+)";/.exec(html);
-  if (!loader || loader[1] !== version) { throw new Error("index.html loader version differs from app.js VERSION"); }
+  if (!loader || loader[1] !== version) {
+    throw new Error("index.html loader version differs from app.js VERSION");
+  }
   const cut = html.replace(/<!--wtv-loader-->[\s\S]*?<!--\/wtv-loader-->\n?/, "");
-  if (cut === html) { throw new Error("loader markers not found"); }
+  if (cut === html) {
+    throw new Error("loader markers not found");
+  }
   html = cut;
   const inline = (code) => "<script>" + code.split("</script").join("<\\/script") + "</script>";
-  for (const [tag, code] of [['<script src="i18n.js"></script>', inline(i18n)],
-    ['<script src="app.js"></script>', '<script>window.WTV_STORED = "' + version + '";</script>\n  ' + inline(app)]]) {
-    if (html.split(tag).length !== 2) { throw new Error("missing " + tag); }
+  for (const [tag, code] of [
+    ['<script src="i18n.js"></script>', inline(i18n)],
+    ['<script src="app.js"></script>', '<script>window.WTV_STORED = "' + version + '";</script>\n  ' + inline(app)]
+  ]) {
+    if (html.split(tag).length !== 2) {
+      throw new Error("missing " + tag);
+    }
     html = html.split(tag).join(code);
   }
   const body = Buffer.from(JSON.stringify({ version, html, notes: { fr: notes.fr, en: notes.en } }), "utf8");
@@ -53,7 +68,9 @@ export function makeBundle(dir, notes) {
 
 export function readVersion() {
   const version = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
-  if (!/^\d+\.\d+\.\d+$/.test(version)) { throw new Error("package.json version must be MAJOR.MINOR.PATCH: " + version); }
+  if (!/^\d+\.\d+\.\d+$/.test(version)) {
+    throw new Error("package.json version must be MAJOR.MINOR.PATCH: " + version);
+  }
   return version;
 }
 
@@ -62,28 +79,41 @@ export function readNotes() {
 }
 
 function main() {
-  const version = readVersion(), notes = readNotes();
+  const version = readVersion(),
+    notes = readNotes();
   const mine = notes[version];
   if (!mine || !mine.fr || !mine.en) {
-    if (process.argv.includes("--release")) { throw new Error("app/notes.json has no fr and en notes for " + version); }
+    if (process.argv.includes("--release")) {
+      throw new Error("app/notes.json has no fr and en notes for " + version);
+    }
     console.warn("warning: app/notes.json has no notes for " + version + " yet");
   }
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
   const stamp = (text) => text.split("__VERSION__").join(version).split("/*__NOTES__*/ {}").join(JSON.stringify(notes));
   for (const f of STATIC) {
-    if (/\.(html|xml|js)$/.test(f)) { writeFileSync(join(OUT, f), stamp(readFileSync(join(SRC, f), "utf8"))); } else { copyFileSync(join(SRC, f), join(OUT, f)); }
+    if (/\.(html|xml|js)$/.test(f)) {
+      writeFileSync(join(OUT, f), stamp(readFileSync(join(SRC, f), "utf8")));
+    } else {
+      copyFileSync(join(SRC, f), join(OUT, f));
+    }
   }
   writeFileSync(join(OUT, "app.js"), stamp(joinApp()));
   for (const f of ["index.html", "config.xml", "app.js"]) {
-    if (/__VERSION__|__NOTES__/.test(readFileSync(join(OUT, f), "utf8"))) { throw new Error(f + " still has a placeholder"); }
+    if (/__VERSION__|__NOTES__/.test(readFileSync(join(OUT, f), "utf8"))) {
+      throw new Error(f + " still has a placeholder");
+    }
   }
   console.log("build/app: WiiM TV " + version);
-  if (process.argv.includes("--no-dist")) { return; }
+  if (process.argv.includes("--no-dist")) {
+    return;
+  }
 
   mkdirSync(DIST, { recursive: true });
   const wgt = join(DIST, "WiiM-TV-" + version + ".wgt");
-  if (existsSync(wgt)) { rmSync(wgt); }
+  if (existsSync(wgt)) {
+    rmSync(wgt);
+  }
   execFileSync("zip", ["-qX", wgt, ...WGT_FILES], { cwd: OUT });
   const b = makeBundle(OUT, { fr: mine ? mine.fr : "", en: mine ? mine.en : "" });
   writeFileSync(join(DIST, "app-bundle.json"), b.body);
@@ -91,4 +121,6 @@ function main() {
   console.log("dist: " + wgt.slice(ROOT.length + 1) + ", app-bundle.json " + b.body.length + " bytes " + b.sha256);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) { main(); }
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  main();
+}

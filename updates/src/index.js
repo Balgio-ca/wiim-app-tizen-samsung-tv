@@ -13,19 +13,35 @@ function json(body, status = 200) {
 
 // latest release: LATEST (JSON in a var, for tests) or the GitHub release, kept one hour at the edge
 async function latest(env, ctx) {
-  if (env.LATEST) { return JSON.parse(env.LATEST); }
-  const cache = caches.default, key = new Request("https://cache.local/latest/" + env.REPO);
+  if (env.LATEST) {
+    return JSON.parse(env.LATEST);
+  }
+  const cache = caches.default,
+    key = new Request("https://cache.local/latest/" + env.REPO);
   const hit = await cache.match(key);
-  if (hit) { return hit.json(); }
-  const r = await fetch("https://api.github.com/repos/" + env.REPO + "/releases/latest", { headers: { "User-Agent": "wiim-tv-updates", "Accept": "application/vnd.github+json" } });
-  if (!r.ok) { return null; }
-  const rel = await r.json(), assets = {};
-  (rel.assets || []).forEach(a => { assets[a.name] = a.browser_download_url; });
+  if (hit) {
+    return hit.json();
+  }
+  const r = await fetch("https://api.github.com/repos/" + env.REPO + "/releases/latest", {
+    headers: { "User-Agent": "wiim-tv-updates", "Accept": "application/vnd.github+json" }
+  });
+  if (!r.ok) {
+    return null;
+  }
+  const rel = await r.json(),
+    assets = {};
+  (rel.assets || []).forEach((a) => {
+    assets[a.name] = a.browser_download_url;
+  });
   const version = String(rel.tag_name || "").replace(/^v/, "");
-  if (!VER.test(version) || !assets["app-bundle.json"] || !assets["app-bundle.sha256"]) { return null; }
+  if (!VER.test(version) || !assets["app-bundle.json"] || !assets["app-bundle.sha256"]) {
+    return null;
+  }
   const sum = await fetch(assets["app-bundle.sha256"], { headers: { "User-Agent": "wiim-tv-updates" } });
   const sha256 = sum.ok ? (await sum.text()).trim().split(/\s+/)[0].toLowerCase() : "";
-  if (!/^[0-9a-f]{64}$/.test(sha256)) { return null; }
+  if (!/^[0-9a-f]{64}$/.test(sha256)) {
+    return null;
+  }
   const out = { version, sha256, url: assets["app-bundle.json"] };
   ctx.waitUntil(cache.put(key, new Response(JSON.stringify(out), { headers: { "Cache-Control": "max-age=3600" } })));
   return out;
@@ -34,44 +50,76 @@ async function latest(env, ctx) {
 async function check(url, env, ctx) {
   const id = (url.searchParams.get("id") || "").toLowerCase();
   const v = url.searchParams.get("v") || "";
-  const lang = (url.searchParams.get("lang") || "").toLowerCase().slice(0, 5).replace(/[^a-z-]/g, "");
+  const lang = (url.searchParams.get("lang") || "")
+    .toLowerCase()
+    .slice(0, 5)
+    .replace(/[^a-z-]/g, "");
   if (ID.test(id) && VER.test(v)) {
-    ctx.waitUntil(env.DB.prepare("INSERT INTO pings (day, id, version, lang) VALUES (date('now'), ?1, ?2, ?3) ON CONFLICT (day, id) DO UPDATE SET version = excluded.version, lang = excluded.lang")
-      .bind(id, v, lang).run());
+    ctx.waitUntil(
+      env.DB.prepare(
+        "INSERT INTO pings (day, id, version, lang) VALUES (date('now'), ?1, ?2, ?3) ON CONFLICT (day, id) DO UPDATE SET version = excluded.version, lang = excluded.lang"
+      )
+        .bind(id, v, lang)
+        .run()
+    );
   }
   const l = await latest(env, ctx);
-  if (!l) { return json({ latest: null }); }
+  if (!l) {
+    return json({ latest: null });
+  }
   return json({ latest: l.version, sha256: l.sha256, bundle: url.origin + "/v1/bundle?v=" + l.version });
 }
 
 async function bundle(url, env, ctx) {
   const l = await latest(env, ctx);
-  if (!l || url.searchParams.get("v") !== l.version) { return json({ error: "unknown version" }, 404); }
+  if (!l || url.searchParams.get("v") !== l.version) {
+    return json({ error: "unknown version" }, 404);
+  }
   const r = await fetch(l.url, { headers: { "User-Agent": "wiim-tv-updates" }, cf: { cacheTtl: 86400, cacheEverything: true } });
-  if (!r.ok) { return json({ error: "release asset unavailable" }, 502); }
+  if (!r.ok) {
+    return json({ error: "release asset unavailable" }, 502);
+  }
   return new Response(r.body, { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" } });
 }
 
 function allowed(req, env) {
   const h = req.headers.get("Authorization") || "";
-  if (!env.STATS_PASSWORD || !h.startsWith("Basic ")) { return false; }
+  if (!env.STATS_PASSWORD || !h.startsWith("Basic ")) {
+    return false;
+  }
   let pass = "";
-  try { pass = atob(h.slice(6)).split(":").slice(1).join(":"); } catch (e) { return false; }
+  try {
+    pass = atob(h.slice(6)).split(":").slice(1).join(":");
+  } catch (e) {
+    return false;
+  }
   // constant-time comparison
-  const a = new TextEncoder().encode(pass), b = new TextEncoder().encode(env.STATS_PASSWORD);
-  if (a.length !== b.length) { return false; }
+  const a = new TextEncoder().encode(pass),
+    b = new TextEncoder().encode(env.STATS_PASSWORD);
+  if (a.length !== b.length) {
+    return false;
+  }
   let d = 0;
-  for (let i = 0; i < a.length; i++) { d |= a[i] ^ b[i]; }
+  for (let i = 0; i < a.length; i++) {
+    d |= a[i] ^ b[i];
+  }
   return d === 0;
 }
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 async function stats(req, env) {
   if (!allowed(req, env)) {
-    return new Response("Password required", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="WiiM TV stats"', "Cache-Control": "no-store" } });
+    return new Response("Password required", {
+      status: 401,
+      headers: { "WWW-Authenticate": 'Basic realm="WiiM TV stats"', "Cache-Control": "no-store" }
+    });
   }
-  const q = (sql, ...b) => env.DB.prepare(sql).bind(...b).all().then(r => r.results);
+  const q = (sql, ...b) =>
+    env.DB.prepare(sql)
+      .bind(...b)
+      .all()
+      .then((r) => r.results);
   const one = async (sql) => ((await q(sql))[0] || {}).n || 0;
   const [today, week, month, ever, days, versions, langs] = await Promise.all([
     one("SELECT COUNT(*) n FROM pings WHERE day = date('now')"),
@@ -82,14 +130,23 @@ async function stats(req, env) {
     q("SELECT version, COUNT(DISTINCT id) n FROM pings WHERE day > date('now', '-7 days') GROUP BY version ORDER BY n DESC"),
     q("SELECT lang, COUNT(DISTINCT id) n FROM pings WHERE day > date('now', '-7 days') GROUP BY lang ORDER BY n DESC")
   ]);
-  const max = Math.max(1, ...days.map(d => d.n)), W = 900, H = 220, bw = W / 60;
-  const start = Date.now() - 59 * 86400000, byDay = Object.fromEntries(days.map(d => [d.day, d.n]));
+  const max = Math.max(1, ...days.map((d) => d.n)),
+    W = 900,
+    H = 220,
+    bw = W / 60;
+  const start = Date.now() - 59 * 86400000,
+    byDay = Object.fromEntries(days.map((d) => [d.day, d.n]));
   let bars = "";
   for (let i = 0; i < 60; i++) {
-    const day = new Date(start + i * 86400000).toISOString().slice(0, 10), n = byDay[day] || 0, h = Math.round(n / max * (H - 20));
+    const day = new Date(start + i * 86400000).toISOString().slice(0, 10),
+      n = byDay[day] || 0,
+      h = Math.round((n / max) * (H - 20));
     bars += `<rect x="${(i * bw + 1).toFixed(1)}" y="${H - h}" width="${(bw - 2).toFixed(1)}" height="${h}" rx="2"><title>${day} : ${n}</title></rect>`;
   }
-  const table = (rows, k) => rows.length ? rows.map(r => `<tr><td>${esc(r[k] || "?")}</td><td>${r.n}</td></tr>`).join("") : `<tr><td colspan="2">Aucune donnée</td></tr>`;
+  const table = (rows, k) =>
+    rows.length
+      ? rows.map((r) => `<tr><td>${esc(r[k] || "?")}</td><td>${r.n}</td></tr>`).join("")
+      : `<tr><td colspan="2">Aucune donnée</td></tr>`;
   const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>WiiM TV : utilisation</title><style>
 body{margin:0;padding:40px;background:#0f1113;color:#eee;font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}h1{font-size:28px;margin:0 0 6px}p.sub{color:#999;margin:0 0 30px}
@@ -101,18 +158,30 @@ table{border-collapse:collapse;min-width:280px}td{padding:6px 14px 6px 0;border-
 <h2>Télés actives par jour, 60 derniers jours</h2><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${bars}</svg>
 <div class="cols"><div><h2>Versions, 7 derniers jours</h2><table>${table(versions, "version")}</table></div><div><h2>Langues, 7 derniers jours</h2><table>${table(langs, "lang")}</table></div></div>
 </body></html>`;
-  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  return new Response(html, {
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" }
+  });
 }
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (req.method === "OPTIONS") { return new Response(null, { headers: { ...CORS, "Access-Control-Allow-Methods": "GET" } }); }
-    if (req.method !== "GET") { return json({ error: "method" }, 405); }
+    if (req.method === "OPTIONS") {
+      return new Response(null, { headers: { ...CORS, "Access-Control-Allow-Methods": "GET" } });
+    }
+    if (req.method !== "GET") {
+      return json({ error: "method" }, 405);
+    }
     try {
-      if (url.pathname === "/v1/check") { return await check(url, env, ctx); }
-      if (url.pathname === "/v1/bundle") { return await bundle(url, env, ctx); }
-      if (url.pathname === "/stats") { return await stats(req, env); }
+      if (url.pathname === "/v1/check") {
+        return await check(url, env, ctx);
+      }
+      if (url.pathname === "/v1/bundle") {
+        return await bundle(url, env, ctx);
+      }
+      if (url.pathname === "/stats") {
+        return await stats(req, env);
+      }
     } catch (e) {
       return json({ error: "server" }, 500);
     }
