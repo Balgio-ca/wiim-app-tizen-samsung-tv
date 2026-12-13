@@ -77,6 +77,7 @@ function go(to) {
   if (to !== "list") {
     list = null;
   }
+  syncKbd();
   drawFocus();
   // over a page, only the blurred colours of the cover stay behind it
   $("stage").classList.toggle("paged", zone === "list" || zone === "library" || zone === "fiche");

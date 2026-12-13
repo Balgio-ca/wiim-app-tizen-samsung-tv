@@ -25,6 +25,7 @@ def load(name):
 
 wiimtv = load("wiimtv")
 fire = load("fire")
+services = load("services")
 
 AVT = "urn:schemas-upnp-org:service:AVTransport:1"
 DIDL = ('<DIDL-Lite xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/">'
@@ -134,6 +135,47 @@ class Parsing(unittest.TestCase):
 
     def test_no_item_gives_none(self):
         self.assertIsNone(wiimtv.didl_item("<DIDL-Lite></DIDL-Lite>"))
+
+
+class Services(unittest.TestCase):
+    def test_qobuz_creds_from_the_wiim_result(self):
+        c = services.creds_from_result("Qobuz", {"clientId": 579939560, "accessToken": "tok", "appSecret": "s"})
+        self.assertEqual(c, {"app_id": "579939560", "token": "tok"})
+
+    def test_tidal_creds_need_the_user_id(self):
+        c = services.creds_from_result("Tidal", {"access_token": "t", "user": {"userId": 42, "countryCode": "CA"}})
+        self.assertEqual(c, {"token": "t", "user_id": "42", "country": "CA"})
+        self.assertEqual(services.creds_from_result("Tidal", {"access_token": "t", "user": {}}), {})
+
+    def test_missing_keys_give_nothing(self):
+        self.assertEqual(services.creds_from_result("Qobuz", {"clientId": "x"}), {})
+        self.assertEqual(services.creds_from_result("Qobuz", None), {})
+
+    def test_search_url_needs_only_the_app_id(self):
+        url = services.qobuz_search_url({"app_id": "123", "token": "secret"}, "miles davis")
+        self.assertIn("catalog/search", url)
+        self.assertIn("query=miles+davis", url)
+        self.assertIn("app_id=123", url)
+        self.assertNotIn("secret", url)  # the user token is never sent for a search
+        self.assertNotIn("user_auth_token", url)
+
+    def test_normalizes_qobuz_albums(self):
+        data = {"albums": {"items": [
+            {"id": "aaa", "title": "Kind of Blue", "artist": {"name": "Miles Davis"},
+             "image": {"large": "http://x/l.jpg", "small": "http://x/s.jpg"}},
+            {"title": "no id, dropped"},
+            {"id": "bbb", "title": "Blue Train", "performer": {"name": "Coltrane"}, "image": {"small": "http://x/s2.jpg"}},
+        ]}}
+        out = services.qobuz_albums(data)
+        self.assertEqual(len(out), 2)
+        self.assertEqual(out[0], {"name": "Kind of Blue", "albumId": "aaa", "artist": "Miles Davis",
+                                  "pic": "http://x/l.jpg", "source": "Qobuz"})
+        self.assertEqual(out[1]["artist"], "Coltrane")
+        self.assertEqual(out[1]["pic"], "http://x/s2.jpg")
+
+    def test_bad_payload_gives_empty(self):
+        self.assertEqual(services.qobuz_albums({}), [])
+        self.assertEqual(services.qobuz_albums("nope"), [])
 
 
 class WithFakeWiim(unittest.TestCase):

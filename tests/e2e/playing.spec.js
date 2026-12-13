@@ -191,3 +191,55 @@ test("history starts a song again from the WiiM's memory, or from the TIDAL albu
   expect(unknown.osd).toContain("WiiM Home");
   expect(errors).toEqual([]);
 });
+
+test("searching a service lists albums and plays one with the service's own link", async ({ page }) => {
+  await page.route(/\/svc\/Qobuz\/search\?q=/, (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        items: [
+          { name: "Discovery", albumId: "d1", artist: "Daft Punk", pic: "http://x/d.jpg", source: "Qobuz" },
+          { name: "Homework", albumId: "h1", artist: "Daft Punk", pic: "http://x/h.jpg", source: "Qobuz" }
+        ]
+      })
+    })
+  );
+  await page.addInitScript(() => {
+    let io;
+    Object.defineProperty(window, "io", {
+      configurable: true,
+      get: () => io,
+      set(v) {
+        io = v;
+        Object.defineProperty(v.Socket.prototype, "connected", { configurable: true, get: () => true, set() {} });
+      }
+    });
+  });
+  const errors = await openApp(page);
+  await page.evaluate(() => window.__test.caps(["Qobuz"]));
+  await page.evaluate(() => window.__test.search("daft punk"));
+  await expect.poll(() => page.evaluate(() => document.getElementById("rows").textContent)).toContain("Discovery");
+  const sent = await page.evaluate(async () => {
+    const t = window.__test,
+      n = t.sent.length;
+    t.play(10, 200); // a WiiM that answers
+    t.key(40); // down from the search box to the first album
+    t.key(13); // OK: play it
+    await new Promise((r) => setTimeout(r, 150));
+    return t.sent.slice(n).join("\n");
+  });
+  expect(sent).toContain("CreateQueue");
+  expect(sent).toContain("https://www.qobuz.com/api.json/0.2/album/get?album_id=d1");
+  expect(errors).toEqual([]);
+});
+
+test("a magnifier appears in the library only for a service the WiiM is signed in to", async ({ page }) => {
+  const errors = await openApp(page);
+  await page.evaluate(() => window.__test.caps(["Qobuz"]));
+  await expect(page.locator("#shelves .card.loupe")).toHaveCount(1);
+  await expect(page.locator("#shelves")).toContainText("Rechercher");
+  await page.evaluate(() => window.__test.caps([]));
+  await expect(page.locator("#shelves .card.loupe")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

@@ -59,6 +59,8 @@
   #wait { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #0c0e11; text-align: center; }
   #waitText { position: absolute; left: 0; top: 480px; width: 1920px; font-size: 46px; line-height: 64px; }
   #diag { position: absolute; left: 0; top: 1000px; width: 1920px; font-size: 24px; color: rgba(255, 255, 255, .4); }
+  /* the search field is off-screen: the TV shows its own keyboard and typed-text bar, so the page keeps no field of its own */
+  #kbd { position: absolute; left: -9999px; top: 0; width: 600px; height: 60px; opacity: 0; }
   #osd { position: absolute; left: 610px; top: 690px; width: 700px; padding: 32px 44px; box-sizing: border-box; border-radius: 20px; background: rgba(10, 11, 13, .94); text-align: center; opacity: 0; transition: opacity .2s; }
   #osd.on { opacity: 1; }
   #osdText { font-size: 46px; line-height: 60px; }
@@ -104,6 +106,8 @@
   .card span { position: absolute; left: 14px; top: 192px; width: 232px; max-height: 96px; overflow: hidden; text-align: center; font-size: 27px; line-height: 32px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
     .card.focus { background: #fff; color: #0c0e11; }
   .card.focus b { background: rgba(0, 0, 0, .12); }
+  .card.loupe b { font-size: 0; background: rgba(255, 255, 255, .12) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'><circle cx='10' cy='10' r='6'/><line x1='14.6' y1='14.6' x2='21' y2='21'/></svg>") center / 86px no-repeat; }
+  .card.loupe.focus b { background-color: rgba(0, 0, 0, .12); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c0e11' stroke-width='2' stroke-linecap='round'><circle cx='10' cy='10' r='6'/><line x1='14.6' y1='14.6' x2='21' y2='21'/></svg>"); }
   #lyrics { display: none; position: absolute; left: 560px; top: 40px; width: 1300px; height: 820px; overflow: hidden; }
   .lyr #lyrics { display: flex; flex-direction: column; justify-content: center; }
   .lyr #art { left: 60px; top: 80px; width: 440px; height: 440px; }
@@ -473,6 +477,7 @@ Retour : fermer</div><div id="ficheText"><div id="ficheBody"></div></div></div>
     <div id="setup" class="page"><div id="suLeft"><div id="suBrand">WIIM TV</div><div id="suTitle"></div><div id="suText"></div><div id="suQr"><img alt=""><div id="suQrText"></div></div></div><div id="suRight"></div></div>
     <div id="tuto"><div id="tutoCard"><div id="tutoStep"></div><div id="tutoTitle"></div><div id="tutoText"></div><div id="tutoDots"></div><div id="tutoHint"></div></div></div>
     <div id="wait"><div id="waitText" data-i18n>Connexion au serveur...</div><div id="diag"></div></div>
+    <input id="kbd" type="search" inputmode="search" enterkeyhint="search" placeholder="Rechercher..." aria-label="Rechercher" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
     <div id="osd"><div id="osdText"></div><div id="bar" class="gone"><i id="fill"></i></div></div>
   </div>
   <script src="$WEBAPIS/webapis/webapis.js"></script>

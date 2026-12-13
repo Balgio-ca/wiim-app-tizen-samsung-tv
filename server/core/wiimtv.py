@@ -17,6 +17,7 @@ import re
 import socket
 import ssl
 import struct
+import sys
 import threading
 import time
 import urllib.error
@@ -24,6 +25,9 @@ import urllib.parse
 import urllib.request
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import services  # noqa: E402  (sibling module; works when run normally and when loaded by the tests)
 
 VERSION = "1.0.0"
 PORT = int(os.environ.get("PORT", "8098"))
@@ -369,6 +373,55 @@ def device_api(cmd, loc=None):
         return json.loads(text)
     except ValueError:
         return text
+
+
+# ---- a service's own library and search (keys stay on this machine; see services.py) ----
+
+def wiim_account(d, source):
+    """The account keys the WiiM holds for a service. Read fresh each time; never stored or logged."""
+    args = {"AccountSource": source, "Version": "2"} if source == "Tidal" else {"AccountSource": source, "RefreshToken": ""}
+    try:
+        res = soap(d, "PlayQueue", "GetUserInfo", args)
+    except Exception:
+        return {}
+    result = services.parse_result_text(res.get("Result", "")) if isinstance(res, dict) else None
+    return services.creds_from_result(source, result)
+
+
+def service_fetch(source, kind, query=""):
+    spec = services.SERVICES.get(source)
+    d = selected()
+    if not spec or not d:
+        return {"items": [], "error": "unavailable"}
+    if kind != "search" or "search_url" not in spec:
+        return {"items": [], "error": "unsupported"}
+    if not query.strip():
+        return {"items": []}
+    creds = wiim_account(d, source)
+    if not creds:
+        return {"items": [], "error": "signin"}
+    try:
+        data = json.loads(http_get(spec["search_url"](creds, query), timeout=8))
+    except Exception:
+        return {"items": [], "error": "fetch"}
+    return {"items": spec["parse"](data)}
+
+
+_caps_cache = {"at": 0.0, "value": None}
+
+
+def service_caps():
+    """Which services this WiiM is signed in to and we can search. Cached briefly (one SOAP call each)."""
+    if _caps_cache["value"] is not None and time.time() - _caps_cache["at"] < 30:
+        return _caps_cache["value"]
+    d = selected()
+    out = {"search": []}
+    if d:
+        for source, spec in services.SERVICES.items():
+            if "search_url" in spec and wiim_account(d, source):
+                out["search"].append(source)
+    _caps_cache.update(at=time.time(), value=out)
+    return out
 
 
 # ---- lyrics (lrclib.net, only when switched on) ----
@@ -834,6 +887,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.art((q.get("url") or [""])[0])
         if url.path == "/status.json":
             return self.reply(200, "application/json", json.dumps(status()).encode())
+        if url.path == "/services.json":
+            return self.reply(200, "application/json", json.dumps(service_caps()).encode(),
+                              {"Access-Control-Allow-Origin": "*"})
+        if url.path.startswith("/service/"):
+            parts = url.path.strip("/").split("/")
+            source = {"qobuz": "Qobuz", "tidal": "Tidal"}.get(parts[1].lower()) if len(parts) == 3 else None
+            kind = parts[2] if len(parts) == 3 else ""
+            if source and kind == "search":
+                query = (q.get("q") or [""])[0][:200]
+                body = json.dumps(service_fetch(source, kind, query)).encode()
+                return self.reply(200, "application/json", body, {"Access-Control-Allow-Origin": "*"})
+            return self.reply(404, "text/plain", b"not found")
         if url.path == "/":
             lang = "fr" if self.headers.get("Accept-Language", "").lower().startswith("fr") else "en"
             lang = (q.get("lang") or [lang])[0] if (q.get("lang") or [""])[0] in T else lang

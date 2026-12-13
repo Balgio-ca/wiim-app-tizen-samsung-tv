@@ -920,6 +920,15 @@ function pageSystem() {
               }
             },
             {
+              title: "Cles des services (debug)",
+              val: "OK",
+              help: "Temporaire : montre le NOM des champs que le WiiM donne pour chaque service, jamais leur valeur. Sert a batir la recherche. A retirer avant la publication.",
+              run: function () {
+                probeServiceKeys();
+                go("none");
+              }
+            },
+            {
               title: "À propos",
               val: VERSION,
               help:

@@ -77,7 +77,34 @@ function small(url) {
   return String(url || "").replace(/_600\.jpg$/, "_230.jpg");
 }
 
-// an album or a playlist the WiiM can open again by itself
+// What an entry is, from its link. A radio station matches nothing and is left out of these shelves.
+function listKind(url) {
+  if (/\/album\/get|\/albums\//.test(url)) {
+    return "Album";
+  }
+  if (/\/favorite\/getUserFavorites|\/favorites\/|\/library\/tracks/.test(url)) {
+    return "Titres favoris";
+  }
+  if (/\/playlist|\/playlists\/|\/mixes\//.test(url)) {
+    return "Playlist";
+  }
+  return "";
+}
+
+// the WiiM's own description of a list, kept word for word so any service replays as it was stored
+function innerXml(el) {
+  if (!el) {
+    return "";
+  }
+  var s = new XMLSerializer(),
+    out = "";
+  for (var c = el.firstChild; c; c = c.nextSibling) {
+    out += c.nodeType === 1 ? s.serializeToString(c) : "";
+  }
+  return out.replace(/ xmlns="[^"]*"/g, "");
+}
+
+// an album, a playlist or the favorites of any music service, which the WiiM can open again by itself
 function readLists(doc) {
   return kids(doc && doc.getElementsByTagName("PlayListInfo")[0], /^List\d+$/)
     .map(function (n) {
@@ -89,15 +116,12 @@ function readLists(doc) {
         pic: tag(n, "PicUrl"),
         quality: tag(n, "Quality"),
         time: Number(tag(n, "TimeStamp")) || 0,
-        kind: /\/album\/get|\/albums\//.test(url)
-          ? "Album"
-          : /\/favorite\/getUserFavorites|\/favorites\//.test(url)
-            ? "Titres favoris"
-            : "Playlist"
+        kind: listKind(url),
+        info: innerXml(n.getElementsByTagName("ListInfo")[0])
       };
     })
     .filter(function (l) {
-      return l.name && (l.source === "Qobuz" || l.source === "Tidal") && /^https:\/\//.test(l.url) && !/\/artist\/page/.test(l.url);
+      return l.name && l.kind && /^https:\/\//.test(l.url) && !/\/artist\/page/.test(l.url);
     });
 }
 
@@ -329,6 +353,7 @@ function loadLibrary() {
   if (!wiim || loading || Date.now() - loadedAt < 3000) {
     return;
   }
+  loadServiceCaps();
   loading = true;
   var todo = 4,
     step = function () {
@@ -378,18 +403,18 @@ function loadLibrary() {
 
 // same description as the queues the WiiM writes itself, without tracks: it fetches them
 function openList(l, want) {
-  openQueue(
-    l.name,
+  var rebuilt =
     "<QueueVersion>2.0</QueueVersion><SourceName>" +
-      esc(l.source) +
-      "</SourceName>" +
-      (l.pic ? "<PicUrl>" + esc(l.pic) + "</PicUrl>" : "") +
-      (l.quality && l.quality !== "0" ? "<requestQuality>" + esc(l.quality) + "</requestQuality>" : "") +
-      "<SearchUrl>" +
-      esc(l.url) +
-      "</SearchUrl><LastPlayIndex>1</LastPlayIndex>",
-    want
-  );
+    esc(l.source) +
+    "</SourceName>" +
+    (l.pic ? "<PicUrl>" + esc(l.pic) + "</PicUrl>" : "") +
+    (l.quality && l.quality !== "0" ? "<requestQuality>" + esc(l.quality) + "</requestQuality>" : "") +
+    "<SearchUrl>" +
+    esc(l.url) +
+    "</SearchUrl><LastPlayIndex>1</LastPlayIndex>";
+  // Qobuz and Tidal use the rebuilt form (long proven); every other service replays the WiiM's own stored one
+  var info = l.source === "Qobuz" || l.source === "Tidal" || !l.info ? rebuilt : l.info;
+  openQueue(l.name, info, want);
 }
 // info: the inside of ListInfo, already escaped. want: a song of the list to start on (from the history)
 function openQueue(name, info, want) {

@@ -24,6 +24,10 @@ document.addEventListener("keydown", function (e) {
     }
     return;
   }
+  // the on-screen keyboard is open: every key is for it, not for the app
+  if (searchTyping()) {
+    return;
+  }
   if (e.keyCode === KEY.OK && !socket.connected && !$("wait").classList.contains("gone") && !dryRun) {
     e.preventDefault();
     if (!rep) {
@@ -477,6 +481,19 @@ window.__test = {
     if (testHooks) {
       memory.at = 0;
       replay(p);
+    }
+  },
+  search: function (query) {
+    if (testHooks) {
+      openSearch();
+      searchQuery = query;
+      runSearch();
+    }
+  },
+  caps: function (names) {
+    if (testHooks) {
+      serviceSearch = names;
+      buildShelves();
     }
   },
   open: function (n) {

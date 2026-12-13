@@ -123,6 +123,25 @@ function buildShelves() {
       })
     });
   }
+  var toSearch = searchableSources();
+  if (toSearch.length) {
+    out.unshift({
+      id: "find",
+      title: "Rechercher",
+      items: [
+        {
+          title: "Rechercher",
+          sub: toSearch
+            .map(function (s) {
+              return SERVICE_NAMES[s] || s;
+            })
+            .join(", "),
+          loupe: true,
+          run: openSearch
+        }
+      ]
+    });
+  }
   var print = JSON.stringify(
     out.map(function (x) {
       return [
@@ -198,7 +217,7 @@ function drawShelves() {
       strip = make("div", "strip");
     box.appendChild(make("h2", "", tr(sh.title)));
     var cards = sh.items.map(function (it, i) {
-      var el = make("div", "card"),
+      var el = make("div", "card" + (it.loupe ? " loupe" : "")),
         label = make("span", "", it.title + (it.sub ? "\n" + it.sub : ""));
       label.style.whiteSpace = "pre-line";
       el.appendChild(make("b", "", it.mark || i + 1));
