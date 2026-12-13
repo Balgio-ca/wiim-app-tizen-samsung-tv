@@ -243,7 +243,22 @@ function openList(l) {
     "<SearchUrl>" +
     esc(l.url) +
     "</SearchUrl><LastPlayIndex>1</LastPlayIndex></ListInfo></PlayList>";
-  if (start("CreateQueue", { QueueContext: ctx }, l.name)) {
+  // the WiiM shuffles a queue only when shuffle is switched on: a list opened with shuffle already on would play in order
+  var reshuffle = function () {
+    if (!shuffled()) {
+      return;
+    }
+    // off then on, as the remote does: the same mode sent again may be ignored
+    var rp = repeating(),
+      plain = rp === "all" ? 0 : rp === "one" ? 1 : 4;
+    setTimeout(function () {
+      send("device-api", "setPlayerCmd:loopmode:" + plain);
+      setTimeout(function () {
+        send("device-api", "setPlayerCmd:loopmode:" + loop);
+      }, 600);
+    }, 1500);
+  };
+  if (start("CreateQueue", { QueueContext: ctx }, l.name, reshuffle)) {
     opening = l.name;
     openingAt = Date.now();
     lists.queue = [];
@@ -251,7 +266,7 @@ function openList(l) {
   }
 }
 
-function start(name, args, label) {
+function start(name, args, label, done) {
   if (!ready()) {
     return false;
   }
@@ -259,12 +274,17 @@ function start(name, args, label) {
   osd("Chargement : " + label);
   if (dryRun) {
     sent.push(args.QueueContext || "");
+    if (done) {
+      done();
+    }
     return true;
   }
   soap(name, args, function (doc) {
     if (!doc) {
       opening = "";
       osd("Le WiiM a refusé : " + label);
+    } else if (done) {
+      done();
     }
     loadedAt = 0;
     setTimeout(loadLibrary, 1500);

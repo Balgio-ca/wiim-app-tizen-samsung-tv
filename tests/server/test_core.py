@@ -330,6 +330,11 @@ class Fire(unittest.TestCase):
             with self.get("fire.mp4", Range=rng) as r:
                 self.assertEqual((r.status, r.read()), (206, part))
 
+    def test_old_name_gives_the_same_video(self):
+        # the TV app asks for fire-a.mp4 first; a failed first try left the TV's player stuck
+        with self.get("fire-a.mp4") as r:
+            self.assertEqual((r.status, r.read()), (200, self.body))
+
     def test_range_past_the_end(self):
         with self.assertRaises(urllib.error.HTTPError) as e:
             self.get("fire.mp4", Range="bytes=9000-")

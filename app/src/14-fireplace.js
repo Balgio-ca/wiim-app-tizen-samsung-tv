@@ -91,12 +91,28 @@ function fireSrc(name) {
     /* plays when ready */
   }
 }
+// after an error the TV's video player stays stuck, even with a new src: the next file gets a fresh player
+function fireFresh() {
+  var old = $("fireVid"),
+    v = old.cloneNode(false);
+  v.removeAttribute("src");
+  old.removeAttribute("src");
+  try {
+    old.load();
+  } catch (e) {
+    /* already empty */
+  }
+  old.parentNode.replaceChild(v, old);
+  v.addEventListener("error", fireError);
+  fireSound();
+}
 function fireFallback(why) {
   var v = $("fireVid"),
     cur = (v.getAttribute("src") || "").split("/").pop(),
     next = FIRE_FILES[FIRE_FILES.indexOf(cur) + 1];
   fireDiag(why + (next ? " · essai de " + next : " · " + FIRE_BASE + " injoignable ?"));
   if (next && fireOn) {
+    fireFresh();
     fireSrc(next);
     clearTimeout(fireWatch);
     fireWatch = setTimeout(fireCheck, 12000);
@@ -113,10 +129,11 @@ function fireCheck() {
     fireDiag("");
   }
 }
-$("fireVid").addEventListener("error", function () {
+function fireError() {
   var e = $("fireVid").error;
   fireFallback("Erreur vidéo " + (e ? e.code : "?"));
-});
+}
+$("fireVid").addEventListener("error", fireError);
 // a line too long for the card slides slowly to its end, pauses, then comes back
 function glide(id, text) {
   var el = $(id);

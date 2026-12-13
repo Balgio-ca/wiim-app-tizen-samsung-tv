@@ -250,8 +250,10 @@
   #art { border-radius: 10px; box-shadow: 0 40px 90px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .06); }
   #source { font-size: 22px; line-height: 28px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255, 200, 140, .9); margin-bottom: 24px; }
   #title { font-size: 72px; line-height: 82px; font-weight: 600; letter-spacing: -1px; }
-  #artist { font-size: 44px; line-height: 56px; margin-top: 22px; color: rgba(255, 255, 255, .94); }
-  #album { font-size: 32px; line-height: 44px; margin-top: 8px; color: rgba(255, 255, 255, .62); }
+  #artist { font-size: 44px; line-height: 56px; margin-top: 22px; color: rgba(255, 255, 255, .94); max-height: 112px; }
+  #album { font-size: 32px; line-height: 44px; margin-top: 8px; color: rgba(255, 255, 255, .62); max-height: 88px; }
+  /* each line keeps its full height: a long title drops the up-next rows instead of squeezing the lines */
+  #info > * { flex-shrink: 0; }
   #quality { position: relative; margin-top: 40px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 24px; line-height: 30px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255, 255, 255, .72); font-variant-numeric: tabular-nums; white-space: pre; }
   #quality:empty { display: none; }
   #quality[data-hires="1"]::before { content: "Hi-Res"; margin-right: 22px; padding-right: 22px; border-right: 1px solid rgba(255, 255, 255, .2); color: #FFB45D; font-weight: 600; letter-spacing: 3px; }

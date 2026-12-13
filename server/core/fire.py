@@ -42,6 +42,9 @@ class Handler(BaseHTTPRequestHandler):
         if not re.fullmatch(r"[\w.-]+", name) or name.startswith(".") or ext not in KINDS:
             return self.simple(404, b"not found")
         path = os.path.join(MEDIA, name)
+        if name == "fire-a.mp4" and not os.path.isfile(path):
+            # the TV app asks for fire-a.mp4 first (the old setup's name): same video as fire.mp4
+            path = os.path.join(MEDIA, "fire.mp4")
         if not os.path.isfile(path):
             return self.simple(404, b"not found")
         size = os.path.getsize(path)
