@@ -160,14 +160,17 @@ var shelvesPrint = "";
 function canOpenAlbum(t) {
   return t && t.source === "Qobuz" && /^\w+$/.test(t.albumId);
 }
-function openAlbum(t) {
-  openList({
-    name: t.album,
-    source: "Qobuz",
-    pic: t.pic,
-    quality: "27",
-    url: "https://www.qobuz.com/api.json/0.2/album/get?album_id=" + t.albumId + "&offset=0&limit=50"
-  });
+function openAlbum(t, want) {
+  openList(
+    {
+      name: t.album,
+      source: "Qobuz",
+      pic: t.pic,
+      quality: "27",
+      url: "https://www.qobuz.com/api.json/0.2/album/get?album_id=" + t.albumId + "&offset=0&limit=50"
+    },
+    want
+  );
 }
 
 function drawPresets(list) {

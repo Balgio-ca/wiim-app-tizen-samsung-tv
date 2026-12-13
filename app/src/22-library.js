@@ -101,6 +101,27 @@ function readLists(doc) {
     });
 }
 
+// the WiiM fills a new queue from the service in a moment: look for the song a few times, then play it
+function startOn(want, tries) {
+  if (dryRun) {
+    sent.push("startOn:" + want.title);
+    return;
+  }
+  loadQueue(function (all) {
+    var t = (all || []).filter(function (x) {
+      return norm(x.title) === norm(want.title) && (!want.artist || !x.artist || norm(x.artist) === norm(want.artist));
+    })[0];
+    if (t) {
+      lists.queue = all;
+      playTrack(t);
+    } else if (tries > 1) {
+      setTimeout(function () {
+        startOn(want, tries - 1);
+      }, 1500);
+    }
+  });
+}
+
 // ---- the WiiM's memory: every album, playlist and station WiiM Home started on it, with the service's own link ----
 // History replays from here, so any service the WiiM can queue works without knowing its links.
 var memory = { lists: [], at: 0 };
@@ -198,21 +219,24 @@ function replay(p) {
   loadMemory(function () {
     var m = inMemory(p);
     if (m) {
-      openQueue(m.name, memoryInfo(m));
+      openQueue(m.name, memoryInfo(m), m.station ? null : p);
       return;
     }
     if (canOpenAlbum(p)) {
-      openAlbum(p);
+      openAlbum(p, p);
       return;
     }
     var country = tidalCountry();
     if (sameSource(p.source, "Tidal") && /^\d+$/.test(p.albumId) && p.album && country) {
-      openList({
-        name: p.album,
-        source: "Tidal",
-        pic: p.pic,
-        url: "https://api.tidal.com/v1/albums/" + p.albumId + "/tracks?countryCode=" + country + "&offset=0&limit=50"
-      });
+      openList(
+        {
+          name: p.album,
+          source: "Tidal",
+          pic: p.pic,
+          url: "https://api.tidal.com/v1/albums/" + p.albumId + "/tracks?countryCode=" + country + "&offset=0&limit=50"
+        },
+        p
+      );
       return;
     }
     osd(
@@ -353,7 +377,7 @@ function loadLibrary() {
 }
 
 // same description as the queues the WiiM writes itself, without tracks: it fetches them
-function openList(l) {
+function openList(l, want) {
   openQueue(
     l.name,
     "<QueueVersion>2.0</QueueVersion><SourceName>" +
@@ -363,11 +387,12 @@ function openList(l) {
       (l.quality && l.quality !== "0" ? "<requestQuality>" + esc(l.quality) + "</requestQuality>" : "") +
       "<SearchUrl>" +
       esc(l.url) +
-      "</SearchUrl><LastPlayIndex>1</LastPlayIndex>"
+      "</SearchUrl><LastPlayIndex>1</LastPlayIndex>",
+    want
   );
 }
-// info: the inside of ListInfo, already escaped
-function openQueue(name, info) {
+// info: the inside of ListInfo, already escaped. want: a song of the list to start on (from the history)
+function openQueue(name, info, want) {
   var l = { name: name };
   var ctx = '<?xml version="1.0"?><PlayList><ListName>' + esc(name) + "</ListName><ListInfo>" + info + "</ListInfo></PlayList>";
   // the WiiM shuffles a queue only when shuffle is switched on: a list opened with shuffle already on would play in order
@@ -385,7 +410,19 @@ function openQueue(name, info) {
       }, 600);
     }, 1500);
   };
-  if (start("CreateQueue", { QueueContext: ctx }, l.name, reshuffle)) {
+  var created = function () {
+    reshuffle();
+    if (want) {
+      // after any shuffle, so the song is found where the WiiM put it
+      setTimeout(
+        function () {
+          startOn(want, 6);
+        },
+        shuffled() ? 3000 : 1500
+      );
+    }
+  };
+  if (start("CreateQueue", { QueueContext: ctx }, l.name, created)) {
     opening = l.name;
     openingAt = Date.now();
     lists.queue = [];

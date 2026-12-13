@@ -166,13 +166,14 @@ test("history starts a song again from the WiiM's memory, or from the TIDAL albu
         n = t.sent.length;
       t.play(10, 200);
       t.replay(s);
-      await new Promise((r) => setTimeout(r, 150));
+      await new Promise((r) => setTimeout(r, 1800));
       return { sent: t.sent.slice(n).join("\n"), osd: document.getElementById("osdText").textContent };
     }, song);
 
   const radio = await replay({ source: "TuneIn", title: "KEXP", artist: "KEXP", album: "Where the music matters" });
   expect(radio.sent).toContain("<SourceName>newTuneIn</SourceName>");
   expect(radio.sent).toContain("<StationID>s32537</StationID>");
+  expect(radio.sent).not.toContain("startOn:");
 
   const album = await replay({
     source: "Tidal",
@@ -182,6 +183,8 @@ test("history starts a song again from the WiiM's memory, or from the TIDAL albu
     albumId: "632496"
   });
   expect(album.sent).toContain("https://api.tidal.com/v1/albums/632496/tracks?countryCode=CA&amp;offset=0&amp;limit=50");
+  // the chosen song plays first, not the album's first track
+  expect(album.sent).toContain("startOn:Closer To The Heart");
 
   const unknown = await replay({ source: "Deezer", title: "x", artist: "y", album: "z" });
   expect(unknown.sent).toBe("");
