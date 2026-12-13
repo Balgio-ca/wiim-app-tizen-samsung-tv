@@ -54,17 +54,13 @@ function openHistory() {
           name: "Historique",
           pic: past[0] && past[0].pic,
           info: pastState || (past.length ? past.length + " derniers titres" : "Rien encore"),
-          help: "OK : jouer l'album (Qobuz)",
+          help: "OK : relancer l'album, la playlist ou la radio",
           rows: past.map(function (p) {
             return {
               title: p.title,
               sub: when(p.time) + " · " + [p.artist, p.album].filter(Boolean).join(" · "),
               run: function () {
-                if (canOpenAlbum(p)) {
-                  openAlbum(p);
-                } else {
-                  osd("Seuls les albums Qobuz peuvent être relancés ici");
-                }
+                replay(p);
               }
             };
           })

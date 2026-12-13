@@ -113,3 +113,78 @@ test("without the WiiM TV server, the default WiiM is not offered", async ({ pag
   await expect(page.locator("#rows")).toContainText("Chercher d'autres lecteurs");
   await expect(page.locator("#rows")).not.toContainText("WiiM par défaut");
 });
+
+// the WiiM's memory of what WiiM Home started (BrowseQueue), as the WiiM sends it: QueueContext escaped in SOAP
+function queueReply(lists) {
+  const items = lists
+    .map(
+      (l, i) =>
+        `<List${i + 1}><Name>${l.name}_#~2026-12-12 10:00:00</Name><ListInfo><Source>${l.source}</Source><SearchUrl>${l.url.replace(/&/g, "&amp;")}</SearchUrl>${l.station ? `<StationID>${l.station}</StationID><SrcParent>${l.name}</SrcParent>` : ""}</ListInfo></List${i + 1}>`
+    )
+    .join("");
+  const ctx = `<PlayListInfo>${items}</PlayListInfo>`;
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return `<?xml version="1.0"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><u:BrowseQueueResponse xmlns:u="urn:schemas-wiimu-com:service:PlayQueue:1"><QueueContext>${esc(ctx)}</QueueContext></u:BrowseQueueResponse></s:Body></s:Envelope>`;
+}
+
+test("history starts a song again from the WiiM's memory, or from the TIDAL album link", async ({ page }) => {
+  const memory = queueReply([
+    { name: "My Music Tracks", source: "Tidal", url: "https://api.tidal.com/v1/users/1/favorites/tracks?countryCode=CA&offset=0&limit=50" },
+    { name: "KEXP", source: "newTuneIn", url: "https://api.radiotime.com/profiles/s32537/media?partnerId=x", station: "s32537" }
+  ]);
+  await page.addInitScript((reply) => {
+    const open = XMLHttpRequest.prototype.open,
+      send = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function (m, u) {
+      this.pq = /\/pq$/.test(u);
+      return open.apply(this, arguments);
+    };
+    XMLHttpRequest.prototype.send = function () {
+      if (!this.pq) {
+        return send.apply(this, arguments);
+      }
+      Object.defineProperty(this, "status", { value: 200 });
+      Object.defineProperty(this, "responseText", { value: reply });
+      Object.defineProperty(this, "responseXML", { value: null });
+      setTimeout(() => this.onload(), 5);
+    };
+    // a WiiM that answers: replays need one
+    let io;
+    Object.defineProperty(window, "io", {
+      configurable: true,
+      get: () => io,
+      set(v) {
+        io = v;
+        Object.defineProperty(v.Socket.prototype, "connected", { configurable: true, get: () => true, set() {} });
+      }
+    });
+  }, memory);
+  const errors = await openApp(page);
+  const replay = (song) =>
+    page.evaluate(async (s) => {
+      const t = window.__test,
+        n = t.sent.length;
+      t.play(10, 200);
+      t.replay(s);
+      await new Promise((r) => setTimeout(r, 150));
+      return { sent: t.sent.slice(n).join("\n"), osd: document.getElementById("osdText").textContent };
+    }, song);
+
+  const radio = await replay({ source: "TuneIn", title: "KEXP", artist: "KEXP", album: "Where the music matters" });
+  expect(radio.sent).toContain("<SourceName>newTuneIn</SourceName>");
+  expect(radio.sent).toContain("<StationID>s32537</StationID>");
+
+  const album = await replay({
+    source: "Tidal",
+    title: "Closer To The Heart",
+    artist: "Rush",
+    album: "A Farewell To Kings",
+    albumId: "632496"
+  });
+  expect(album.sent).toContain("https://api.tidal.com/v1/albums/632496/tracks?countryCode=CA&amp;offset=0&amp;limit=50");
+
+  const unknown = await replay({ source: "Deezer", title: "x", artist: "y", album: "z" });
+  expect(unknown.sent).toBe("");
+  expect(unknown.osd).toContain("WiiM Home");
+  expect(errors).toEqual([]);
+});

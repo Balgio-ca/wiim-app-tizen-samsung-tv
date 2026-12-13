@@ -101,6 +101,128 @@ function readLists(doc) {
     });
 }
 
+// ---- the WiiM's memory: every album, playlist and station WiiM Home started on it, with the service's own link ----
+// History replays from here, so any service the WiiM can queue works without knowing its links.
+var memory = { lists: [], at: 0 };
+function readMemory(doc) {
+  var out = [];
+  [].forEach.call(doc ? doc.getElementsByTagName("PlayListInfo") : [], function (box) {
+    kids(box, /^List\d+$/).forEach(function (n) {
+      var url = tag(n, "SearchUrl");
+      if (/^https?:\/\//.test(url)) {
+        out.push({
+          name: tag(n, "Name").replace(/_#~.*$/, ""),
+          source: tag(n, "Source"),
+          station: tag(n, "StationID"),
+          parent: tag(n, "SrcParent"),
+          kind: tag(n, "ContentType"),
+          pic: tag(n, "PicUrl"),
+          quality: tag(n, "Quality"),
+          url: url
+        });
+      }
+    });
+  });
+  return out;
+}
+// the queue description, from what the WiiM wrote: its link, and a station's id for a radio
+function memoryInfo(m) {
+  var part = function (k, v) {
+    return v ? "<" + k + ">" + esc(v) + "</" + k + ">" : "";
+  };
+  return (
+    "<QueueVersion>2.0</QueueVersion>" +
+    part("SourceName", m.source) +
+    part("PicUrl", m.pic) +
+    (m.quality && m.quality !== "0" ? part("requestQuality", m.quality) : "") +
+    part("SearchUrl", m.url) +
+    part("StationID", m.station) +
+    part("SrcParent", m.parent) +
+    part("ContentType", m.kind) +
+    "<LastPlayIndex>1</LastPlayIndex>"
+  );
+}
+function loadMemory(done) {
+  if (Date.now() - memory.at < 60000) {
+    return done();
+  }
+  // the full list first: its entries keep a station's id, the recent list does not
+  var got = {},
+    left = 2;
+  var step = function () {
+    if (--left === 0) {
+      memory = { lists: (got.TotalQueue || []).concat(got.RecentlyQueue || []), at: Date.now() };
+      done();
+    }
+  };
+  ["TotalQueue", "RecentlyQueue"].forEach(function (q) {
+    browse(q, function (d) {
+      got[q] = readMemory(d);
+      step();
+    });
+  });
+}
+// TuneIn and newTuneIn, RadioParadise and RadioParadise2: the same service
+function sameSource(a, b) {
+  var k = function (x) {
+    return String(x || "")
+      .toLowerCase()
+      .replace(/^new/, "")
+      .replace(/\d+$/, "");
+  };
+  return !!k(a) && k(a) === k(b);
+}
+// what the WiiM has in memory for a song of the history: its album or playlist, or its radio station
+function inMemory(p) {
+  var names = [p.album, p.title, p.artist].map(norm).filter(Boolean);
+  for (var i = 0; i < memory.lists.length; i++) {
+    var m = memory.lists[i];
+    if (sameSource(m.source, p.source) && (names.indexOf(norm(m.name)) !== -1 || (m.parent && names.indexOf(norm(m.parent)) !== -1))) {
+      return m;
+    }
+  }
+  return null;
+}
+// the country of the TIDAL account, read from a TIDAL link the WiiM wrote
+function tidalCountry() {
+  for (var i = 0; i < memory.lists.length; i++) {
+    var c = /[?&]countryCode=([A-Z]{2})/.exec(memory.lists[i].url);
+    if (sameSource(memory.lists[i].source, "Tidal") && c) {
+      return c[1];
+    }
+  }
+  return "";
+}
+// history: the WiiM's memory first, then the album links known for Qobuz and TIDAL
+function replay(p) {
+  loadMemory(function () {
+    var m = inMemory(p);
+    if (m) {
+      openQueue(m.name, memoryInfo(m));
+      return;
+    }
+    if (canOpenAlbum(p)) {
+      openAlbum(p);
+      return;
+    }
+    var country = tidalCountry();
+    if (sameSource(p.source, "Tidal") && /^\d+$/.test(p.albumId) && p.album && country) {
+      openList({
+        name: p.album,
+        source: "Tidal",
+        pic: p.pic,
+        url: "https://api.tidal.com/v1/albums/" + p.albumId + "/tracks?countryCode=" + country + "&offset=0&limit=50"
+      });
+      return;
+    }
+    osd(
+      /spotify|airplay|bluetooth|dlna/i.test(p.source || "")
+        ? "Ce titre vient de " + p.source + " : il ne peut pas être relancé d'ici"
+        : "Lance-le une fois depuis WiiM Home pour pouvoir le relancer d'ici"
+    );
+  });
+}
+
 function readQueue(doc) {
   return kids(doc && doc.getElementsByTagName("Tracks")[0], /^Track\d+$/).map(function (n, i) {
     var m = tag(n, "Metadata"),
@@ -232,17 +354,22 @@ function loadLibrary() {
 
 // same description as the queues the WiiM writes itself, without tracks: it fetches them
 function openList(l) {
-  var ctx =
-    '<?xml version="1.0"?><PlayList><ListName>' +
-    esc(l.name) +
-    "</ListName><ListInfo><QueueVersion>2.0</QueueVersion><SourceName>" +
-    esc(l.source) +
-    "</SourceName>" +
-    (l.pic ? "<PicUrl>" + esc(l.pic) + "</PicUrl>" : "") +
-    (l.quality && l.quality !== "0" ? "<requestQuality>" + esc(l.quality) + "</requestQuality>" : "") +
-    "<SearchUrl>" +
-    esc(l.url) +
-    "</SearchUrl><LastPlayIndex>1</LastPlayIndex></ListInfo></PlayList>";
+  openQueue(
+    l.name,
+    "<QueueVersion>2.0</QueueVersion><SourceName>" +
+      esc(l.source) +
+      "</SourceName>" +
+      (l.pic ? "<PicUrl>" + esc(l.pic) + "</PicUrl>" : "") +
+      (l.quality && l.quality !== "0" ? "<requestQuality>" + esc(l.quality) + "</requestQuality>" : "") +
+      "<SearchUrl>" +
+      esc(l.url) +
+      "</SearchUrl><LastPlayIndex>1</LastPlayIndex>"
+  );
+}
+// info: the inside of ListInfo, already escaped
+function openQueue(name, info) {
+  var l = { name: name };
+  var ctx = '<?xml version="1.0"?><PlayList><ListName>' + esc(name) + "</ListName><ListInfo>" + info + "</ListInfo></PlayList>";
   // the WiiM shuffles a queue only when shuffle is switched on: a list opened with shuffle already on would play in order
   var reshuffle = function () {
     if (!shuffled()) {

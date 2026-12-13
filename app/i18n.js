@@ -313,8 +313,10 @@ window.WNP_I18N = {
     "Albums récents": "Recent albums",
     "Playlists récentes": "Recent playlists",
     "Titres favoris": "Favorite tracks",
-    "OK : jouer l'album (Qobuz)": "OK: play the album (Qobuz)",
-    "Seuls les albums Qobuz peuvent être relancés ici": "Only Qobuz albums can be started from here",
+    "OK : relancer l'album, la playlist ou la radio": "OK: play the album, playlist or station again",
+    "Ce titre vient de {} : il ne peut pas être relancé d'ici": "This song comes from {1}: it can't be started again from here",
+    "Lance-le une fois depuis WiiM Home pour pouvoir le relancer d'ici":
+      "Start it once from WiiM Home to be able to start it again from here",
     "Rien de plus trouvé sur cet album.": "Nothing more found on this album.",
     "Aucun texte trouvé pour cet artiste.": "No text found for this artist.",
     "Pas de fiche pour cette source": "No info for this source",

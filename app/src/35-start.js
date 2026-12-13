@@ -473,6 +473,12 @@ window.__test = {
       return (r.now ? "> " : "") + r.title + " / " + (r.sub || "");
     });
   },
+  replay: function (p) {
+    if (testHooks) {
+      memory.at = 0;
+      replay(p);
+    }
+  },
   open: function (n) {
     if (testHooks) {
       openSettings();
